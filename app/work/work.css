@@ -1,0 +1,65 @@
+.work-book { animation: flip-in .4s ease-out; }
+.work-heading { display: flex; align-items: center; gap: 38px; flex-wrap: wrap; margin: clamp(48px,5vw,78px) 0 48px; }
+.work-heading h1 { font-size: clamp(64px,6.2vw,92px); transform: rotate(-2deg); }
+.work-heading span { font: var(--pen); transform: rotate(5deg); }
+.work-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 74px 5%; margin-bottom: 90px; }
+.work-card, .project-info { display: flex; flex-direction: column; }
+.panel {
+  display: grid; place-items: center; position: relative;
+  border: 3px solid; border-radius: 1% 2% 1.4% 2.4% / 3% 1.8% 3% 2%;
+  box-shadow: 3px 4px; transition: transform .25s ease-out, box-shadow .25s;
+  transform: rotate(-.8deg); background-color: #ffffff4f;
+}
+.work-card:nth-child(even) .panel { transform: rotate(.8deg); }
+.work-card .panel:hover { transform: rotate(0) translateY(-5px); box-shadow: 5px 7px; }
+.work-art { width: 86%; margin: 3% auto; overflow: visible; font-family: var(--pencil); }
+.work-art text { stroke: none; }
+.work-art text:not([fill]) { fill: currentColor; }
+.work-art g { transform-origin: center; transform-box: fill-box; }
+.reader { animation: look-up 4s ease-in-out infinite; }
+.mail-wing { animation: flap 1.5s ease-in-out infinite alternate; }
+.mail-wing.right { animation-direction: alternate-reverse; }
+.shirt { animation: sway 2.2s ease-in-out infinite alternate; }
+.safe-lock { animation: unlock 6s ease-in-out infinite; }
+.guilty { animation: bob 3s ease-in-out infinite; }
+.emphasis { animation: jitter 2s steps(2) infinite; }
+.panel:is(:hover,:focus-visible) .work-art g { animation-duration: .66s; }
+.panel:is(:hover,:focus-visible) .newspaper { animation: shuffle .48s infinite; }
+@keyframes look-up { 0%,55%,100% { transform: translateY(5px); } 61%,89% { transform: translateY(-5px) rotate(-6deg); } }
+@keyframes shuffle { 50% { transform: translateY(3px) rotate(2deg); } }
+@keyframes flap { from { transform: rotate(8deg); } to { transform: rotate(-16deg); } }
+@keyframes unlock { 25% { transform: rotate(-30deg); } 48%,62% { transform: rotate(115deg); } 78% { transform: rotate(-70deg); } }
+@keyframes sway { 0% { transform: rotate(7deg); } 100% { transform: rotate(-10deg); } }
+@keyframes jitter { 50% { transform: scale(1.06); } }
+.corner { position: absolute; top: 5%; left: 4%; font: var(--pen); transform: rotate(-5deg); }
+.project-info { flex: 1; align-items: start; padding: 26px 6px 0; }
+.project-info .caption { font: var(--pen); font-size: 22px; display: flex; gap: 15px; align-items: center; }
+.caption span { display: inline-block; transform: rotate(-7deg); border: 1.8px solid; border-radius: 48% 54% 55% 41%; padding: 1px 10px; font-size: 20px; }
+.project-info h2 { margin: 12px 0; transform: none; letter-spacing: -.045em; }
+.project-info h2 a,.preview-bar,.work-actions,.project-info ul { display: flex; align-items: center; gap: 12px; }
+.project-info h2 svg { width: .86em; height: .86em; flex-shrink: 0; transition: transform .25s; }
+.project-info h2 a:hover svg { transform: translate(3px,-4px); }
+.project-info p, .project-info strong { font-size: 17px; color: var(--secondary); line-height: 1.6; }
+.project-info strong { color: var(--ink); margin-top: 6px; }
+.project-info ul { flex-wrap: wrap; font-size: 14px; gap: 4px 10px; margin: 20px 0; }
+.project-info li + li::before { content: "/"; margin-right: 10px; }
+.work-actions { margin-top: auto; gap: 26px; }
+.work-actions .text-link { font-size: 22px; }
+body:has(dialog[open]) { overflow: hidden; }
+dialog { margin: auto; width: min(94vw,1060px); color: inherit; border: 3px solid; border-radius: 7px; background: var(--paper); }
+dialog[open] { animation: flip-in .24s ease-out; }
+dialog::backdrop { background: #000a; }
+.preview { padding: 4px 15px 15px; }
+.preview-bar { justify-content: space-between; font: var(--pen); }
+.preview-bar button { width: 44px; height: 44px; display: grid; place-items: center; }
+.preview video, .shot { position: relative; width: 100%; max-height: 70dvh; filter: grayscale(1); }
+.shot { aspect-ratio: 16/10; }
+.shot img { object-fit: contain; }
+@media (max-width: 740px) {
+  .work-grid { grid-template-columns: 1fr; gap: 54px; }
+  .work-heading { gap: 6px; margin-bottom: 32px; }
+  .work-heading span { font-size: 21px; transform: rotate(-3deg); }
+  .project-info p,.project-info strong { font-size: 16px; }
+  .project-info { padding-inline: 0; }
+  .work-actions { gap: 18px; }
+}

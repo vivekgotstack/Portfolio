@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import { PetButton } from "./pet-companion";
 import { Sky } from "./sky";
+import { BugHunt } from "./bug-hunt";
 import "./desk.css";
 
-const lines = ["literally me", "the bug fought back.", "dear production,", "fuck. he’s dead."];
+const lines = ["literally me", "the bug fought back.", "dear production,", "fuck. he’s dead.", "I can hear CSS.", "HR just joined."];
 
 function Face() {
   return (
@@ -25,6 +26,11 @@ function Face() {
       </g>
       <g className="rage-face">
         <path d="M250 152l29 14m20-2 35-18M268 172l1 3M310 169v4M259 211Q287 191 326 209L324 218L260 221ZM275 207v11M291 204l1 12M309 206v11" />
+      </g>
+      <g className="wired">
+        <path d="M269 142C228 144 228 204 268 203Q301 200 298 170Q298 141 269 142ZM327 137C288 139 289 200 329 199C375 199 372 134 327 137Z" />
+        <path d="M262 172v2M318 168v3" strokeWidth="9"/>
+        <path d="M269 215l8 9 9-11 9 11 6-10 8 9 9-11 8 6M255 129l23-5M315 119l23-3M348 125l-4 8" strokeWidth="3.4" />
       </g>
     </g>
   );
@@ -90,28 +96,41 @@ function Cartoon() {
         <path d="M318 206Q291 189 293 157C296 109 365 106 368 157Q370 179 355 193L364 215L347 208L329 222Z"/>
         <path d="M305 156l10 10m0-11-10 11m30-11 10 10m0-11-10 11M316 181l14-1M305 117q-14-9 18-12t29 4q0 7-39 7"/>
       </g>
+      <g className="scream" strokeWidth="4">
+        <path d="M210 220L173 203L201 202L165 169M201 119L181 81L207 99L194 59M402 132L433 98L420 129L465 110M412 186L449 167L441 189L468 175" />
+        <path d="M189 238L142 230M407 222L448 243M404 148L441 138M272 80L254 53M370 76L392 44" strokeWidth="2.6" />
+      </g>
+      <g className="hell" strokeWidth="4.5" fill="var(--paper)">
+        <path d="M161 247Q119 218 142 177Q140 202 164 201Q153 158 185 136Q173 176 199 182Q236 145 229 125Q260 142 237 198Q266 189 269 170Q287 227 260 246Z"/>
+        <path fill="currentColor" d="M151 156Q131 144 131 114Q141 128 162 130Q185 108 212 124Q231 122 238 101Q250 134 226 147Q236 187 198 196Q154 203 151 156Z"/>
+        <path stroke="white" fill="none" d="M166 144l15 6m20 0 13-11m-47 26q27 24 50-6m-42 13 1-4m31-3 2 6"/>
+        <path d="M197 198l-2 36m-3-22-29 17m36-15 31 3 12-24m-51 40-19 14m24-14 20 11"/>
+        <path d="M152 228L128 168M117 151l6 17 14-3-4-15M125 151l3 13" />
+      </g>
     </svg>
   );
 }
 
 export function DeskScene() {
   const [count, setCount] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const gag = playing ? ((count - 1) % 3) + 1 : 0;
+  const [gag, setGag] = useState(0);
   useEffect(() => {
-    if (!playing) return;
-    const timer = setTimeout(() => setPlaying(false), 2800);
+    if (!gag) return;
+    const timer = setTimeout(() => setGag(0), gag === 4 ? 2100 : 2800);
     return () => clearTimeout(timer);
-  }, [playing, count]);
+  }, [gag]);
 
   return (
     <div className="scene" data-gag={gag}>
       <Sky />
       <span className="note" aria-live="polite">{lines[gag]}</span>
       <Cartoon />
+      <BugHunt />
+      <button type="button" className="coffee" aria-label="Drink the coffee" title="One more coffee"
+        onClick={() => setGag(4)} />
       <div className="desk-pet"><PetButton /></div>
       <button type="button" className="detonator" aria-label="Do not press. Play a cartoon gag"
-        onClick={() => { setPlaying(true); setCount((n) => n + 1); }}>
+        onClick={() => { setGag([1, 2, 3, 5][count % 4]); setCount((n) => n + 1); }}>
         <svg viewBox="0 0 100 68" className="ink" strokeWidth="4" aria-hidden="true">
           <path fill="var(--paper)" d="M10 44Q45 30 90 44L90 59Q52 66 10 59Z"/>
           <g className="plunger">

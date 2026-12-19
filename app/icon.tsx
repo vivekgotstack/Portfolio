@@ -14,15 +14,15 @@ export default function Icon() {
           alignItems: "center",
           justifyContent: "center",
           borderRadius: 18,
-          background: "#c7ff38",
-          color: "#080a08",
+          background: "#161616",
+          color: "#ffffff",
           fontSize: 23,
           fontWeight: 900,
           letterSpacing: -2,
           fontFamily: "monospace",
         }}
       >
-        VD
+        VN
       </div>
     ),
     size,

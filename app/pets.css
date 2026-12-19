@@ -1,0 +1,59 @@
+.picker { position: relative; }
+.picker .pick-trigger { gap: 8px; font-size: 21px; padding: 7px 13px; box-shadow: 1px 2px; transform: rotate(-1.4deg); border-radius: 10% 5% 13% 8% / 14% 19% 11% 18%; }
+.pick-trigger[aria-expanded=true] svg:last-child { transform: rotate(180deg); }
+.pet-options, .pet-bubble {
+  background: var(--paper); border: 2px solid; box-shadow: 4px 4px; border-radius: 2% 4% 3% 6% / 4% 3% 7% 5%;
+  padding: 15px; font: var(--pen); animation: flip-in .2s ease-out;
+}
+.pet-options { position: absolute; right: 0; top: calc(100% + 15px); width: min(320px,91vw); }
+.pet-options strong { display: block; text-align: center; margin: 2px 0 12px; }
+.pet-options button { width: 100%; display: flex; gap: 12px; align-items: center; text-align: left; padding: 9px 5px; border-top: 1px dashed #bbb; }
+.pet-options button[aria-pressed=true],.pet-options button:hover { background: #1616160c; }
+.pet-options button:last-child { justify-content: center; font-size: 20px; }
+.pet-options small { display: block; font: 400 13px/1.4 var(--font-geist-sans); }
+.pet-options svg:last-child { margin-left: auto; }
+.pet-options .animal { width: 48px; flex-shrink: 0; }
+.pet-float { position: fixed; right: 14px; bottom: 10px; z-index: 10; width: 92px; animation: flip-in .25s ease-out; }
+.pet-button, .pet-button span { position: relative; display: block; width: 100%; }
+.pet-actions { display: flex; }
+.pet-actions button { font-size: 18px; flex-direction: column; gap: 4px; }
+.pet-button i { position: absolute; top: -24%; left: 55%; font: var(--pen); white-space: nowrap; animation: dream 2s infinite; }
+.pet-button.sleeping .animal { transform: translateY(4%) scaleY(.72); transform-origin: bottom; }
+.pet-button.sleeping .blink { animation: none; transform: scaleY(.17) scaleX(1.15); }
+.pet-button.sleeping .tail { animation-duration: 7s; }
+.pet-button.eating .pet-head { animation: munch .25s .48s 5; }
+.pet-button.eating i { animation: dream 1.1s .75s both; }
+.biscuit { width: 32%; height: auto; fill: var(--paper); position: absolute; z-index: 1; left: 14%; top: 37%; animation: snack 1s both; }
+@keyframes munch { 60% { transform: rotate(-14deg) translateY(4px); } }
+@keyframes snack { from { transform: translate(-170%,-165%) rotate(-160deg); } 50% { transform: scale(1.05); } 80% { transform: scale(.6); } to { transform: scale(0); } }
+@keyframes dream { 0% { opacity: 0; transform: translateY(18px) scale(.65); } 42% { opacity: 1; } 100% { opacity: 0; transform: translateY(-16px) rotate(-10deg); } }
+.pet-button span { transform-origin: center 92%; }
+.pet-bubble { position: absolute; right: 4px; bottom: calc(100% + 14px); width: min(310px, 88vw); text-align: left; font-size: 22px; line-height: 1.12; }
+.pet-bubble::after { content: ""; width: 18px; height: 18px; position: absolute; right: 33px; bottom: -10px; transform: rotate(45deg); background: var(--paper); border-right: 2px solid; border-bottom: 2px solid; }
+.pet-toast { position: fixed; bottom: 24px; right: 24px; z-index: 10; }
+.pet-toast::after { display: none; }
+.tail { transform-origin: 80px 101px; animation: tail 2.4s ease-in-out infinite; }
+.pet-head { transform-origin: 51px 68px; animation: tilt 6s ease-in-out infinite; }
+.pet-breathe { transform-origin: 52px 112px; animation: breathe 2.6s ease-in-out infinite; }
+.pet-wave { transform-origin: 28px 93px; transform: rotate(-48deg); transition: transform .3s; }
+:is(.pet-button,.pet-options button):is(:hover,:focus-visible) .pet-wave { animation: wave 1s ease-in-out infinite; }
+.jump { animation: jump .68s both; }
+@keyframes jump {
+  0%,100% { transform: none; }
+  11% { transform: scale(1.16,.77); }
+  24% { transform: translateY(-50%) scale(.85,1.14); }
+  43% { transform: translateY(-87%) rotate(-8deg); animation-timing-function: ease-in; }
+  72% { transform: translateY(0) scale(1.12,.81); }
+  84% { transform: translateY(-9%) rotate(3deg); }
+}
+@keyframes tail { 0%,100% { transform: rotate(-9deg); } 52% { transform: rotate(11deg); } }
+@keyframes breathe { 50% { transform: scale(1.02,.962); } }
+@keyframes tilt { 0%,40%,96%,100% { transform: rotate(-4deg); } 46%,66% { transform: rotate(8deg); } 74%,88% { transform: rotate(1deg); } }
+@keyframes wave { 0%,100% { transform: rotate(-20deg); } 50% { transform: rotate(58deg) translate(-4px); } }
+@media(max-width:820px) {
+  .pet-options { position: fixed; top: 74px; right: 4.5%; max-height: calc(100dvh - 90px); overflow: auto; }
+  .pet-float { width: 65px; right: 6px; bottom: 5px; }
+  .pet-bubble { font-size: 20px; right: 10px; }
+  .pet-bubble::after { right: 15px; }
+  .picker .pick-trigger { font-size: 19px; gap: 5px; padding: 7px 9px; }
+}

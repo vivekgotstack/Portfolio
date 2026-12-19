@@ -53,7 +53,7 @@ export function PortfolioExperience() {
               <path d="M5 20Q174 2 472 8Q338 6 165 24Q253 19 292 22" pathLength="1" strokeWidth="4.6"/>
             </svg>
           </h1>
-          <p className="intro-text"><strong>Full-stack developer</strong> from Lucknow, India.<br />I build web apps with Java, Spring Boot and React. Occasionally, they build character.</p>
+          <p className="intro-text"><strong>Full-stack developer</strong> from Lucknow, India.<br />I build web apps with Java, Spring Boot and React. My ego got its own fucking domain.</p>
           <div className="actions">
             <Link href="/work" className="button solid">View work <ArrowUpRight /></Link>
             <a href="#contact" className="button">Let’s talk <Mail /></a>
@@ -71,8 +71,8 @@ export function PortfolioExperience() {
       <section className="section about" id="about">
         <div className="column"><h2>About me</h2><AboutDoodle /></div>
         <div className="bio">
-          <p>I like working on both sides of a screen. Sometimes that means getting the last pixel right. Sometimes it means figuring out why a server is on fire.</p>
-          <p>I’m based in Lucknow. Lately I’ve been building The Morning Express, a news portal for readers across Uttar Pradesh and beyond.</p>
+          <p>I like owning the whole build. If the checkout breaks at 3 a.m., I can call the frontend guy, the backend guy and the idiot who deployed it. It’s a very short call.</p>
+          <p>I study computer science at RR Institute of Modern Technology in Lucknow. At UP24Network I’ve built a fashion store and a news portal, from the screens readers see to the services running behind them.</p>
           <dl className="stack">
             <dt>Backend</dt><dd>Java, Spring Boot, REST APIs, Spring Security</dd>
             <dt>Frontend</dt><dd>React, Next.js, TypeScript, Tailwind CSS</dd>
@@ -82,7 +82,7 @@ export function PortfolioExperience() {
         </div>
       </section>
       <section className="section" id="experience">
-        <div className="column"><h2>Experience</h2><span className="aside">somehow, they paid me.</span></div>
+        <div className="column"><h2>Experience</h2><span className="aside">proof I’ve left the house.</span></div>
         <div className="jobs">
           {jobs.map((job) => (
             <article key={job.company}>

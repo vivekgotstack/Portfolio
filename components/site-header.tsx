@@ -7,7 +7,7 @@ import { flushSync } from "react-dom";
 import { useTheme } from "next-themes";
 import { Menu, X } from "lucide-react";
 import { BrandMark } from "./brand-mark";
-import { PetPicker } from "./pet-companion";
+import { PetPicker, useActiveSection } from "./pet-companion";
 
 const links = [
   ["Home", "/#top"],
@@ -38,19 +38,11 @@ export function SiteHeader() {
   const header = useRef<HTMLElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const path = usePathname();
-  const [active, setActive] = useState("top");
+  const active = useActiveSection();
   const switchTime = useDayNight();
 
   useEffect(() => {
     setMenuOpen(false);
-    if (path !== "/") return;
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) setActive(entry.target.id);
-      });
-    }, { rootMargin: "-18% 0px -46% 0px" });
-    document.querySelectorAll("main section[id]").forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
   }, [path]);
 
   useEffect(() => {
