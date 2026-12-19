@@ -5,7 +5,7 @@ import { PetButton } from "./pet-companion";
 import { Sky } from "./sky";
 import "./desk.css";
 
-const lines = ["literally me", "bug fought back.", "dear JavaScript,", "deployed on friday."];
+const lines = ["literally me", "the bug fought back.", "dear production,", "fuck. he’s dead."];
 
 function Face() {
   return (
@@ -115,9 +115,9 @@ export function DeskScene() {
         <svg viewBox="0 0 100 68" className="ink" strokeWidth="4" aria-hidden="true">
           <path fill="var(--paper)" d="M10 44Q45 30 90 44L90 59Q52 66 10 59Z"/>
           <g className="plunger">
-            <path stroke="#181616" fill="#ec4c3c" d="M19 46L19 31C19 1 81 3 81 30L82 46Q53 54 19 46Z" />
-            <path stroke="#ffdbbe" d="M29 29Q32 21 41 21" />
-            <path stroke="#221718" strokeWidth="2.5" d="M63 45l13-11m-7 12 7-7m-19 6 16-14" />
+            <path stroke="#161616" fill="#414141" d="M19 46L19 31C19 1 81 3 81 30L82 46Q53 54 19 46Z" />
+            <path stroke="#fff" d="M29 29Q32 21 41 21" />
+            <path stroke="#111" strokeWidth="2.5" d="M63 45l13-11m-7 12 7-7m-19 6 16-14" />
           </g>
           <path className="ticks" d="M9 12l7 6M1 28l8 3M86 15l6-8M89 28l9-4" strokeWidth="3"/>
         </svg>

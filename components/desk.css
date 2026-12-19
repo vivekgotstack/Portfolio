@@ -1,0 +1,111 @@
+.scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  container-type: inline-size;
+  user-select: none;
+  isolation: isolate;
+  animation: flip-in .58s ease-out;
+}
+.cartoon { width: 100%; position: absolute; inset: 0; pointer-events: none; }
+.scene .note, .warning {
+  position: absolute;
+  font: 600 5cqw/1 var(--pencil);
+  white-space: nowrap;
+}
+.scene .note { top: 18%; left: 19%; transform: translateX(-50%) rotate(-8deg); }
+.annotation { animation: draw .65s .35s ease-out backwards; stroke-dasharray: 1; }
+.sky {
+  width: 23%; aspect-ratio: 1; position: absolute; top: 1%; right: 3%;
+  z-index: 1;
+  transition: transform .3s ease;
+}
+.sky::before {
+  content: ""; position: absolute; inset: -18%; border-radius: 50%; z-index: -1;
+  background: radial-gradient(closest-side, white 29%, #fff9 45%, #8b8b8b18 53%, transparent 81%);
+  animation: glow 3s ease-in-out infinite alternate;
+}
+.sky svg { width: 100%; overflow: visible; }
+.sky:hover { transform: rotate(13deg) scale(1.12); }
+.sky:active { transform: scale(.88); }
+.dark .sky::before {
+  inset: -22%; background: radial-gradient(closest-side, white 19%, #141414 48%, #2228 60%, transparent 79%);
+  filter: url("#wax");
+}
+.dark .sky .glint { stroke: white; }
+.rays { transform-origin: 75px 75px; animation: rays 65s steps(220) infinite; }
+.glint { transform-box: fill-box; transform-origin: center; animation: twinkle 3.7s infinite; }
+.small-star { animation-delay: -2s; }
+.head { transform-origin: 325px 240px; animation: nod 5.7s infinite; }
+.hair { transform-origin: 315px 95px; animation: wind 2.3s infinite; }
+.skull { animation: retrace .54s steps(1) infinite; }
+.typing { transform-origin: 342px 285px; animation: type 1.72s infinite; }
+.steam { stroke-dasharray: 22 19; animation: steam 2.3s linear infinite; }
+.desk-pet { position: absolute; width: 21%; right: 3%; bottom: 15.8%; }
+.detonator { position: absolute; top: 71%; left: 8.5%; width: 14%; aspect-ratio: 100 / 68; }
+.detonator svg:first-child { width: 100%; }
+.plunger { transition: transform .14s; }
+.detonator:hover .plunger { transform: translateY(-4px); }
+.detonator:active .plunger { transform: translateY(7px); }
+.warning { top: 155%; left: 106%; transform: rotate(-4deg); font-size: 4.6cqw; }
+.warning-arrow { position: absolute; top: 118%; left: 35%; width: 68%; transform: rotate(6deg); }
+.detonator:hover .warning { text-decoration: line-through 2px; transform: rotate(3deg); }
+.detonator .ticks { animation: pop 2.4s steps(1) infinite; transform-origin: 50px 52px; }
+.punch,.shock-face,.rage-face,.finger,.ghost { display: none; }
+.scene:not([data-gag="0"]) .normal-face { display: none; }
+.scene:not([data-gag="0"]) .annotation { opacity: .16; }
+.scene[data-gag="1"] .shock-face,
+.scene[data-gag="1"] .punch,
+.scene[data-gag="2"] .rage-face,
+.scene[data-gag="2"] .finger,
+.scene[data-gag="3"] .shock-face,
+.scene[data-gag="3"] .ghost { display: inline; }
+.scene[data-gag="1"] .punch { animation: punch 2s both; transform-origin: 270px 290px; }
+.scene[data-gag="1"] .head { animation: ouch 2.8s both; }
+.scene[data-gag="1"] .laptop { transform-origin: 227px 390px; animation: recoil .6s both; }
+.scene[data-gag="2"] .finger { transform-origin: 345px 310px; animation: flip-off 2.75s both; }
+.scene[data-gag="2"] .typing { visibility: hidden; }
+.scene[data-gag="2"] .head { animation: rage .38s 6 alternate; }
+.scene[data-gag="3"] .head { animation: slump 2.8s both; }
+.scene[data-gag="3"] .ghost { animation: ascend 2.8s both; }
+.scene[data-gag="3"] .typing { animation: none; }
+@keyframes rays { to { transform: rotate(360deg); } }
+@keyframes glow { to { opacity: .72; transform: scale(1.08); } }
+@keyframes twinkle { 0%,80%,100% { transform: scale(1); } 88% { transform: scale(.44) rotate(-23deg); } 93% { transform: scale(1.15); } }
+@keyframes nod {
+  0%, 45%, 75%, 100% { transform: rotate(-2deg); }
+  20%, 60% { transform: translateY(4px) rotate(-4deg); }
+  80%, 95% { transform: translateY(-4px) rotate(4deg); }
+}
+/* Alternate hand-traced contours, leaving the eyes and jaw anchored. */
+@keyframes retrace {
+  0%, 100% { d: path("M325 98C280 93 256 117 247 151Q235 199 258 225Q272 244 311 247C353 251 389 238 397 191Q403 151 384 126Q365 97 318 98Z"); }
+  33% { d: path("M324 99C279 91 254 121 246 153Q236 200 257 223Q274 246 313 246C352 252 391 237 396 189Q405 150 383 126Q363 95 318 99Z"); }
+  66% { d: path("M326 97C282 94 255 116 248 150Q233 197 259 226Q273 245 309 248C355 250 389 236 398 193Q402 148 385 128Q366 96 319 97Z"); }
+}
+@keyframes wind { 0%, 40%, 100% { transform: rotate(-3deg); } 50%, 80% { transform: rotate(10deg); } }
+@keyframes type {
+  0%,20%,40%,65%,85%,100% { transform: rotate(0); }
+  10%,30%,75%,94% { transform: rotate(8deg); }
+  49%,56% { transform: rotate(14deg); }
+}
+@keyframes steam { to { stroke-dashoffset: -41; } }
+@keyframes pop { 0%, 60% { transform: rotate(-6deg); } 33%, 88% { transform: rotate(4deg) scale(.94); } }
+@keyframes punch {
+  0%, 6%, 85%, 100% { transform: scale(0); }
+  15% { transform: scale(1.2); } 22%, 63% { transform: scale(1); }
+}
+@keyframes ouch {
+  0%, 9%, 100% { transform: none; }
+  13% { transform: translate(126px,-42px) rotate(59deg); }
+  19%, 58% { transform: translate(78px,-14px) rotate(32deg); }
+  72% { transform: rotate(-14deg); } 83% { transform: rotate(5deg); }
+}
+@keyframes recoil { 23% { transform: skewX(18deg) scaleY(.85); } 58% { transform: skewX(-6deg); } }
+@keyframes flip-off {
+  0%,100% { transform: scale(0); } 10% { transform: scale(1.1); }
+  21%,51%,84% { transform: rotate(-5deg); } 38%,69%,93% { transform: rotate(4deg); }
+}
+@keyframes rage { to { transform: translate(-5px,7px) rotate(-7deg); } }
+@keyframes slump { 0%,100% { transform: none; } 12%,87% { transform: translate(-37px,83px) rotate(-43deg); } }
+@keyframes ascend { 0%,12% { opacity: 0; } 24%,61% { opacity: 1; } 86%,100% { opacity: 0; transform: translate(12px,-139px) rotate(7deg); } }
