@@ -1,21 +1,26 @@
 import type React from "react";
 import type { Metadata } from "next";
-import { Geist, Space_Grotesk } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+import localFont from "next/font/local";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import StructuredData from "@/components/structured-data";
 import { ErrorBoundary } from "@/components/error-boundary";
+import { SiteHeader } from "@/components/site-header";
+import { PetProvider } from "@/components/pet-companion";
 
-const geistSans = Geist({
-  subsets: ["latin"],
+const marker = localFont({
+  src: "./fonts/kalam.woff2",
+  weight: "700",
   display: "swap",
-  variable: "--font-geist-sans",
+  variable: "--marker",
 });
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
+const pencil = localFont({
+  src: "./fonts/caveat.woff2",
+  weight: "400 700",
   display: "swap",
-  variable: "--font-space-grotesk",
+  variable: "--pencil",
 });
 
 export const metadata: Metadata = {
@@ -67,27 +72,21 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${spaceGrotesk.variable} antialiased`}
+      className={`${GeistSans.variable} ${marker.variable} ${pencil.variable}`}
       suppressHydrationWarning
     >
       <head>
         <StructuredData />
       </head>
       <body>
-        <div className="font-sans min-h-dvh bg-grid text-foreground">
-          <StructuredData />
-
-          <ErrorBoundary>
-            <ThemeProvider
-              attribute="class"
-              defaultTheme="system"
-              enableSystem
-              disableTransitionOnChange
-            >
-              <div className="min-h-dvh">{children}</div>
-            </ThemeProvider>
-          </ErrorBoundary>
-        </div>
+        <ErrorBoundary>
+          <ThemeProvider defaultTheme="light" enableSystem={false} disableTransitionOnChange={false}>
+            <PetProvider>
+              <SiteHeader />
+              {children}
+            </PetProvider>
+          </ThemeProvider>
+        </ErrorBoundary>
       </body>
     </html>
   );

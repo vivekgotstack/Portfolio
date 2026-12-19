@@ -1,9 +1,4 @@
-"use client";
-
-import { useEffect } from "react";
-
 export default function StructuredData() {
-  useEffect(() => {
     const structuredData = {
       "@context": "https://schema.org",
       "@type": "Person",
@@ -11,9 +6,7 @@ export default function StructuredData() {
       jobTitle: "Full Stack Developer",
       description:
         "Full-stack engineer from India focused on building scalable applications with Java, Spring Boot, React, and modern databases.",
-      url: "",
-      image: "/pfp.jpg",
-      email: "vivekni1224@gmail.com",
+      email: "vivekgotstack@gmail.com",
       nationality: "Indian",
       address: {
         "@type": "PostalAddress",
@@ -90,15 +83,5 @@ export default function StructuredData() {
       ],
     };
 
-    const script = document.createElement("script");
-    script.type = "application/ld+json";
-    script.text = JSON.stringify(structuredData);
-    document.head.appendChild(script);
-
-    return () => {
-      document.head.removeChild(script);
-    };
-  }, []);
-
-  return null;
+    return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />;
 }
