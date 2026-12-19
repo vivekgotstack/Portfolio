@@ -136,7 +136,7 @@ export function DeskScene() {
 
   useEffect(() => {
     if (!action.gag) return;
-    const timer = setTimeout(() => setAction({ gag: 0, caption: 0, pet: selected }), !gag ? 0 : gag === 4 ? 3000 : 2800);
+    const timer = setTimeout(() => setAction({ gag: 0, caption: 0, pet: selected }), !gag ? 0 : gag === 4 && selected ? 4600 : gag === 4 ? 3000 : 2800);
     return () => clearTimeout(timer);
   }, [action, gag, selected]);
 

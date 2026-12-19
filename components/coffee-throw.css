@@ -6,8 +6,8 @@
 .scene[data-gag="4"] .head { animation: none; }
 .scene[data-gag="4"] .wired { display: inline; }
 .scene[data-gag="4"] .typing { animation-duration: .56s; }
-.bully { transform-origin: 511px 392px; animation: stand var(--pour) both; }
-.bully-face .pet-head { animation: sneer var(--pour) both; }
+.bully { transform-origin: 511px 392px; animation: stand 4.6s both; }
+.bully-face .pet-head { animation: sneer 4.6s both; }
 .bully-face .brows { transform-origin: 48px 42px; animation: eyebrows .45s ease-in-out 5 alternate; }
 .toss-arm { animation: reach-mug var(--pour) both; }
 .toss-paw { animation: release-mug var(--pour) both; }
@@ -16,9 +16,9 @@
 .coffee-stain { animation: drip var(--pour) both; }
 @keyframes stand {
   0%,100% { transform: scale(1,.57); }
-  6% { transform: scale(1.1,.48); }
-  14%,87% { transform: scale(1,1.04); }
-  19%,81% { transform: none; }
+  4% { transform: scale(1.1,.48); }
+  9%,93% { transform: scale(1,1.04); }
+  12%,89% { transform: none; }
 }
 @keyframes sneer {
   5%,90% { transform: rotate(-9deg); }
@@ -52,8 +52,8 @@
 }
 @keyframes duck {
   0%,45%,100% { transform: none; }
-  50% { transform: rotate(-10deg) scaleY(.97); }
-  60%,78% { transform: rotate(-2deg); }
+  50% { transform: translateY(6px) scaleY(.97); }
+  60%,78% { transform: translateY(1px); }
 }
 @keyframes speed-lines { 0%,30%,50%,100% { opacity: 0; } 35%,43% { opacity: 1; } }
 @keyframes spill {
@@ -66,6 +66,29 @@
   61%,84% { opacity: 1; transform: translate(-8px,11px); }
   93% { transform: translateY(19px); }
 }
+.backhand, .palm-impact, .deadpan { opacity: 0; }
+/* The mug lands at 2.46s. Grow the palm from the shoulder, stop at
+   the right edge of the skull, then hold the new expression. */
+@media (prefers-reduced-motion: no-preference) {
+  .backhand { transform-origin: 488px 292px; animation: backhand 1.1s 2.53s both; }
+  .palm-impact { transform-origin: 390px 146px; animation: smack-lines .25s 2.98s both; }
+  .bully :is(.toss-arm,.toss-paw) { animation-name: reach-mug, rest-paw; animation-duration: var(--pour), 1.1s; animation-delay: 0s, 2.53s; }
+  .bully .toss-paw { animation-name: release-mug, rest-paw; }
+  .deadpan { animation: stare 1.58s 3s both; }
+  .scene:has(.bully) .wired { animation: poker-face 1.58s 3s both; }
+}
+@keyframes backhand {
+  0%,100% { opacity: 0; transform: rotate(-110deg) scale(.08); }
+  13% { opacity: 1; transform: rotate(-72deg) scale(.24); }
+  31% { opacity: 1; transform: rotate(39deg) scale(.73); animation-timing-function: cubic-bezier(.55,.02,.97,.52); }
+  43%,51% { opacity: 1; transform: none; }
+  65% { opacity: 1; transform: rotate(15deg) scale(.92); }
+  89% { opacity: 1; transform: rotate(-59deg) scale(.32); }
+}
+@keyframes rest-paw { 0%,100% { opacity: 1; } 10%,92% { opacity: 0; } }
+@keyframes smack-lines { 0%,100% { opacity: 0; transform: scale(.75); } 30%,70% { opacity: 1; transform: scale(1.06); } }
+@keyframes stare { 0%,100% { opacity: 0; } 4%,92% { opacity: 1; } }
+@keyframes poker-face { 0%,100% { opacity: 1; } 4%,92% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .scene[data-gag="4"] :is(.coffee-stain, .bonk) { animation: none !important; opacity: 1; }
 }
