@@ -1,0 +1,69 @@
+.cloud-bill, .power-surge { display: none; }
+.scene:is([data-gag="6"], [data-gag="7"]) .margins { visibility: hidden; }
+.scene:is([data-gag="6"], [data-gag="7"]) .wired,
+.scene[data-gag="6"] .cloud-bill,
+.scene[data-gag="7"] .power-surge { display: inline; }
+.scene[data-gag="6"] .coder {
+  transform-origin: 323px 377px;
+  animation: sticker-shock 2.8s both;
+}
+.cloud-bill { animation: bill-face 2.8s both; }
+.bill-roll {
+  transform-origin: 222px 331px;
+  animation: spit-receipt 2.8s both;
+}
+.bill-sweat {
+  transform-origin: 420px 166px;
+  animation: bill-sweat 2.8s both;
+}
+@keyframes bill-face {
+  0%, 100% { opacity: 0; }
+  5%, 94% { opacity: 1; }
+}
+@keyframes spit-receipt {
+  0%, 8%, 96%, 100% { transform: scale(0); }
+  17% { transform: scale(.65,.16) rotate(-18deg); }
+  24% { transform: scale(1.04,.6) rotate(-4deg); }
+  31% { transform: scale(.95,1.06) rotate(3deg); }
+  38%, 83% { transform: none; }
+  88% { transform: rotate(-4deg); }
+}
+@keyframes sticker-shock {
+  0%, 23%, 98%, 100% { transform: none; }
+  30% { transform: rotate(11deg); }
+  38%, 78% { transform: rotate(6deg); }
+  87% { transform: rotate(3deg); }
+}
+@keyframes bill-sweat {
+  0%, 25%, 78%, 100% { opacity: 0; transform: scale(.6); }
+  32%, 65% { opacity: 1; transform: translate(32px,-14px) scale(1.1); }
+}
+
+/* Both poses pivot at the desk. The X-ray fades in once, without a strobe. */
+.scene[data-gag="7"] :is(.coder, .xray) {
+  transform-origin: 320px 378px;
+  animation: short-circuit 2.8s both;
+}
+.scene[data-gag="7"] :is(.head, .typing) { animation: none; }
+.power-surge { animation: current-flow 2.8s both; }
+.live-wire {
+  transform-origin: 311px 250px;
+  animation: static-arc .32s steps(3) infinite;
+}
+@keyframes current-flow {
+  0%, 10%, 82%, 100% { opacity: 0; }
+  15%, 73% { opacity: 1; }
+}
+@keyframes short-circuit {
+  0%, 11%, 100% { transform: none; }
+  15%, 30%, 45%, 60% { transform: skewX(-3deg) scaleY(1.05); }
+  22%, 37%, 52%, 67% { transform: skewX(1deg) scaleY(.97); }
+  76% { transform: scaleY(1.04); }
+  86% { transform: rotate(-5deg) scaleY(.9); }
+}
+@keyframes static-arc {
+  50% { transform: scale(1.05,.89) skewX(-4deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene :is(.cloud-bill, .bill-roll, .bill-sweat, .power-surge) { animation: none !important; }
+}

@@ -1,0 +1,69 @@
+.pet-exit {
+  width: 100%;
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+  --jab: .32s;
+  --windup: .32s;
+  --fall: 1.6s;
+}
+.pet-exit .animal { width: 100%; height: 100%; }
+.pet-exit .animal * { animation: none; transition: none; }
+.pet-exit .blink { display: none; }
+.exit-body {
+  transform-origin: 62px 62px;
+  transform: translate(4px, 5px) rotate(-83deg) scale(.92);
+}
+.exit-arm, .exit-burst, .exit-drops, .exit-shock { opacity: 0; }
+.exit-arm { transform-origin: -109px -4px; }
+.exit-swing { transform-origin: -45px -28px; }
+.exit-flinch { transform-origin: 62px 110px; }
+.exit-burst { transform-origin: 22px 44px; }
+.exit-puddle { transform-origin: 44px 113px; }
+.pet-float .pet-exit { transform: translateY(-6px); }
+
+/* The still frame is also the reduced-motion and restored-session pose. */
+@media (prefers-reduced-motion: no-preference) {
+  .pet-exit[data-playing="true"] .exit-arm { animation: reach-in 1.96s both; }
+  .pet-exit[data-playing="true"] .exit-swing { animation: jab var(--jab) var(--windup) 4 both; }
+  .pet-exit[data-playing="true"] .exit-flinch { animation: flinch var(--jab) var(--windup) 4; }
+  .pet-exit[data-playing="true"] .exit-burst { animation: impact-mark var(--jab) var(--windup) 4; }
+  .pet-exit[data-playing="true"] .exit-drops { animation: drops var(--jab) var(--windup) 4; }
+  .pet-exit[data-playing="true"] .exit-puddle { animation: spread .96s 1.19s backwards; }
+  .pet-exit[data-playing="true"] .exit-shock { animation: stunned var(--fall) steps(1) both; }
+  .pet-exit[data-playing="true"] .exit-crosses { animation: crossed-eyes var(--fall) steps(1) both; }
+  .pet-exit[data-playing="true"] .exit-body { animation: topple .53s var(--fall) backwards; }
+}
+@keyframes reach-in {
+  0%,100% { opacity: 0; transform: rotate(78deg) scale(.12); }
+  11%,88% { opacity: 1; transform: rotate(-5deg); }
+  16%,82% { opacity: 1; transform: none; }
+}
+@keyframes jab {
+  0%,100% { transform: rotate(-39deg); }
+  43%,54% { transform: rotate(26deg); }
+}
+@keyframes flinch {
+  0%,38%,100% { transform: none; }
+  52% { transform: translate(6px,-5px) rotate(13deg) scale(.93,1.05); }
+  75% { transform: rotate(3deg) scale(1.09,.87); }
+}
+@keyframes impact-mark {
+  0%,38%,76%,100% { opacity: 0; transform: scale(.36); }
+  46%,58% { opacity: 1; transform: scale(1.04) rotate(-7deg); }
+}
+@keyframes drops {
+  0%,43% { opacity: 0; }
+  51% { opacity: 1; }
+  85% { opacity: 1; transform: translate(-13px,14px); }
+  100% { opacity: 0; transform: translate(-18px,33px); }
+}
+@keyframes stunned { from { opacity: 1; } to { opacity: 0; } }
+@keyframes crossed-eyes { from { opacity: 0; } to { opacity: 1; } }
+@keyframes spread { from { transform: scale(0); } }
+@keyframes topple {
+  0% { transform: none; }
+  20% { transform: translateY(-13px) rotate(-23deg); }
+  58% { transform: translate(4px,9px) rotate(-88deg) scale(.92,.86); }
+  78% { transform: translate(4px,1px) rotate(-78deg) scale(.92); }
+}

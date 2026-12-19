@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUp, ArrowUpRight, Mail } from "lucide-react";
 import { FaGithub, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
 import { ContactForm } from "./contact-form";
+import { ContactCartoon } from "./contact-cartoon";
 import { DeskScene } from "./desk-scene";
 
 const jobs = [
@@ -26,7 +27,7 @@ function AboutDoodle() {
       <g className="held">
         <path fill="var(--paper)" d="M32 56L205 11L221 81L49 124Z" />
         <path d="M42 60L206 19M54 124L43 84M122 107L136 170L146 169L132 104" />
-        <text x="46" y="95" transform="rotate(-14 46 95)" fill="currentColor" stroke="none" fontSize="32" fontFamily="var(--pencil)" fontWeight="700">hire this idiot</text>
+        <text x="51" y="98" transform="rotate(-14 51 98)" fill="currentColor" stroke="none" fontSize="29" textLength="155" lengthAdjust="spacingAndGlyphs" fontFamily="var(--pencil)" fontWeight="700">hire this sick fuck</text>
       </g>
       <path d="M186 155L182 211L236 215L230 154M185 173Q145 192 136 160M185 212L163 250L142 249M228 217L241 252L265 252M230 170Q272 215 278 152L271 141M278 152L282 136M278 152L292 143" />
       <path fill="var(--paper)" d="M207 89Q164 86 164 131Q167 166 215 163Q257 159 248 116Q245 88 206 89Z" />
@@ -99,6 +100,7 @@ export function PortfolioExperience() {
           <p>Have a project, a job, or a particularly good bug report?</p>
           <a className="email" href="mailto:vivekgotstack@gmail.com">vivekgotstack@gmail.com <ArrowUpRight size={19} /></a>
           <Socials />
+          <ContactCartoon />
         </div>
         <ContactForm />
       </section>

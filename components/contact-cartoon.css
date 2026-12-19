@@ -1,0 +1,45 @@
+.contact-comic {
+  width: min(100%, 320px);
+  display: block;
+  margin-top: 18px;
+  font: var(--pen);
+  font-size: 22px;
+}
+.contact-comic > svg { width: 100%; overflow: visible; }
+.contact-comic .comic-label text { fill: currentColor; stroke: none; }
+.contact-comic span { display: inline-flex; align-items: center; gap: 8px; padding: 6px 4px; }
+.contact-comic:hover span { transform: rotate(-2deg); text-decoration: underline; }
+.contact-comic .coder-doodle { transform-origin: 111px 130px; }
+.contact-comic .visitor-doodle { transform-origin: 160px 130px; }
+.contact-comic .comic-cup { transform-origin: 55px 127px; }
+.contact-comic .comic-bar { transform-origin: 145px 110px; }
+.contact-comic .comic-hearts { transform-origin: 165px 50px; }
+@media (prefers-reduced-motion: no-preference) {
+  .rolling .coder-doodle { animation: double-take 2.45s both; }
+  .rolling .visitor-doodle { animation: lean-over 2.45s both; }
+  .rolling .comic-desk { animation: rattle .24s .58s 5; }
+  .rolling .comic-cup { animation: jump-cup .6s .58s 2; }
+  .rolling .comic-bar { animation: blackout 2.45s both; }
+  .rolling .comic-hearts { animation: blush 1.35s .51s both; }
+  .contact-comic:has(.rolling) span { animation: punchline .16s 1.98s backwards; }
+}
+@keyframes double-take {
+  0%, 100% { transform: none; }
+  12% { transform: rotate(-8deg); }
+  24%, 68% { transform: rotate(16deg); }
+  80%, 94% { transform: rotate(-13deg); }
+}
+@keyframes lean-over { 23%, 69% { transform: rotate(11deg); } 80% { transform: rotate(-5deg); } }
+@keyframes rattle { 32% { transform: translate(-2px, -3px); } 67% { transform: translate(3px, 1px); } }
+@keyframes jump-cup { 42% { transform: translateY(-22px) rotate(-18deg); } 86% { transform: rotate(7deg); } }
+@keyframes blackout {
+  0%, 15%, 87%, 100% { transform: scale(0); }
+  21%, 72% { transform: scale(1.1) rotate(-4deg); }
+  44%, 78% { transform: scale(1) rotate(3deg); }
+}
+@keyframes blush {
+  0% { transform: scale(.1) translateY(40px); opacity: 0; }
+  45% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: translateY(-14px) rotate(-7deg); }
+}
+@keyframes punchline { from { opacity: 0; transform: translateY(4px); } }
