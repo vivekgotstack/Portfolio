@@ -7,7 +7,7 @@ import { flushSync } from "react-dom";
 import { useTheme } from "next-themes";
 import { Menu, X } from "lucide-react";
 import { BrandMark } from "./brand-mark";
-import { PetPicker, useActiveSection } from "./pet-companion";
+import { PetPicker, PetPower, useActiveSection } from "./pet-companion";
 
 const links = [
   ["Home", "/#top"],
@@ -39,7 +39,6 @@ export function SiteHeader() {
   const trigger = useRef<HTMLButtonElement>(null);
   const path = usePathname();
   const active = useActiveSection();
-  const switchTime = useDayNight();
 
   useEffect(() => {
     setMenuOpen(false);
@@ -82,17 +81,7 @@ export function SiteHeader() {
         </nav>
         <div className="utilities">
           <PetPicker onOpen={() => setMenuOpen(false)} />
-          <button type="button" className="toggle" onClick={switchTime} aria-label="Toggle day and night" title="Toggle day and night">
-            <svg className="ink" viewBox="0 0 44 44" aria-hidden="true" strokeWidth="2.6">
-              <g className="day-only">
-                <path d="M26 5C14 3 4 12 6 26C9 42 33 43 38 26C19 32 14 12 26 5Z" />
-                <path d="M34 5Q34 11 28 12Q34 12 34 19Q35 12 41 12Q35 11 34 5" fill="currentColor" strokeWidth="1.6" />
-              </g>
-              <g className="night-only">
-                <path d="M24 11C10 9 6 30 20 33C34 36 39 12 22 11M23 2L22 6M7 8L11 11M2 22L6 22M8 37L12 33M22 42L22 37M36 37L33 33M42 21L38 22M37 6L33 11" />
-              </g>
-            </svg>
-          </button>
+          <PetPower onToggle={() => setMenuOpen(false)} />
           <button type="button" ref={trigger} aria-controls="navigation" aria-label={menuOpen ? "Close menu" : "Open menu"}
             className="menu-toggle" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
             {menuOpen ? <X /> : <Menu />}

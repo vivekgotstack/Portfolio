@@ -1,12 +1,24 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { PetButton } from "./pet-companion";
+import { CoffeeThrow } from "./coffee-throw";
+import { LaptopGags } from "./laptop-gags";
+import { PetButton, useDeskPet } from "./pet-companion";
 import { Sky } from "./sky";
 import { BugHunt } from "./bug-hunt";
 import "./desk.css";
 
-const lines = ["literally me", "the bug fought back.", "dear production,", "fuck. he’s dead.", "I can hear CSS.", "HR just joined."];
+const lines = [
+  ["literally me"],
+  ["the bug fought back.", "fuck my jaw.", "merge conflict."],
+  ["dear production,", "to whom it may fuck,", "kind regards, asshole."],
+  ["fuck. he’s dead.", "out of office. forever.", "cause of death? Jira."],
+  ["drink up, dickhead.", "eat mug, fuckface.", "decaf, my arse."],
+  ["HR just joined.", "oh shit. management.", "Satan from payroll."],
+  ["fuck. my kidneys.", "sell the left one.", "cloud’s fucking cheap."],
+  ["git push to hell.", "smells like bacon.", "fried the last cell."],
+];
+const sequence = [1, 6, 7, 2, 3, 5];
 
 function Face() {
   return (
@@ -41,13 +53,18 @@ function Desk() {
     <>
       <path strokeWidth="4.1" d="M12 396Q98 392 212 394L367 395Q440 393 505 395L591 394M35 407Q142 409 264 406L439 407L569 405" />
       <path strokeWidth="2.2" d="M27 399l103-1M207 404l212-2M414 391l71 2M458 409l77 1M41 407l-1 34M54 408l-1 19M552 407l1 34M540 407l1 25M50 412l-7 7m8-1-7 7m505-13-6 7m7-1-7 5" />
+    </>
+  );
+}
+
+function Mug() {
+  return (
       <g className="mug" strokeWidth="3.6">
         <path className="steam" d="M394 312C378 290 415 289 395 263M410 313C393 299 426 291 417 276" strokeWidth="3" />
         <path d="M433 343C466 328 463 375 431 373M434 351Q453 341 434 366" />
         <path fill="var(--paper)" d="M375 330Q375 387 385 391Q413 397 429 390Q436 374 435 330Q408 324 375 330Z"/>
         <path d="M377 332Q399 339 434 332M388 355l7 1M409 356l7-1M394 370l13-2M426 382l5-6m-7 12 6-6" strokeWidth="3" />
       </g>
-    </>
   );
 }
 
@@ -62,7 +79,8 @@ function Laptop() {
   );
 }
 
-function Cartoon() {
+function Cartoon({ coffee }: { coffee: boolean }) {
+  const { selected } = useDeskPet();
   return (
     <svg viewBox="0 0 600 480" className="ink cartoon" strokeWidth="5.2" aria-hidden="true">
       <g className="margins" strokeWidth="3.2">
@@ -74,7 +92,7 @@ function Cartoon() {
       </g>
       <Desk />
       <g className="coder">
-        <path d="M285 231Q272 243 268 301M345 236Q366 251 364 319L359 376" fill="var(--paper)"/>
+        <path d="M268 301Q272 243 288 218L337 216Q366 251 364 319L359 376" fill="var(--paper)"/>
         <path className="typing" fill="var(--paper)" d="M343 279Q372 357 335 362L286 367Q272 369 278 353Q282 346 318 342Q326 340 317 311"/>
         <path className="typing ticks" strokeWidth="2.6" d="M291 327l7 9M302 322l1 10M313 327l-4 8"/>
         <Face />
@@ -84,21 +102,18 @@ function Cartoon() {
           <path d="M423 121l-17-9M423 140l-23 1M476 116l11-15M480 132l26-6"/>
         </g>
       </g>
-      <Laptop />
       <g className="punch" fill="var(--paper)">
-        <path d="M270 302L294 275L261 278L309 246L280 249L314 225L286 229L333 197"/>
+        <path d="M205 272L226 236L207 234L249 217L232 207L278 200L265 188L301 181"/>
         <path d="M291 221L276 157L314 145L330 210Z" fill="currentColor" />
         <path d="M322 202C304 183 296 154 316 132L350 121Q386 111 386 131Q402 138 394 153Q409 160 397 175Q410 201 369 207Q342 216 322 202Z"/>
         <path d="M357 138L385 131M362 158L394 153M370 179L398 175M325 158Q339 122 357 144Q362 151 344 166L349 179"/>
         <path d="M282 128l-30-27M296 121l-8-31M400 111l32-31M412 126l34-10"/>
       </g>
+      <Laptop />
+      <LaptopGags />
       <g className="ghost" fill="var(--paper)" strokeWidth="4">
         <path d="M318 206Q291 189 293 157C296 109 365 106 368 157Q370 179 355 193L364 215L347 208L329 222Z"/>
         <path d="M305 156l10 10m0-11-10 11m30-11 10 10m0-11-10 11M316 181l14-1M305 117q-14-9 18-12t29 4q0 7-39 7"/>
-      </g>
-      <g className="scream" strokeWidth="4">
-        <path d="M210 220L173 203L201 202L165 169M201 119L181 81L207 99L194 59M402 132L433 98L420 129L465 110M412 186L449 167L441 189L468 175" />
-        <path d="M189 238L142 230M407 222L448 243M404 148L441 138M272 80L254 53M370 76L392 44" strokeWidth="2.6" />
       </g>
       <g className="hell" strokeWidth="4.5" fill="var(--paper)">
         <path d="M161 247Q119 218 142 177Q140 202 164 201Q153 158 185 136Q173 176 199 182Q236 145 229 125Q260 142 237 198Q266 189 269 170Q287 227 260 246Z"/>
@@ -107,30 +122,47 @@ function Cartoon() {
         <path d="M197 198l-2 36m-3-22-29 17m36-15 31 3 12-24m-51 40-19 14m24-14 20 11"/>
         <path d="M152 228L128 168M117 151l6 17 14-3-4-15M125 151l3 13" />
       </g>
+      <Mug />
+      {coffee && <CoffeeThrow pet={selected} />}
     </svg>
   );
 }
 
 export function DeskScene() {
+  const { selected, leaving } = useDeskPet();
   const [count, setCount] = useState(0);
-  const [gag, setGag] = useState(0);
+  const [action, setAction] = useState({ gag: 0, caption: 0, pet: selected });
+  const gag = leaving || action.pet !== selected ? 0 : action.gag;
+
   useEffect(() => {
-    if (!gag) return;
-    const timer = setTimeout(() => setGag(0), gag === 4 ? 2100 : 2800);
+    if (!action.gag) return;
+    const timer = setTimeout(() => setAction({ gag: 0, caption: 0, pet: selected }), !gag ? 0 : gag === 4 ? 3000 : 2800);
     return () => clearTimeout(timer);
-  }, [gag]);
+  }, [action, gag, selected]);
+
+  function play(next: number) {
+    if (leaving || next === gag) return;
+    const caption = Math.floor(Math.random() * lines[next].length);
+    setAction({ gag: next, caption, pet: selected });
+  }
+
+  function nextGag() {
+    play(sequence[count % sequence.length]);
+    setCount((n) => n + 1);
+  }
 
   return (
-    <div className="scene" data-gag={gag}>
+    <div className="scene" data-gag={gag} data-exit={leaving}>
       <Sky />
-      <span className="note" aria-live="polite">{lines[gag]}</span>
-      <Cartoon />
+      <span className="note" aria-live="polite">{leaving ? "terms terminated." : lines[gag][gag ? action.caption : 0]}</span>
+      <Cartoon coffee={gag === 4} />
       <BugHunt />
-      <button type="button" className="coffee" aria-label="Drink the coffee" title="One more coffee"
-        onClick={() => setGag(4)} />
+      <button type="button" className="laptop-control" onClick={nextGag} disabled={leaving} aria-label="Play the next laptop gag" title="Tempt fate" />
+      <button type="button" className="coffee" disabled={leaving} aria-label="Throw the coffee" title="Start a coffee fight"
+        onClick={() => play(4)} />
       <div className="desk-pet"><PetButton /></div>
       <button type="button" className="detonator" aria-label="Do not press. Play a cartoon gag"
-        onClick={() => { setGag([1, 2, 3, 5][count % 4]); setCount((n) => n + 1); }}>
+        disabled={leaving} onClick={nextGag}>
         <svg viewBox="0 0 100 68" className="ink" strokeWidth="4" aria-hidden="true">
           <path fill="var(--paper)" d="M10 44Q45 30 90 44L90 59Q52 66 10 59Z"/>
           <g className="plunger">

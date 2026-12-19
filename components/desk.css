@@ -14,6 +14,9 @@
   white-space: nowrap;
 }
 .scene .note { top: 18%; left: 19%; transform: translateX(-50%) rotate(-8deg); }
+.scene:not([data-gag="0"]) .note, .scene[data-exit="true"] .note {
+  width: 42%; white-space: normal; text-align: center; text-wrap: balance; top: 13%; font-size: 4.6cqw;
+}
 .annotation { animation: draw .65s .35s ease-out backwards; stroke-dasharray: 1; }
 .sky {
   width: 23%; aspect-ratio: 1; position: absolute; top: 1%; right: 3%;
@@ -60,8 +63,20 @@
 .scene[data-gag="2"] .finger,
 .scene[data-gag="3"] .shock-face,
 .scene[data-gag="3"] .ghost { display: inline; }
-.scene[data-gag="1"] .punch { animation: punch 2s both; transform-origin: 270px 290px; }
-.scene[data-gag="1"] .head { animation: ouch 2.8s both; }
+.scene[data-gag="1"] .punch { animation: punch 2.8s both; transform-origin: 204px 270px; }
+.scene[data-gag="1"] .coder { transform-origin: 322px 380px; animation: ouch 2.8s both; }
+.scene[data-gag="1"] .head { animation: whiplash 2.8s both; transform-origin: 319px 226px; }
+.scene[data-exit="true"] .typing { visibility: hidden; }
+.scene[data-exit="true"] .head { animation: witness 2.4s both; }
+.scene[data-exit="true"] .normal-face { transform: translateX(44px); }
+.scene[data-exit="true"] .steam { opacity: 0; }
+.scene[data-gag="1"] .typing { animation: none; }
+@keyframes witness { 13%,79% { transform: rotate(13deg); } }
+@keyframes whiplash {
+  0%,11%,100% { transform: none; }
+  17% { transform: rotate(12deg) scaleY(.93); }
+  31% { transform: rotate(-6deg); } 40%,69% { transform: rotate(7deg); }
+}
 .scene[data-gag="1"] .laptop { transform-origin: 227px 390px; animation: recoil .6s both; }
 .scene[data-gag="2"] .finger { transform-origin: 345px 310px; animation: flip-off 2.75s both; }
 .scene[data-gag="2"] .typing { visibility: hidden; }
@@ -69,7 +84,7 @@
 .scene[data-gag="3"] .head { animation: slump 2.8s both; }
 .scene[data-gag="3"] .ghost { animation: ascend 2.8s both; }
 .scene[data-gag="3"] .typing { animation: none; }
-.wired, .scream, .hell { display: none; }
+.wired, .hell { display: none; }
 .scene[data-gag="5"] :is(.hell,.wired) { display: inline; }
 .scene[data-gag="5"] .annotation, .scene[data-gag="5"] .margins { opacity: 0; }
 .scene[data-gag="5"] .hell { animation: inferno 2.8s both; transform-origin: 200px 245px; }
@@ -77,19 +92,6 @@
 @keyframes inferno {
   0%,100% { transform: scaleY(0); } 13% { transform: scaleY(1.1); }
   24%,50%,75% { transform: skewX(-6deg); } 36%,62%,89% { transform: skewX(6deg); }
-}
-.scene[data-gag="4"] :is(.wired,.scream) { display: inline; }
-.scene[data-gag="4"] .scream { transform-origin: 320px 153px; animation: buzz .24s steps(2) infinite; }
-.scene[data-gag="4"] .head { animation: jitters .165s steps(3) infinite; }
-.scene[data-gag="4"] .typing { animation-duration: .48s; }
-.scene[data-gag="4"] .mug { animation: drink 1.2s both; transform-origin: 390px 345px; }
-.scene[data-gag="4"] .laptop { animation: recoil .37s infinite; transform-origin: 230px 380px; }
-@keyframes buzz { 50% { transform: scale(1.11) rotate(6deg); } }
-@keyframes jitters { 0%,100% { transform: translate(-3px,-6px) rotate(-4deg); } 50% { transform: translate(4px,2px) rotate(2deg); } }
-@keyframes drink {
-  0%,100% { transform: none; }
-  19%,49% { transform: translate(-61px,-119px) rotate(-63deg); }
-  72% { transform: translateY(-4px) rotate(8deg); }
 }
 @keyframes rays { to { transform: rotate(360deg); } }
 @keyframes glow { to { opacity: .72; transform: scale(1.08); } }
@@ -113,15 +115,22 @@
 }
 @keyframes steam { to { stroke-dashoffset: -41; } }
 @keyframes pop { 0%, 60% { transform: rotate(-6deg); } 33%, 88% { transform: rotate(4deg) scale(.94); } }
+@media (prefers-reduced-motion: reduce) {
+  .scene[data-gag="1"] .punch { animation: none !important; transform: scale(.48,.77); }
+}
 @keyframes punch {
-  0%, 6%, 85%, 100% { transform: scale(0); }
-  15% { transform: scale(1.2); } 22%, 63% { transform: scale(1); }
+  0%,6%,45%,100% { transform: scale(0); }
+  11% { transform: scale(.34,.71); }
+  16%,21% { transform: scale(.61,.83); }
+  30% { transform: scale(.51,.77); }
+  37% { transform: scale(.44,.51); }
 }
 @keyframes ouch {
-  0%, 9%, 100% { transform: none; }
-  13% { transform: translate(126px,-42px) rotate(59deg); }
-  19%, 58% { transform: translate(78px,-14px) rotate(32deg); }
-  72% { transform: rotate(-14deg); } 83% { transform: rotate(5deg); }
+  0%,11%,100% { transform: none; }
+  16% { transform: rotate(14deg); }
+  22%,35% { transform: rotate(11deg); }
+  46% { transform: rotate(-4deg); }
+  57%,69% { transform: rotate(3deg); }
 }
 @keyframes recoil { 23% { transform: skewX(18deg) scaleY(.85); } 58% { transform: skewX(-6deg); } }
 @keyframes flip-off {

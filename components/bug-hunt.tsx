@@ -82,7 +82,6 @@ export function BugHunt() {
 
   return (
     <>
-      <button type="button" className="laptop-control" onClick={open} aria-label="Play Bug Hunt" title="Play Bug Hunt" />
       <button type="button" className="bug-invite" onClick={open}>
         <Bug /> kill bugs
       </button>

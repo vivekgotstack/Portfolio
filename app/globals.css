@@ -43,7 +43,7 @@ button, a { touch-action: manipulation; }
 .wordmark { display: flex; align-items: center; font: 700 36px/.85 var(--marker); letter-spacing: -2.4px; transform: rotate(-4deg); padding-top: 7px; }
 .wordmark svg { width: 43px; margin: -13px 5px 0 -6px; transition: transform .3s; }
 .wordmark:hover svg { transform: rotate(-20deg); }
-nav, .utilities, .pick-trigger, .menu-toggle, .toggle, .actions, .socials, .socials a, footer, footer a, .email, .text-link, .button {
+nav, .utilities, .pick-trigger, .menu-toggle, .pet-power, .actions, .socials, .socials a, footer, footer a, .email, .text-link, .button {
   display: flex; align-items: center;
 }
 nav { gap: clamp(26px,3vw,50px); font: var(--pen); font-size: 23px; }
@@ -53,9 +53,8 @@ nav a:is([aria-current],:hover,:focus-visible) svg { stroke-dashoffset: 0; }
 nav a:hover { transform: rotate(-4deg); }
 .utilities { gap: 20px; }
 .menu-toggle { display: none; }
-.toggle { justify-content: center; width: 40px; height: 44px; transition: transform .25s; }
-.toggle:hover { transform: scale(1.12) rotate(-20deg); }
-.toggle svg { width: 34px; }
+.pet-power { justify-content: center; gap: 6px; min-width: 80px; height: 44px; font: var(--pen); font-size: 21px; white-space: nowrap; transition: transform .2s; }
+.pet-power:hover { transform: rotate(-5deg); text-decoration: underline; }
 .hero {
   display: grid; grid-template-columns: 47% 53%; align-items: center;
   min-height: clamp(650px, calc(100svh - 86px), 880px); position: relative; padding: 45px 0 110px;
@@ -142,8 +141,8 @@ footer { padding: 32px 120px 32px 0; font-size: 21px; justify-content: space-bet
   .header-inner { height: 70px; }
   .wordmark { font-size: 30px; }
   .wordmark svg { width: 37px; }
-  .toggle, .menu-toggle { display: flex; width: 34px; height: 44px; justify-content: center; }
-  .toggle svg { width: 30px; }
+  .menu-toggle { display: flex; width: 34px; height: 44px; justify-content: center; }
+  .pet-power { min-width: 64px; font-size: 18px; gap: 3px; }
   nav { display: none; }
   nav.is-open {
     display: flex; align-items: start; gap: 4px; position: absolute; right: 0; top: calc(100% + 6px);
@@ -182,6 +181,9 @@ footer { padding: 32px 120px 32px 0; font-size: 21px; justify-content: space-bet
   .intro .actions { gap: 12px; }
   footer { font-size: 16px; padding-right: 64px; }
   .wordmark { font-size: 28px; }
+  .pet-power svg { display: none; }
+  .pet-power { min-width: 48px; }
+  .pick-trigger svg:first-child { display: none; }
 }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes flip-in { from { opacity: 0; translate: 0 12px; rotate: -1.7deg; } }

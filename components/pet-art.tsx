@@ -1,17 +1,19 @@
 export type PetId = "mochi" | "byte" | "pip";
 
 // The same ground line and pivot points let each animal share the jump and wave.
-export function PetArt({ id }: { id: PetId }) {
+export function PetArt({ id, upright = false }: { id: PetId; upright?: boolean }) {
   return (
     <svg viewBox="0 0 130 125" aria-hidden="true" className="ink animal" strokeWidth="3.6">
-      <g className="tail">
+      <g className="tail" visibility={upright ? "hidden" : undefined}>
         {id === "mochi" && <path d="M83 103Q112 112 110 82C108 60 128 61 124 72Q123 75 120 80Q126 122 81 114" />}
         {id === "byte" && <path fill="var(--paper)" d="M79 109C95 124 119 109 119 85Q116 60 126 56Q92 59 92 84Q93 95 81 95M101 68L101 80L111 75L109 85L118 82" />}
         {id === "pip" && <path d="M83 107Q118 124 122 89C126 58 94 62 104 80Q109 86 112 77" strokeWidth="6" />}
       </g>
-      <g className="pet-breathe">
+      <g className={upright ? "bully-face" : "pet-breathe"}>
+        {!upright && <>
         <path fill="var(--paper)" d="M36 60Q25 76 22 104Q20 113 29 113L40 112Q47 117 54 113L86 114Q98 112 95 98Q94 83 78 57Z" />
         <path d="M71 91Q55 87 60 108Q53 108 54 113M39 92L39 109M42 105Q51 105 50 111" />
+        </>}
         <g className="pet-head" fill="var(--paper)">
           {id === "mochi" && (
             <>
@@ -35,8 +37,9 @@ export function PetArt({ id }: { id: PetId }) {
             </>
           )}
           <path className="blink" d="M33 45v3M60 44v3" strokeWidth="5.5" />
+          {upright && <path className="brows" d="M22 33L40 41M54 41L73 31" strokeWidth="5.6" />}
         </g>
-        <g className="pet-wave">
+        <g className="pet-wave" visibility={upright ? "hidden" : undefined}>
           <path fill="var(--paper)" d="M29 86Q15 81 14 89Q12 95 27 98" />
         </g>
       </g>
