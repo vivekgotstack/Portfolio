@@ -35,6 +35,7 @@
   .brew-cup { animation: chug var(--cut) both; }
   .brew-drink { animation: last-shot var(--cut) both; }
   .brew-arm { animation: lift-cup var(--cut) both; }
+  .brew-grip { animation: last-shot var(--cut) both; }
   .brew-look { animation: check-drink var(--cut) steps(1) both; }
   .brew-sip { animation: drink-up var(--cut) steps(1) both; }
   .brew-swallow { animation: gulp var(--cut) both; }
@@ -78,10 +79,10 @@
 }
 @keyframes last-shot { 0%,74% { opacity: 0; } 76%,100% { opacity: 1; } }
 @keyframes lift-cup {
-  0%,73% { d: path("M292 283Q341 379 337 317"); }
-  78%,81%,94%,100% { d: path("M292 283Q358 407 391 291"); }
-  84%,91% { d: path("M292 283Q416 292 350 111"); }
-  87% { d: path("M292 283Q418 265 335 95"); }
+  0%,73% { d: path("M292 283Q341 379 332 306"); }
+  78%,81%,94%,100% { d: path("M292 283Q434 422 401 280"); }
+  84%,91% { d: path("M292 283Q438 293 340 109"); }
+  87% { d: path("M292 283Q438 263 326 94"); }
 }
 @keyframes check-drink { 0%,92% { opacity: 1; } 83%,95%,100% { opacity: 0; } }
 @keyframes drink-up { 0%,92%,100% { opacity: 0; } 83% { opacity: 1; } }

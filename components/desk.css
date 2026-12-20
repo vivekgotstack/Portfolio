@@ -17,7 +17,6 @@
 .scene:not([data-gag="idle"]) .note, .scene[data-exit="true"] .note {
   width: 42%; white-space: normal; text-align: center; text-wrap: balance; top: 13%; font-size: 4.6cqw;
 }
-.annotation { animation: draw .65s .35s ease-out backwards; stroke-dasharray: 1; }
 .sky {
   width: 23%; aspect-ratio: 1; position: absolute; top: 1%; right: 3%;
   z-index: 1;
@@ -54,8 +53,8 @@
 .detonator .ticks { animation: pop 2.4s steps(1) infinite; transform-origin: 50px 52px; }
 /* Each pose is drawn against the same skull and neck. */
 .head > :is(.suspicious,.rage-face,.smug,.glare,.wired,.wince), .finger { display: none; }
-.scene:not([data-gag="idle"]) :is(.normal-face,.annotation),
-.scene[data-exit="true"] :is(.normal-face,.annotation,.steam) { display: none; }
+.scene:not([data-gag="idle"]) .normal-face,
+.scene[data-exit="true"] :is(.normal-face,.steam) { display: none; }
 .exchange { display: grid; align-items: center; min-height: 2em; }
 .exchange > span { grid-area: 1 / 1; }
 .exchange > span:first-child { animation: ask .16s var(--pause,1.2s) both; }

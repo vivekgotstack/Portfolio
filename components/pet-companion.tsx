@@ -50,7 +50,7 @@ type Section = keyof typeof dialogue;
 const shared: Record<Section, string[]> = {
   top: [
     "He told me to play dead. I pointed at his fucking social life.",
-    "The laptop knows one trick. It’s the same one he showed his boss.",
+    "Click the laptop three times. That’s how he lost two jobs and a character reference.",
     "The button says don’t. So did his doctor. Look how well that went.",
     "His emergency contact is me. I can’t even open the fucking door.",
     "I asked for a scratching post. He bought a headstone with his name on it. That’ll do.",
@@ -215,13 +215,10 @@ export function PetProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!message) return;
-    const dismiss = () => setMessage(null);
-    const timer = window.setTimeout(dismiss, 7600);
-    window.addEventListener("scroll", dismiss, { once: true, passive: true });
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener("scroll", dismiss);
-    };
+    // Inertial scrolling can outlast a section change or a tap on the pet.
+    // Only a new section, dismissal or this message's own timer can clear it.
+    const timer = window.setTimeout(() => setMessage(null), 7600);
+    return () => window.clearTimeout(timer);
   }, [message]);
 
   useEffect(() => {
@@ -241,6 +238,8 @@ export function PetProvider({ children }: { children: ReactNode }) {
   }
 
   function speak() {
+    setSleeping(false);
+    setEating(false);
     setInteraction((count) => count + 1);
   }
 
@@ -281,14 +280,14 @@ export function PetProvider({ children }: { children: ReactNode }) {
 }
 
 export function PetButton() {
-  const { selected, exit, speak, sleeping, nap, eating } = useCompanion();
+  const { selected, exit, speak, sleeping, eating } = useCompanion();
   const [jump, setJump] = useState(false);
   if (exit) return <PetExit id={exit.id} playing={exit.playing} />;
   if (!selected) return null;
   return (
     <button type="button" className={"pet-button" + (sleeping ? " sleeping" : "") + (eating ? " eating" : "")}
       aria-label={(sleeping ? "Wake " : "Play with ") + pets.find((p) => p.id === selected)?.name}
-      onClick={() => { if (sleeping) nap(); else { setJump(true); speak(); } }}>
+      onClick={() => { setJump(true); speak(); }}>
       {sleeping && <i aria-hidden="true">z Z Z</i>}
       {eating && <><Cookie className="biscuit" aria-hidden="true" /><i aria-hidden="true">♥</i></>}
       <span className={jump ? "jump" : ""} onAnimationEnd={(e) => { if (e.animationName === "jump") setJump(false); }}>

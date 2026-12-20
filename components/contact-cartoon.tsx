@@ -65,7 +65,7 @@ function Drink() {
     <g className="brew-drink">
       <path d="M177 207Q139 259 153 395M268 203Q308 278 307 396M161 267Q103 293 110 400"/>
       <path fill="currentColor" d="M216 269Q206 282 213 332Q217 344 226 332Q228 258 216 269Z"/>
-      <path className="brew-arm" strokeWidth="8" d="M292 283Q358 407 391 291"/>
+      <path className="brew-arm" strokeWidth="8" d="M292 283Q434 422 401 280"/>
       <g transform="translate(-171 -84) scale(1.24)">
         <OpHead />
         <g className="brew-look">
@@ -91,9 +91,13 @@ function Cup() {
       <path d="M319 275Q355 273 325 338L315 343M319 289Q341 276 322 316" fill="none"/>
       <path d="M211 226Q221 280 248 378L315 379Q321 284 329 232L303 228Z"/>
       <path d="M212 226Q288 257 329 232Q289 220 212 226Z"/>
-      <text x="275" y="301" transform="rotate(-3 275 301)" textLength="81" lengthAdjust="spacingAndGlyphs"
+      <text x="275" y="301" textAnchor="middle" transform="rotate(-3 275 301)" textLength="78" lengthAdjust="spacingAndGlyphs"
         fontFamily="var(--marker)" fontSize="42" fill="currentColor" stroke="none">DECAF</text>
       <path d="M244 312l65-4m-53 11 36-2" strokeWidth="3"/>
+      <g className="brew-grip">
+        <path d="M340 289q-26-12-28 1-14 7-3 15-7 19 26 14 16-15 5-30Z"/>
+        <path d="M312 291l12 4m-14 10 13 2" strokeWidth="4"/>
+      </g>
     </g>
   );
 }

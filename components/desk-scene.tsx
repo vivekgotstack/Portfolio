@@ -121,7 +121,6 @@ function Cartoon({ gag }: { gag: Gag | "idle" }) {
         <path d="M57 230l-2 17M47 239l17-2M433 207l1 20M423 218l21-2M156 60l1 13M150 67l13-2" />
         <path className="glint small-star" d="M502 179Q505 197 491 202Q506 200 511 218Q509 200 525 194Q507 198 502 179Z" />
         <path className="night-only" d="M207 30l2 22M199 43l20-4M557 247l13-4M563 239l2 12M84 285v12M77 291h15"/>
-        <path className="annotation" pathLength="1" d="M129 124C149 158 206 150 191 129C177 110 161 167 227 166M213 154L229 166L213 176" />
       </g>
       <Desk />
       <g className="coder">
@@ -190,7 +189,7 @@ export function DeskScene() {
     gag === "siren" ? ["that was staging, right?", "oh, fuck. production."] :
     gag === "clock" ? ["rise and shine.", "snooze that, asshole."] :
     gag === "coffee" ? ["one flat white.", "now hold the fuck still."] :
-    "literally me";
+    null;
 
   return (
     <div className="scene" data-gag={gag} data-exit={leaving}>
