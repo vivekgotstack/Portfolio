@@ -1,0 +1,41 @@
+.squash-bounce {
+  transform-origin: 95px 190px;
+  animation: squash-bounce .32s var(--flinch) both;
+}
+.squash-specs, .squash-cane, .squash-curl, .squash-tail {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: squash-hop .44s var(--flinch) both;
+}
+.squash-cane { --hop: -47px; --tilt: 52deg; }
+.squash-tail { --hop: -3px; --tilt: -27deg; }
+.squash-curl { --hop: -5px; --tilt: 45deg; }
+.squash-dot-left, .squash-dot-right {
+  animation: squash-dot .38s var(--flinch) both;
+}
+.squash-dot-right { --inward: -34px; --drop: 36px; }
+.squash-blot { transform-origin: 64px 189px; animation: squash-blot .4s var(--flinch) both; }
+
+@keyframes squash-bounce {
+  0% { transform: scale(1.025, .46); }
+  31% { transform: scale(.92, 1.22); }
+  55% { transform: scale(1.01, .83); }
+  78% { transform: scale(.99, 1.06); }
+  100% { transform: none; }
+}
+@keyframes squash-hop {
+  0% { transform: none; }
+  32% { transform: translateY(var(--hop, -30px)) rotate(var(--tilt, -18deg)); }
+  65% { transform: rotate(5deg); }
+  82% { transform: translateY(-3px) rotate(-3deg); }
+  100% { transform: none; }
+}
+@keyframes squash-dot {
+  0% { transform: translate(var(--inward, 32px), 22px); }
+  44% { transform: translateY(-20px); }
+  100% { transform: translateY(var(--drop, 18px)); }
+}
+@keyframes squash-blot {
+  0% { transform: scale(.14, .5); }
+  100% { transform: none; }
+}

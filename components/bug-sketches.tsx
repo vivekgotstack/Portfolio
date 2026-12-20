@@ -1,4 +1,41 @@
+import type { ReactNode } from "react";
+import "./bug-sketches.css";
+
 type Pose = { hit?: boolean };
+
+function Pancake({ children }: { children: ReactNode }) {
+  return (
+    <g className="bug-down" strokeWidth="5.4">
+      <g fill="#bd1c21" stroke="none">
+        <path className="squash-blot" d="M43 183Q8 188 18 193Q20 195 40 194Q24 202 48 202Q66 202 76 196Q103 196 107 190L86 183Z"/>
+        <path className="squash-dot-left" d="M17 174Q3 167 5 161Q14 153 17 174Z"/>
+        <path className="squash-dot-right" d="M157 159Q164 139 171 147Q177 153 157 159Z"/>
+        <path d="M12 198q9-4 11 1t-11 3q-6-2 0-4"/>
+      </g>
+      <g className="squash-bounce">{children}</g>
+    </g>
+  );
+}
+
+export function GrannyPancake() {
+  return (
+    <Pancake>
+      <path d="M130 179L168 166L170 158M135 185L175 184L181 177M52 183L9 186" />
+      <path fill="var(--paper)" d="M78 174Q130 152 148 170L153 187Q131 194 90 190Z"/>
+      <path fill="var(--paper)" d="M32 163L36 179Q44 195 92 188Q127 189 123 164L112 145L55 142Z"/>
+      <path fill="var(--paper)" d="M32 174Q13 162 23 151Q30 137 63 139Q93 123 118 138Q124 144 130 144L129 151L111 154L80 149L67 146Q56 159 32 158Z"/>
+      <path d="M67 146Q99 146 108 140M94 167Q108 175 93 174" strokeWidth="3.6"/>
+      <path d="M77 179Q84 171 90 178Q88 187 77 181Z" fill="currentColor"/>
+      <path d="M116 186Q128 196 149 196" />
+      <path className="squash-cane" d="M113 194Q113 184 103 188Q97 190 102 199L179 195M178 191L179 200"/>
+      <g className="squash-specs">
+        <path d="M34 157L54 160M84 159L95 157"/>
+        <path fill="var(--paper)" d="M54 159C57 146 86 147 84 160C81 174 54 177 54 159ZM94 157C95 141 120 141 122 154Q124 166 111 168Q94 171 94 157Z"/>
+        <path d="M69 160v1m38-5v1" strokeWidth="6.6" />
+      </g>
+    </Pancake>
+  );
+}
 
 function DogHead() {
   return (
@@ -19,11 +56,18 @@ export function Dog({ hit }: Pose) {
         <DogHead />
       </g>
       {hit && (
-        <g className="bug-down" strokeWidth="6.4">
-          <path d="M113 177Q120 186 111 198Q136 202 139 176"/>
-          <path fill="var(--paper)" d="M65 106L151 104L150 119L136 126Q166 129 165 143Q165 156 145 156L144 167L176 164Q183 185 160 188L131 190Q102 190 78 173L60 148" />
-          <g transform="translate(-10 224) scale(.73) rotate(-90)"><DogHead /></g>
-        </g>
+        <Pancake>
+          <g strokeWidth="6.6" fill="var(--paper)">
+            <path className="squash-tail" d="M134 169Q170 167 174 130Q191 158 159 179Z"/>
+            <path d="M91 164Q135 154 149 170L170 169Q185 175 176 186L130 188Q102 194 86 186Z"/>
+            <path d="M49 152Q70 138 102 147Q133 160 151 176Q146 191 119 184L111 176Q109 193 56 188Q38 187 37 173Q20 184 11 177Q10 163 49 152Z"/>
+            <path d="M33 184Q17 182 19 193L55 193L60 187M98 186L100 196L135 194Q136 182 121 185"/>
+          </g>
+          <path d="M51 162Q56 148 70 155Q80 167 67 171Q51 174 51 162ZM82 160Q87 148 100 155Q109 168 94 170Q81 171 82 160Z" strokeWidth="4"/>
+          <path d="M61 161v1m30-2v1" strokeWidth="6.5"/>
+          <path fill="currentColor" d="M65 177Q69 171 87 175L84 181Q66 184 65 177Z" />
+          <path fill="var(--paper)" d="M76 184Q75 201 88 197Q94 193 89 185Z" strokeWidth="4"/>
+        </Pancake>
       )}
     </svg>
   );
@@ -51,12 +95,14 @@ export function Baby({ hit }: Pose) {
         <BabyHead />
       </g>
       {hit && (
-        <g className="bug-down">
-          <path d="M111 140L110 117M144 145L176 128L176 119M147 169L167 191L177 187"/>
-          <path fill="var(--paper)" d="M99 142Q111 126 144 137Q159 145 151 174Q134 191 103 177Z"/>
-          <path d="M124 172Q125 193 110 199"/>
-          <g transform="translate(1 238) scale(.82) rotate(-90)"><BabyHead /></g>
-        </g>
+        <Pancake>
+          <path d="M59 181L9 184M119 179L181 177M121 185L149 198L165 195M52 184L29 197L18 194"/>
+          <path fill="var(--paper)" d="M38 176Q104 140 147 173Q162 190 114 191Q46 198 38 176Z"/>
+          <path fill="var(--paper)" d="M86 142Q32 140 24 167Q20 188 83 187Q136 188 139 167Q133 141 86 142Z"/>
+          <path className="squash-curl" d="M83 145Q65 134 72 121Q81 112 88 120Q88 130 76 121Q67 108 85 100" />
+          <path d="M67 161v1m17-2v1" strokeWidth="7"/>
+          <path d="M58 153l10-3m15 0 9 2M65 177Q71 166 85 174Q88 182 72 181Z" strokeWidth="4" />
+        </Pancake>
       )}
     </svg>
   );
