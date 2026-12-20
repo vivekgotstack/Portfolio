@@ -1,0 +1,108 @@
+.scene[data-gag="receipt"] { --pause: 1.85s; }
+.scene[data-gag="call"] { --pause: 2.1s; }
+.scene:is([data-gag="receipt"], [data-gag="call"]) :is(.margins, .steam, .ring, .typing.ticks) {
+  display: none;
+}
+.scene:is([data-gag="receipt"], [data-gag="call"]) .typing { animation: none; }
+.scene:is([data-gag="receipt"], [data-gag="call"]) .laptop { transform: none !important; }
+.inbox-before { animation: inbox-out var(--pause) steps(1, end) both; }
+.inbox-after { animation: inbox-in var(--pause) steps(1, end) both; }
+@keyframes inbox-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes inbox-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* The top fold feeds continuously, then the last fold drops over the lid. */
+.paper-feed {
+  transform-origin: 210px 272px;
+  animation: feed-invoice .65s steps(8) both;
+}
+.line-items { animation: feed-items .6s steps(12) 3; }
+.offer-slip {
+  transform-origin: 151px 277px;
+  animation: flop-invoice .42s calc(var(--pause) - .25s) both;
+}
+@keyframes feed-invoice {
+  0% { transform: scaleY(0); }
+  55% { transform: scaleY(.72) skewX(4deg); }
+  85% { transform: scaleY(1.04); }
+  100% { transform: none; }
+}
+@keyframes feed-items { from { transform: translateY(-84px); } to { transform: none; } }
+@keyframes flop-invoice {
+  0% { transform: scaleY(0); }
+  61% { transform: scaleY(1.1) skewX(3deg); }
+  80% { transform: scaleY(.95); }
+  100% { transform: none; }
+}
+.scene[data-gag="receipt"] .head { animation: read-offer 4.8s both; }
+.offer-shock { animation: inbox-out 1.4s steps(1, end) var(--pause) both; }
+.offer-defeat { animation: inbox-in 1.4s steps(1, end) var(--pause) both; }
+.offer-twitch {
+  transform-origin: 322px 168px;
+  animation: eye-spasm 1.4s var(--pause) both;
+}
+@keyframes eye-spasm {
+  0%, 22%, 32%, 41%, 49%, 73%, 88%, 100% { transform: none; }
+  26%, 45%, 81% { transform: scaleY(.25) rotate(-7deg); }
+}
+@keyframes read-offer {
+  0%, 100% { transform: none; }
+  32%, 38% { transform: rotate(-7deg); }
+  42% { transform: rotate(10deg) translateY(-3px); }
+  48%, 66% { transform: rotate(5deg); }
+  73%, 95% { transform: translateY(10px) rotate(-9deg); }
+}
+
+.scene[data-gag="call"] .head { animation: funeral-call 4.8s both; }
+.call-yell {
+  transform-origin: 289px 199px;
+  animation: yelled-syllables .7s steps(5) 3;
+}
+.call-indicator {
+  transform-origin: 162px 238px;
+  animation: mic-pop .28s both, mic-alarm .35s var(--pause);
+}
+.broadcast {
+  transform-origin: 131px 180px;
+  animation: mic-waves .6s var(--pause) 4;
+}
+.call-pucker {
+  transform-origin: 288px 203px;
+  animation: swallow-words .35s var(--pause) both;
+}
+.call-sweat { animation: cold-sweat 1.13s calc(var(--pause) + .2s) 2 both; }
+@keyframes funeral-call {
+  0%, 100% { transform: none; }
+  5%, 20%, 34%, 43% { transform: rotate(-7deg) translateY(3px); }
+  11%, 26%, 39% { transform: rotate(4deg); }
+  47%, 59% { transform: rotate(6deg) translateY(-3px); }
+  90%, 96% { transform: translateY(14px) rotate(-5deg); }
+}
+@keyframes yelled-syllables {
+  0%, 38%, 71%, 100% { transform: none; }
+  24%, 88% { transform: scale(.89, .34); }
+  55% { transform: scale(.96, .7); }
+}
+@keyframes mic-pop {
+  0% { transform: scale(0); }
+  70% { transform: scale(1.07); }
+  100% { transform: none; }
+}
+@keyframes mic-alarm {
+  28% { transform: rotate(6deg); }
+  67% { transform: rotate(-4deg); }
+}
+@keyframes mic-waves {
+  0%, 100% { transform: scale(.92); opacity: .5; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+@keyframes swallow-words {
+  0% { transform: none; }
+  70% { transform: scaleX(.32); }
+  100% { transform: scaleX(.52); }
+}
+@keyframes cold-sweat {
+  0% { transform: translateY(-4px); opacity: 0; }
+  24% { opacity: 1; }
+  83% { transform: translate(5px, 40px); opacity: 1; }
+  100% { transform: translate(4px, 52px); opacity: 0; }
+}

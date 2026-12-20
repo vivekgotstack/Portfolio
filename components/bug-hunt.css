@@ -11,13 +11,20 @@
 .bug-invite svg { width: max(7cqw, 32px); animation: granny-peek 4s ease infinite; }
 .bug-invite:hover { text-decoration: underline; }
 .granny-nod { transform-origin: 54px 127px; animation: granny-nod 2.5s ease-in-out infinite; }
-.granny-specs { transform-origin: 76px 62px; }
-.bonked .granny-specs { animation: specs-fly .57s both; }
-.granny-stance { transform-origin: 93px 196px; }
 .granny-elbow { transform-origin: 56px 136px; animation: granny-swing 2.5s infinite; }
-.bonked .granny-stance { animation: granny-bonk .14s both; }
-.granny-pancake { transform-origin: 95px 197px; animation: pancake-pop .32s .12s both; }
-.granny-splat { transform-origin: 93px 44px; animation: granny-splat .24s .13s both; }
+.bug-stance .dog-tail { transform-origin: 40px 147px; animation: puppy-wag .37s ease-in-out infinite alternate; }
+.bug-stance .baby-curl { transform-origin: 86px 55px; animation: bounce-curl 1.1s ease-in-out infinite; }
+.bug-stance .baby-arm { transform-origin: 90px 143px; animation: baby-wave 1.1s steps(3) infinite; }
+.game .dog { --flinch: 40ms; }
+.game .baby { --flinch: 65ms; }
+.game .granny { --flinch: 55ms; }
+/* Hold the two poses on opposite sides of one cut, then settle on the floor. */
+.bonked .bug-stance {
+  transform-origin: 93px 104px;
+  animation: flinch var(--flinch) linear forwards;
+}
+.bug-down { animation: landed var(--flinch) steps(1,end) both, ink-settle .18s var(--flinch) steps(2) both; }
+.bug-down .blink { animation: none; }
 .game {
   margin: auto; width: min(92vw,580px); border-radius: 7px 15px 5px 12px;
   border: 3px solid; background: var(--paper) url('/paper.svg'); color: var(--ink);
@@ -32,26 +39,30 @@ body:has(.game[open]) { overflow: hidden; }
 .game h2 { font-size: clamp(28px,7vw,51px); margin: 0; }
 .game-start { display: grid; justify-items: center; gap: 25px; padding: 22px 0; }
 .game-start svg { width: min(56%,218px,36dvh); }
+.bug-lineup { display: flex; align-items: end; width: min(100%,64dvh); }
+.bug-lineup svg { width: 33.333%; }
 .game p { text-align: center; text-wrap: balance; font-size: 17px; }
 .score { font: var(--pen); margin: 22px 0 16px; font-size: clamp(19px,4vw,25px); }
 .board { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 20px; }
 .board button { border: 2px dashed #999; aspect-ratio: 1; border-radius: 9% 4%; position: relative; display: grid; place-items: center; }
 .board button span { position: absolute; left: 6px; top: 2px; font: var(--pen); font-size: 18px; }
-.board svg { width: 87%; animation: granny-in .15s ease-out; }
-.board .bonked { animation: granny-settle 1.2s both; }
-@keyframes granny-bonk {
-  0% { transform: none; }
-  84% { transform: scale(1.07,.28); opacity: 1; }
-  100% { transform: scale(1.08,.16); opacity: 0; }
+.board svg { width: 87%; }
+.board svg:not(.bonked) { animation: granny-in .1s ease-out; }
+@keyframes flinch {
+  0% { visibility: visible; }
+  95% { transform: translateY(-3px) scale(1.015,.93); }
+  100% { visibility: hidden; }
 }
-@keyframes specs-fly {
-  18% { transform: translate(38px,-5px) rotate(-39deg); }
-  67% { transform: translate(25px,42px) rotate(200deg); }
-  100% { transform: translate(17px,43px) rotate(341deg); }
+@keyframes landed { from { visibility: hidden; } to { visibility: visible; } }
+@keyframes ink-settle {
+  0% { transform: translate(-3px, 2px); }
+  33% { transform: translate(2px, -4px); }
+  66% { transform: translate(1px, 2px); }
+  100% { transform: none; }
 }
-@keyframes pancake-pop { 0% { transform: scale(1,.05); } 46% { transform: scale(.96,1.11); } 100% { transform: none; } }
-@keyframes granny-splat { 0% { transform: scale(0); } 61% { transform: scale(1.09); } 100% { transform: none; } }
-@keyframes granny-settle { 0%,65% { opacity: 1; } 100% { opacity: .45; } }
+@keyframes puppy-wag { from { transform: rotate(-13deg); } to { transform: rotate(17deg); } }
+@keyframes bounce-curl { 40% { transform: scaleY(.74) rotate(-13deg); } 64% { transform: scaleY(1.07) rotate(8deg); } }
+@keyframes baby-wave { 50% { transform: rotate(9deg); } }
 @keyframes granny-swing { 48% { transform: rotate(14deg); } }
 @keyframes granny-nod { 42%,54% { transform: rotate(4deg) translateY(2px); } 68% { transform: rotate(-2deg); } }
 @keyframes granny-peek { 40% { transform: rotate(-14deg); } 75% { transform: translateY(2px) rotate(10deg); } }

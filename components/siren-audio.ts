@@ -47,23 +47,33 @@ export function playSiren(): () => void {
   for (let i = 0; i < 4; i++) {
     sound(i * 0.25, 0.35, 0.58, "sine", i % 2 ? 970 : 590, i % 2 ? 590 : 970);
   }
-  for (const at of [1.55, 1.78]) {
-    for (let i = 0; i < 3; i++) sound(at + i * 0.024, 0.046, 0.55, "square", 2100, 680);
-    sound(at + 0.064, 0.15, 0.45, "sine", 1440);
+  // The server counts down, then an old-fashioned cartoon whistle falls.
+  [780, 980, 1280].forEach((hz, i) => sound(.33 + .67 * i, .18, .52, "triangle", hz));
+  sound(1.86, .64, .41, "sine", 1640, 1080, 640, 150);
+  sound(2.48, .95, .9, "triangle", 204, 85, 54, 37);
+
+  const noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+  const samples = noise.getChannelData(0);
+  for (let i = 0; i < samples.length; i++) {
+    samples[i] = (Math.random() * 2 - 1) * (1 - i / samples.length) ** 2;
   }
-  sound(2.65, 0.31, 0.95, "triangle", 175, 43);
-  sound(2.662, 0.09, 0.55, "sawtooth", 980, 130);
-  for (const at of [2.98, 3.57]) {
-    sound(at, 0.4, 0.75, "triangle", 360, 910, 380, 610, 205);
-    sound(at + 0.23, 0.21, 0.5, "sine", 940, 1530, 700);
+  const burst = ctx.createBufferSource();
+  const filter = ctx.createBiquadFilter();
+  burst.buffer = noise;
+  filter.type = "lowpass";
+  filter.frequency.setValueAtTime(2900, start + 2.48);
+  filter.frequency.exponentialRampToValueAtTime(220, start + 3.37);
+  burst.connect(filter).connect(master);
+  burst.start(start + 2.48);
+  sound(3.61, .56, .25, "sine", 660, 486, 346, 135);
+  sound(4.66, .2, .3, "triangle", 230, 114, 63);
+
+  // Wood on wood, a softer bounce, then one lonely tear.
+  for (const at of [6.14, 6.45]) {
+    sound(at, .14, at === 6.14 ? .85 : .35, "triangle", 630, 180);
+    sound(at, .1, .26, "square", 955, 370);
   }
-  for (const at of [4.18, 4.3]) sound(at, 0.13, 0.75, "triangle", 430, 115);
-  for (const hz of [2317, 3121, 4219, 5773]) sound(4.45, 0.42, 0.18, "square", hz);
-  for (const at of [5.4, 6.15, 6.91]) {
-    sound(at, 0.16, 0.48, "triangle", 159, 65);
-    sound(at + 0.04, 0.24, 0.32, "sine", 640, 1140, 690);
-  }
-  sound(7.45, 0.72, 0.86, "sawtooth", 159, 92, 131, 78, 102, 48, 72, 36);
-  sound(7.71, 0.32, 0.55, "triangle", 125, 45, 84, 39);
+  sound(6.63, .23, .33, "sine", 621);
+  sound(7.93, .2, .45, "sine", 430, 1170, 810);
   return stop;
 }

@@ -2,80 +2,125 @@
 
 import { useState } from "react";
 import { Play, RotateCcw } from "lucide-react";
+import { OpHead, ShirtMark } from "./op-art";
 import "./contact-cartoon.css";
 
-function Developer() {
+const paper = "var(--paper)";
+
+function CloseUp() {
   return (
-    <>
-      <path fill="var(--paper)" d="M62 225Q39 202 59 156L76 133Q60 116 84 109L163 107Q190 109 180 135Q208 151 207 225Z" />
-      <path d="M76 132L122 159L180 135M107 153L108 174M143 150L140 167M84 153Q51 221 134 209L142 198" />
-      <path d="M74 177l7-8-2 8M78 198l8-7m-4 12 5-5M119 146l8-3" strokeWidth="2.3" />
-      <g className="shake-head">
-        <path d="M118 29Q116 10 137 5M123 25Q132 15 150 18M115 24L103 12" />
-        <path fill="var(--paper)" d="M126 25Q78 24 78 79Q79 127 132 127C170 127 188 108 183 68Q180 22 123 25Z" />
-        <path d="M86 48l-7 17m25 49 4-6m5 10 4-7m6 8 3-5m31 2 4-6" strokeWidth="2" />
-        <path className="shake-brows" d="M103 58l19-4m23-3 18 3" />
-        <path className="shake-eyes" strokeWidth="6" d="M117 72v1M154 71v1" />
-        <path className="shake-squint" d="M105 70q10 9 20-2m20 1q10 8 18-2" />
-        <path className="shake-smile" d="M118 96l27 1 11-5" />
-        <g className="shake-bite">
-          <g className="shake-pucker">
-            <path d="M119 95q8 4 15-1 5-4 9-1 5 2 11-4" strokeWidth="3.6" />
-            <path d="M128 97q6 11 17 4l4-7M134 106q6 3 11-1" strokeWidth="2.6" />
-            <path d="M114 97l4-6m38-5 3 6" strokeWidth="2" />
+    <g className="brew-close">
+      <g transform="translate(-188 -129) scale(1.5)" strokeWidth="4">
+        <path d="M277 218Q258 248 265 357M345 218Q370 268 359 365M263 251Q217 280 227 358M355 249Q388 267 379 349"/>
+        <ShirtMark />
+        <g className="brew-head">
+          <OpHead />
+          <g className="brew-focus">
+            <path d="M302 146L325 158M332 155L349 147M311 161h.4M333 164h.3M299 226Q318 230 340 227M302 231Q317 243 335 234"/>
+            <path fill="currentColor" d="M302 222Q307 211 333 216L339 222Z"/>
           </g>
-          <path d="M95 91l6-9m1 9 6-9m1 7 4-6m46 1 4-6m2 7 4-7m1 8 4-7M125 57l4 4m11-5-3 5" strokeWidth="2" />
-          <path className="shake-sweat" d="M94 49q-12 15-4 17 8 2 4-17Z" strokeWidth="2.6" />
+          <g className="brew-glower">
+            <path d="M302 139l28 12 20-10M326 154Q302 143 299 157Q299 167 314 166L326 159Q347 172 348 157Q345 144 326 154ZM310 157h.4m27-1h.5" />
+            <path d="M294 216Q298 195 318 197Q345 192 351 214L347 207Q323 221 298 209M300 218Q321 246 344 218" />
+            <path fill="currentColor" d="M307 198L337 197Q324 212 307 198Z"/>
+          </g>
+          <g className="brew-yell">
+            <path d="M293 140l24 3-11 7m-12-4 21-2m12 1q6-14 17-2l9-2-25 5 14 11M286 184l-12 30m93-33 6 17"/>
+            <path d="M279 205Q292 197 328 193Q371 184 371 213Q369 230 340 233L291 234Q266 227 279 205Z"/>
+            <path fill="currentColor" d="M282 205Q348 185 366 199Q347 197 326 207Q304 216 282 205Z"/>
+          </g>
+          <g className="brew-clench" strokeWidth="3.3">
+            <path d="M277 135l34 7-22-19m8 17-19 3m42 0q14-16 30-8l-18 6m-26-24 9 16q1-14 12-16M266 182q18-22 19-33l-2 24 4-12M351 150q12 24 8 33l11-35M283 197q24-44 56-9m-50-2 11-11 21 5 14 4m-31-7 7-9q18 1 18 14M296 211q5 12-3 14m18-16-1 13 7 3m-15 5 8-3 8 4"/>
+            <path d="M275 145l-6 18-14 12m117-39 7 21-4 27" strokeWidth="2.5"/>
+          </g>
         </g>
-        <path className="shake-sip" d="M148 92q8 3 1 8l-8-4Z" fill="currentColor" />
+        <path className="brew-elbow" fill={paper} d="M284 366Q261 335 260 299Q248 254 217 240Q194 226 173 270L154 356M203 275q7 21-19 28l6-12"/>
       </g>
-    </>
+    </g>
   );
 }
 
-function Shaker() {
+function Spill() {
   return (
-    <g className="shake-arm">
-      <path fill="var(--paper)" d="M115 181Q165 161 227 154L234 192Q166 203 131 209Q113 213 104 203" />
-      <path d="M207 157l6 38m-15-35 6 35M117 192l16-14-5 10m-12 11 4-4m67-27 11 6m-10 15 14-5" strokeWidth="2.5" />
-      <path fill="var(--paper)" d="M220 137l10 64q23 5 47 0l9-66Z"/>
-      <g className="shake-fruit">
-        <path fill="currentColor" d="M227 156Q238 149 253 156Q271 161 280 153L275 198Q249 203 233 198Z" />
-        <path stroke="white" d="M257 168l3-2m9 15v1m-19 10h2m3-12 1 1" strokeWidth="3"/>
+    <g className="brew-spill">
+      <g className="brew-pan">
+        <path d="M117 475Q177 285 246 209M370 199Q421 255 466 457M226 225L193 166L182 176M387 154l22-27" />
+        <g transform="translate(-46 -72) scale(1.14)">
+          <OpHead/>
+          <path d="M280 193Q299 112 353 140Q379 151 377 197Q344 213 280 193ZM285 185Q313 160 375 181M315 121l16-4m-9-3 7 8M292 168q27-37 76-6"/>
+          <ShirtMark/>
+        </g>
+        <g className="brew-spray" fill={paper}>
+          <path d="M273 463Q161 415 12 302Q-81 221 87 313L214 400Q13 165 19 36Q30-11 109 75Q193 157 241 298Q129 1 223-28Q263-27 307 287Q380 58 471 64Q542 99 348 349Q568 112 569 221Q527 313 304 463Z"/>
+          <path d="M252 401Q210 346 179 284M306 360Q360 283 332 348L321 362M182 360L119 341L155 326M222 91l20 13M246 281l4 36M40 77l2 6M465 128l-4 6" strokeWidth="4"/>
+        </g>
+        <path className="brew-drops" fill={paper} d="M153 64q-4-23 25-23l-1 24ZM386 57q-27-28-3-36q22-3 3 36ZM42 272q-3-32 16-17l1 18ZM119 337q-44-84 4-63l34 51ZM476 267q19-49 34-28q1 21-34 28Z"/>
       </g>
-      <path className="shake-straw" pathLength="1" d="M248 138L239 120L199 122" strokeWidth="6"/>
-      <path fill="var(--paper)" d="M217 139l-1-9 11-1 2-9 46-1 4 9 10 1 1 10Z" />
-      <path d="M228 129l49-1m-40-7v5m27-6 1 6" strokeWidth="2" />
-      <path fill="var(--paper)" d="M227 161Q239 148 247 153Q256 157 248 165Q261 170 249 177Q254 191 233 189L227 184Z" />
-      <path d="M237 166l11-1m-9 12h10" strokeWidth="2.5"/>
+    </g>
+  );
+}
+
+function Drink() {
+  return (
+    <g className="brew-drink">
+      <path d="M177 207Q139 259 153 395M268 203Q308 278 307 396M161 267Q103 293 110 400"/>
+      <path fill="currentColor" d="M216 269Q206 282 213 332Q217 344 226 332Q228 258 216 269Z"/>
+      <path className="brew-arm" strokeWidth="8" d="M292 283Q358 407 391 291"/>
+      <g transform="translate(-171 -84) scale(1.24)">
+        <OpHead />
+        <g className="brew-look">
+          <path d="M323 171h.4M348 168h.5M313 149l15 5m14-4 12-6M310 207Q328 215 350 206" />
+        </g>
+        <g className="brew-sip">
+          <path d="M302 162q8 8 18-3m11-2q10 11 20-3M337 203q6-6 15 0l-6 7Z" />
+        </g>
+        <g className="brew-regret">
+          <path d="M302 164q0-17 19-14q15 2 11 17q-3 15-18 11q-10-1-12-14ZM334 163q2-22 21-15q11 4 7 18q-4 11-17 9q-9-1-11-12Z" strokeWidth="3.7"/>
+          <path d="M323 168h.3m31-3h.5M305 209l32 2m-23 6 13 1" />
+          <path d="M307 184l12 2m25-4 9-1m-54-43 16-3m32-2 14 1" strokeWidth="2.5"/>
+        </g>
+      </g>
+      <path className="brew-swallow" d="M280 233q30 22 8 42" fill={paper}/>
+    </g>
+  );
+}
+
+function Cup() {
+  return (
+    <g className="brew-cup" fill={paper} strokeWidth="6.4">
+      <path d="M319 275Q355 273 325 338L315 343M319 289Q341 276 322 316" fill="none"/>
+      <path d="M211 226Q221 280 248 378L315 379Q321 284 329 232L303 228Z"/>
+      <path d="M212 226Q288 257 329 232Q289 220 212 226Z"/>
+      <text x="275" y="301" transform="rotate(-3 275 301)" textLength="81" lengthAdjust="spacingAndGlyphs"
+        fontFamily="var(--marker)" fontSize="42" fill="currentColor" stroke="none">DECAF</text>
+      <path d="M244 312l65-4m-53 11 36-2" strokeWidth="3"/>
     </g>
   );
 }
 
 export function ContactCartoon() {
   const [take, setTake] = useState(0);
+  const [playing, setPlaying] = useState(false);
+
+  function toggle() {
+    if (!playing) setTake((previous) => previous + 1);
+    setPlaying(!playing);
+  }
+
   return (
-    <button type="button" className="contact-comic" onClick={() => setTake((n) => n + 1)}
-      aria-label={take ? "Replay the smoothie reveal" : "Play the censored cartoon"}>
-      <span key={take} className={take ? "shake-roll" : ""}>
-        <svg viewBox="0 0 352 242" className="ink" aria-hidden="true" strokeWidth="4">
-          <Developer />
-          <Shaker />
-          <path className="shake-lines" d="M35 104L12 91M34 119l-24 4M312 78l14-19m-2 30 20-11" />
-          <g className="shake-censor">
-            <path fill="currentColor" d="M185 102L321 95L325 222L179 224Z" />
-            <text textAnchor="middle" x="251" y="165" transform="rotate(-4 251 165)" fill="white" stroke="none">CENSORED</text>
-          </g>
-          <path d="M9 227Q130 224 344 228M34 236l279-1" />
-          <g className="shake-label">
-            <text x="226" y="43" fill="currentColor" stroke="none" transform="rotate(-6 226 43)">mango.</text>
-            <path d="M297 44Q326 76 292 108l2-16m-2 16 16-4" strokeWidth="2.6" />
-          </g>
-          <text className="shake-slurp" x="261" y="112" fill="currentColor" stroke="none" transform="rotate(-8 261 112)">slurp!</text>
-        </svg>
-        <span className="shake-caption" aria-live="polite">
-          {take ? <><RotateCcw size={17} />It’s a fucking smoothie.</> : <><Play size={17} />What’s he doing?</>}
-        </span>
+    <button type="button" className="contact-comic" onClick={toggle}
+      aria-label={playing ? "Skip to the last frame" : take ? "Replay the decaf sketch" : "Play the coffee sketch"}>
+      <svg key={take} viewBox="0 0 528 396" className="ink" strokeWidth="7" aria-hidden="true"
+        data-mode={playing ? "roll" : take ? "end" : "intro"}
+        onAnimationEnd={(event) => { if (event.animationName === "coffee-credit") setPlaying(false); }}>
+        <CloseUp />
+        <Spill />
+        <Drink />
+        <Cup />
+        <text className="brew-credit" x="400" y="60" textAnchor="middle" stroke="none" fill="currentColor" transform="rotate(5 400 60)">DECAF?!</text>
+      </svg>
+      <span className="coffee-caption">
+        {playing ? "skip to the punchline ↠" : take ? <><RotateCcw size={18} />What the actual fuck.</> : <><Play size={19} />Watch me make coffee</>}
       </span>
     </button>
   );

@@ -1,0 +1,7 @@
+.op-tuft { transform-origin: 326px 100px; animation: tuft-sway 3.2s infinite; }
+.op-skull { animation: ink-boil .63s steps(1) infinite; }
+@keyframes tuft-sway { 0%,44%,100% { transform: rotate(0); } 54% { transform: rotate(6deg); } 68% { transform: rotate(-4deg); } }
+@keyframes ink-boil {
+  32% { d: path("M319 99C288 97 246 132 247 169Q245 224 272 235Q280 246 315 246C355 249 402 237 396 190Q397 161 381 139Q367 96 319 99Z"); }
+  66% { d: path("M320 98C290 100 245 130 246 168Q243 226 271 236Q282 244 313 248C357 250 400 239 398 191Q395 163 382 137Q364 96 320 98Z"); }
+}

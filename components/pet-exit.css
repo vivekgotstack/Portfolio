@@ -14,45 +14,155 @@
   transform-origin: 62px 62px;
   transform: translate(4px, 5px) rotate(-83deg) scale(.92);
 }
-.exit-arm, .exit-burst, .exit-drops, .exit-shock { opacity: 0; }
-.exit-arm { transform-origin: -34px -4px; }
-.exit-swing { transform-origin: -3px -7px; }
-.exit-flinch { transform-origin: 62px 110px; }
+.exit-arm, .exit-burst, .exit-drops, .exit-shock, .exit-paw { opacity: 0; }
+.exit-upper { transform-origin: -34px -4px; }
+.exit-swing { transform-origin: 3px 5px; }
+.exit-hand { transform-origin: 42px -14px; }
+.exit-flinch { transform-origin: 62px 112px; }
 .exit-burst { transform-origin: 28px 28px; }
 .exit-puddle { transform-origin: 44px 113px; }
+.exit-paw { transform-origin: 72px 88px; }
+.exit-expression, .pet-exit .pet-head { transform-origin: 51px 68px; }
+.exit-eyes { transform-origin: 46px 43px; }
+.exit-gasp { transform-origin: 47px 59px; }
 .pet-float .pet-exit { transform: translateY(-6px); }
 .pet-float .pet-exit :is(.exit-arm, .exit-burst, .exit-drops, .exit-puddle) { display: none; }
 
-/* The still frame is also the reduced-motion and restored-session pose. */
+/* The static drawing doubles as the reduced-motion and restored-session pose.
+   Four beats land at .90, 1.29, 1.68 and 2.07 seconds. */
 @media (prefers-reduced-motion: no-preference) {
-  .pet-exit[data-playing="true"] .exit-arm { animation: reach-in 1.94s .55s both; }
-  .pet-exit[data-playing="true"] .exit-swing { animation: jab var(--jab) var(--windup) 4 both; }
-  .pet-exit[data-playing="true"] .exit-flinch { animation: flinch var(--jab) var(--windup) 4; }
-  .pet-exit[data-playing="true"] .exit-burst { animation: impact-mark var(--jab) var(--windup) 4; }
-  .pet-exit[data-playing="true"] .exit-drops { animation: drops var(--jab) var(--windup) 4; }
-  .pet-exit[data-playing="true"] .exit-puddle { animation: spread .96s 1.87s backwards; }
-  .pet-exit[data-playing="true"] .exit-shock { animation: stunned var(--fall) steps(1) both; }
-  .pet-exit[data-playing="true"] .exit-crosses { animation: crossed-eyes var(--fall) steps(1) both; }
-  .pet-exit[data-playing="true"] .exit-body { animation: topple .6s var(--fall) backwards; }
-  .pet-exit[data-playing="true"] .pet-wave { animation: squirm var(--jab) var(--windup) 4; }
+  .pet-exit[data-playing="true"] {
+    .exit-arm { animation: reach-in 1.94s .55s both; }
+    .exit-upper { animation: upper-swing var(--jab) var(--windup) 4 both; }
+    .exit-swing { animation: elbow-swing var(--jab) var(--windup) 4 both; }
+    .exit-hand { animation: wrist-follow var(--jab) var(--windup) 4 both; }
+    .exit-flinch { animation: evade var(--fall) both; }
+    .pet-head, .exit-expression { animation: duck-and-turn 2.96s both; }
+    .exit-eyes { animation: startle var(--fall) both; }
+    .exit-pupils { animation: look-up var(--fall) both; }
+    .exit-gasp { animation: gasp var(--fall) both; }
+    .exit-sweat { animation: bead .79s .42s 2 both; }
+    .exit-ticks { animation: alarm-marks .51s .33s both; }
+    .exit-burst { animation: impact-mark var(--jab) var(--windup) 4; }
+    .exit-drops { animation: drops var(--jab) var(--windup) 4; }
+    .exit-puddle { animation: spread .96s 1.87s backwards; }
+    .exit-shock { animation: stunned var(--fall) steps(1) both; }
+    .exit-crosses { animation: crossed-eyes var(--fall) steps(1) both; }
+    .exit-body { animation: topple .6s var(--fall) backwards; }
+    .pet-wave { animation: paw-swat 2.42s both; }
+    .exit-paw { animation: paw-brace var(--fall) both; }
+    .tail { animation: tail-lash 3.08s both; }
+    &[data-pet="mochi"] .pet-head > path:first-child { animation: ears-back .53s .43s 3 alternate; }
+    &[data-pet="byte"] .pet-head > path:first-child { animation: fox-ears .53s .43s 3 alternate; }
+    &[data-pet="byte"] .pet-head > path:nth-child(2) { animation: fox-tuft .53s .43s 3 alternate; }
+    &[data-pet="pip"] .pet-head > path:first-child { animation: pip-ears .53s .43s 3 alternate; }
+  }
 }
+/* Each joint pivots in its parent's coordinates. The wrist trails the elbow. */
 @keyframes reach-in {
-  0%,100% { opacity: 0; transform: rotate(23deg); }
+  0%,100% { opacity: 0; transform: rotate(25deg); }
   8%,89% { opacity: 1; transform: none; }
 }
-@keyframes jab {
-  0%,100% { transform: rotate(-47deg); }
-  43%,53% { transform: rotate(1deg); }
+.exit-arm { transform-origin: -34px -4px; }
+@keyframes upper-swing {
+  0%,100% { transform: rotate(-12deg); }
+  40% { transform: rotate(5deg); }
+  65% { transform: rotate(1deg); }
 }
-@keyframes flinch {
-  0%,38%,100% { transform: none; }
-  52% { transform: translate(3px,-5px) rotate(9deg) scale(.93,1.05); }
-  75% { transform: rotate(-4deg) scale(1.09,.87); }
+@keyframes elbow-swing {
+  0%,100% { transform: rotate(-29deg); }
+  12% { transform: rotate(-34deg); }
+  47% { transform: rotate(-3deg); }
+  61% { transform: rotate(-7deg); }
 }
-@keyframes squirm {
-  0%,100% { transform: rotate(-48deg); }
-  48% { transform: rotate(77deg); }
-  73% { transform: rotate(15deg); }
+@keyframes wrist-follow {
+  0%,100% { transform: rotate(8deg); }
+  27% { transform: rotate(18deg); }
+  50% { transform: rotate(-3deg); }
+  72% { transform: rotate(-7deg); }
+}
+/* Keep the animal grounded. It sidesteps, braces and staggers instead of
+   springing back to the same mark after every movement. */
+@keyframes evade {
+  0%,17%,100% { transform: none; }
+  28% { transform: translateX(5px) rotate(4deg); }
+  38% { transform: translateX(2px) rotate(-3deg); }
+  44% { transform: translateX(8px) rotate(7deg); }
+  52% { transform: translateX(10px) rotate(-3deg); }
+  61% { transform: translateX(5px) rotate(6deg); }
+  69% { transform: translateX(-2px) rotate(-6deg); }
+  77% { transform: translateX(6px) rotate(4deg); }
+  86% { transform: translateX(3px) rotate(-5deg); }
+  93% { transform: translateX(9px) rotate(6deg); }
+}
+@keyframes duck-and-turn {
+  0%,9%,100% { transform: none; }
+  17% { transform: translate(-2px,-3px) rotate(-13deg); }
+  26% { transform: translate(2px,-4px) rotate(-5deg); }
+  32% { transform: translate(6px,9px) rotate(14deg); }
+  39% { transform: translate(2px,1px) rotate(-12deg); }
+  45% { transform: translate(3px,12px) rotate(8deg); }
+  54% { transform: translate(-4px,-2px) rotate(-8deg); }
+  59% { transform: translate(4px,7px) rotate(15deg); }
+  65% { transform: rotate(-7deg); }
+  72% { transform: translate(2px,7px) rotate(6deg); }
+  80% { transform: translateY(6px) rotate(-13deg); }
+  90% { transform: translateY(2px) rotate(5deg); }
+}
+@keyframes startle {
+  0%,10% { transform: scale(.35); }
+  21%,37%,54%,72%,88% { transform: scale(1.1); }
+  41%,58%,75%,92% { transform: scale(1,.13); }
+  47%,63%,83%,100% { transform: none; }
+}
+@keyframes look-up {
+  0%,100% { transform: none; }
+  20%,39% { transform: translate(-4px,-5px); }
+  47%,65% { transform: translate(4px,-1px); }
+  73%,94% { transform: translate(-4px,-4px); }
+}
+@keyframes gasp {
+  0%,20% { transform: scale(0); }
+  26%,43%,60%,77%,94% { transform: scale(1.14,1.25); }
+  37%,54%,71%,88%,100% { transform: scale(.7,.56); }
+}
+@keyframes alarm-marks { 0%,100% { opacity: 0; } 15%,74% { opacity: 1; } }
+@keyframes bead {
+  from { opacity: 0; transform: translateY(-7px); }
+  33% { opacity: 1; }
+  to { opacity: 0; transform: translate(4px,25px); }
+}
+@keyframes paw-swat {
+  0%,20%,100% { transform: rotate(-48deg); }
+  29%,52%,68% { transform: rotate(66deg); }
+  41%,60%,82% { transform: rotate(-14deg); }
+  89% { transform: rotate(43deg); }
+}
+@keyframes paw-brace {
+  0%,27%,100% { opacity: 0; transform: rotate(-70deg); }
+  37%,72% { opacity: 1; transform: rotate(22deg); }
+  48%,85% { opacity: 1; transform: rotate(-41deg); }
+  91% { opacity: 1; transform: rotate(4deg); }
+}
+@keyframes tail-lash {
+  0%,100% { transform: none; }
+  17%,51% { transform: rotate(-35deg); }
+  33%,59% { transform: rotate(8deg); }
+  42%,72% { transform: rotate(-18deg); }
+  84% { transform: rotate(9deg); }
+  94% { transform: rotate(-5deg); }
+}
+@keyframes ears-back {
+  55%,76% { d: path("M21 40L8 24Q9 18 39 25Q51 21 65 24L98 20L86 37Q104 75 54 74Q5 76 21 40Z"); }
+}
+@keyframes fox-ears {
+  55%,76% { d: path("M19 39L5 21Q14 18 42 25Q59 21 65 26L105 17L85 42L98 50L87 51L91 57Q65 61 48 76Q34 65 10 55L18 50H7Z"); }
+}
+@keyframes fox-tuft {
+  55%,76% { d: path("M17 26L27 27L22 33ZM92 24L80 33L73 27Z"); }
+}
+@keyframes pip-ears {
+  55%,76% { d: path("M19 38C-4 10 -4 61 20 60Q54 92 84 61C118 72 106 16 86 38Q80 18 58 16Q73 2 55 6Q43 8 40 17Q24 22 19 38Z"); }
 }
 @keyframes impact-mark {
   0%,38%,76%,100% { opacity: 0; transform: scale(.36); }
@@ -68,8 +178,7 @@
 @keyframes crossed-eyes { from { opacity: 0; } to { opacity: 1; } }
 @keyframes spread { from { transform: scale(0); } }
 @keyframes topple {
-  0% { transform: none; }
-  20% { transform: translateY(-13px) rotate(-23deg); }
-  58% { transform: translate(4px,9px) rotate(-88deg) scale(.92,.86); }
-  78% { transform: translate(4px,1px) rotate(-78deg) scale(.92); }
+  0% { transform: none; animation-timing-function: ease-in; }
+  58% { transform: translate(4px,8px) rotate(-88deg) scale(.92,.88); }
+  78% { transform: translate(4px,3px) rotate(-79deg) scale(.92); }
 }

@@ -1,88 +1,90 @@
 .contact-comic {
-  width: min(100%, 310px);
+  width: min(100%, 366px);
+  margin-top: 20px;
   display: block;
-  margin-top: 12px;
   font: var(--pen);
   font-size: 22px;
 }
-.contact-comic > span { display: block; }
-.contact-comic svg.ink { width: 100%; font-size: 26px; font-weight: 700; }
-.shake-caption { display: inline-flex; align-items: center; gap: 8px; padding: 6px 4px; }
-.contact-comic:hover .shake-caption { text-decoration: underline; }
-.shake-squint, .shake-bite, .shake-sip, .shake-label, .shake-straw, .shake-slurp { opacity: 0; }
-/* One pivot at the elbow keeps the cuff and fingers on the cup.
-   At -32 degrees the tip of the straw meets the lips at (151, 96). */
-.shake-arm { transform-origin: 130px 192px; }
-.shake-head { transform-origin: 128px 118px; }
-.shake-brows { transform-origin: 130px 54px; }
-.shake-fruit { transform-origin: 254px 199px; }
-.shake-censor { transform-origin: 252px 214px; }
-.shake-roll .shake-censor, .shake-roll .shake-lines { opacity: 0; }
-.shake-roll .shake-label, .shake-roll .shake-straw { opacity: 1; }
-@media (prefers-reduced-motion: no-preference) {
-  .shake-roll { --scene-time: 6.6s; }
-  .shake-roll .shake-arm { animation: shake-and-drink var(--scene-time) both; }
-  .shake-roll .shake-head { animation: shake-double-take var(--scene-time) both; }
-  .shake-roll .shake-brows { animation: shake-brows var(--scene-time) both; }
-  .shake-roll .shake-eyes { animation: shake-eyes var(--scene-time) steps(1) both; }
-  .shake-roll .shake-squint { animation: shake-relax var(--scene-time) steps(1) both; }
-  .shake-roll .shake-smile { animation: shake-smile var(--scene-time) steps(1) both; }
-  .shake-roll .shake-bite { animation: shake-bite var(--scene-time) steps(1) both; }
-  .shake-roll .shake-pucker { transform-origin: 137px 97px; animation: shake-pucker .53s .35s 4; }
-  .shake-roll .shake-sweat { animation: shake-sweat 1.75s .52s both; }
-  .shake-roll .shake-sip, .shake-roll .shake-slurp { animation: shake-sip var(--scene-time) steps(1) both; }
-  .shake-roll .shake-fruit { animation: shake-slosh var(--scene-time) both; }
-  .shake-roll .shake-censor { animation: shake-reveal var(--scene-time) both; }
-  .shake-roll .shake-lines { animation: shake-rattle .32s 7; }
-  .shake-roll .shake-label { animation: shake-label var(--scene-time) both; }
-  .shake-roll .shake-straw { stroke-dasharray: 1; animation: shake-unfold .35s 3.65s backwards; }
-  .shake-roll .shake-caption { animation: shake-punchline .2s 3.05s backwards; }
+.contact-comic > svg { width: 100%; overflow: hidden; --cut: 15s; }
+.coffee-caption { display: flex; align-items: center; justify-content: center; min-height: 44px; gap: 8px; }
+.contact-comic:hover .coffee-caption { text-decoration: underline; }
+.brew-credit { font: 700 43px var(--marker); }
+.brew-head { transform-origin: 320px 237px; }
+.brew-elbow { transform-origin: 258px 290px; }
+.brew-cup { transform-origin: 211px 226px; transform: translate(106px,0) scale(.7); }
+.brew-spray { transform-origin: 279px 460px; }
+.brew-drops { transform-origin: 293px 458px; }
+.brew-glower,.brew-clench,.brew-yell,.brew-spill,.brew-sip,.brew-regret,.brew-swallow { opacity: 0; }
+.contact-comic [data-mode="intro"] :is(.brew-drink,.brew-cup,.brew-credit,.brew-elbow),
+.contact-comic [data-mode="end"] :is(.brew-close,.brew-look) { opacity: 0; }
+.contact-comic [data-mode="end"] .brew-regret { opacity: 1; }
+.contact-comic [data-mode="intro"] .brew-head { animation: suspect 3.5s infinite; }
+@keyframes suspect { 45% { transform: rotate(-3deg); } 65%,78% { transform: rotate(5deg); } }
+.contact-comic [data-mode="roll"] {
+  .brew-close { animation: first-shot var(--cut) steps(1) both; }
+  .brew-head { animation: push-in var(--cut) both; }
+  .brew-elbow { animation: pump var(--cut) both; }
+  .brew-focus { animation: focus-shot var(--cut) steps(1) both; }
+  .brew-glower { animation: glower var(--cut) steps(1) both; }
+  .brew-yell { animation: howl var(--cut) steps(1) both; }
+  .brew-clench { animation: clench var(--cut) steps(1) both; }
+  .brew-spill { animation: spill-shot var(--cut) steps(1) both; }
+  .brew-spray { animation: jet var(--cut) both; }
+  .brew-drops { animation: drops-rise .43s 4.7s 15 both; }
+  .brew-pan { animation: pan-down var(--cut) both; }
+  .brew-cup { animation: chug var(--cut) both; }
+  .brew-drink { animation: last-shot var(--cut) both; }
+  .brew-arm { animation: lift-cup var(--cut) both; }
+  .brew-look { animation: check-drink var(--cut) steps(1) both; }
+  .brew-sip { animation: drink-up var(--cut) steps(1) both; }
+  .brew-swallow { animation: gulp var(--cut) both; }
+  .brew-regret { animation: no-caffeine var(--cut) steps(1) both; }
+  .brew-credit { animation: coffee-credit var(--cut) both; }
 }
-@keyframes shake-and-drink {
-  0%, 37%, 44%, 62%, 96%, 100% { transform: rotate(0); }
-  4%, 12%, 20%, 28%, 34% { transform: rotate(-11deg); }
-  8%, 16%, 24%, 31% { transform: rotate(7deg); }
-  49%, 57% { transform: rotate(-7deg); }
-  53% { transform: rotate(5deg); }
-  71%, 86% { transform: rotate(-32deg); }
-  94% { transform: rotate(3deg); }
+@keyframes first-shot { 0% { opacity: 1; } 31%,100% { opacity: 0; } }
+@keyframes focus-shot { 0% { opacity: 1; } 5%,100% { opacity: 0; } }
+@keyframes glower { 0%,14%,100% { opacity: 0; } 5% { opacity: 1; } }
+@keyframes howl { 0%,20%,100% { opacity: 0; } 14% { opacity: 1; } }
+@keyframes clench { 0%,31%,100% { opacity: 0; } 20% { opacity: 1; } }
+@keyframes push-in {
+  0%,4% { transform: none; }
+  5%,13% { transform: translate(-5px,30px) scale(1.25,1.18); }
+  15%,19% { transform: translate(-3px,22px) scale(1.33,1.17); }
+  20%,23%,26%,29% { transform: translate(4px,34px) rotate(-4deg) scale(1.27); }
+  21.5%,24.5%,27.5%,30% { transform: translate(-8px,25px) rotate(4deg) scale(1.21); }
 }
-@keyframes shake-double-take {
-  13%, 28% { transform: rotate(-7deg); }
-  36%, 45% { transform: rotate(7deg); }
-  40%, 51% { transform: rotate(-4deg); }
-  63%, 88% { transform: none; }
-  94% { transform: rotate(4deg); }
+@keyframes pump {
+  0%,4% { transform: translate(-45px,122px); }
+  7%,13% { transform: translate(-32px,50px); }
+  15%,19%,23%,27%,30% { transform: rotate(39deg) translate(10px,-38px); }
+  21%,25%,29% { transform: rotate(6deg); }
 }
-@keyframes shake-brows {
-  10%, 31% { transform: translateY(6px) rotate(7deg); }
-  36%, 47% { transform: translateY(-7px) rotate(-5deg); }
-  64%, 86% { transform: translateY(3px); }
-  95% { transform: translateY(-3px) rotate(9deg); }
+@keyframes spill-shot { 0%,74%,100% { opacity: 0; } 31% { opacity: 1; } }
+@keyframes jet {
+  0%,32% { transform: scale(.02); }
+  34%,40%,46%,52%,58%,64%,70% { transform: scale(1.03); }
+  37%,43%,49%,55%,61%,67% { transform: scale(.97,.94) skewX(3deg); }
+  73%,100% { transform: scale(.01); }
 }
-@keyframes shake-eyes { 0%, 35%, 87% { opacity: 1; } 14%, 72% { opacity: 0; } }
-@keyframes shake-relax { 0%, 35%, 87% { opacity: 0; } 14%, 72% { opacity: 1; } }
-@keyframes shake-smile { 0%, 34%, 87% { opacity: 1; } 6%, 71% { opacity: 0; } }
-@keyframes shake-bite { 0%, 34% { opacity: 0; } 6% { opacity: 1; } }
-@keyframes shake-pucker { 58% { transform: translate(2px,-1px) scale(.78,.84); } }
-@keyframes shake-sweat {
-  0% { opacity: 0; transform: translateY(-3px); }
-  24%, 83% { opacity: 1; }
-  100% { opacity: 0; transform: translate(-3px,16px); }
+@keyframes drops-rise { 0% { transform: translateY(68px) rotate(6deg); } 100% { transform: translateY(-97px) rotate(-3deg); } }
+@keyframes pan-down { 0%,54% { transform: none; } 64%,100% { transform: translateY(-230px); } }
+/* The left edge of the rim pivots at the mouth, with the forearm following the handle. */
+@keyframes chug {
+  0%,54% { transform: translate(0,230px); }
+  64%,73% { transform: none; }
+  78%,81%,94%,100% { transform: translate(106px,0) scale(.7); }
+  84%,91% { transform: translate(51px,-56px) rotate(-71deg) scale(.7); }
+  87% { transform: translate(51px,-56px) rotate(-82deg) scale(.7); }
 }
-@keyframes shake-sip { 0%, 87% { opacity: 0; } 71% { opacity: 1; } }
-@keyframes shake-slosh {
-  45%, 65%, 71% { transform: none; }
-  50%, 58% { transform: skewY(12deg); }
-  54%, 63% { transform: skewY(-9deg); }
-  85%, 100% { transform: scaleY(.4); }
+@keyframes last-shot { 0%,74% { opacity: 0; } 76%,100% { opacity: 1; } }
+@keyframes lift-cup {
+  0%,73% { d: path("M292 283Q341 379 337 317"); }
+  78%,81%,94%,100% { d: path("M292 283Q358 407 391 291"); }
+  84%,91% { d: path("M292 283Q416 292 350 111"); }
+  87% { d: path("M292 283Q418 265 335 95"); }
 }
-@keyframes shake-reveal {
-  0%, 39% { opacity: 1; transform: none; }
-  43% { opacity: 1; transform: scaleY(1.05) rotate(3deg); }
-  47%, 100% { opacity: 0; transform: scaleY(0); }
-}
-@keyframes shake-rattle { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
-@keyframes shake-label { 0%, 47%, 64%, 89% { opacity: 0; } 50%, 61%, 95%, 100% { opacity: 1; } }
-@keyframes shake-unfold { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes shake-punchline { from { opacity: 0; transform: translateY(4px); } }
+@keyframes check-drink { 0%,92% { opacity: 1; } 83%,95%,100% { opacity: 0; } }
+@keyframes drink-up { 0%,92%,100% { opacity: 0; } 83% { opacity: 1; } }
+@keyframes gulp { 0%,85%,91%,100% { opacity: 0; } 86% { opacity: 1; transform: translate(-8px,-19px); } 90% { opacity: 1; transform: translate(14px,43px); } }
+@keyframes no-caffeine { 0% { opacity: 0; } 95%,100% { opacity: 1; } }
+@keyframes coffee-credit { 0%,96% { opacity: 0; } 97%,100% { opacity: 1; } }

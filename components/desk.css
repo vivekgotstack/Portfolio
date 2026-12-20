@@ -105,17 +105,24 @@
 .scene[data-exit="true"] .head { animation: scowl 3.2s both; }
 .scene[data-exit="true"] .glare { transform-origin: 340px 171px; animation: lock-on 3.2s both; }
 .scene[data-exit="true"] .mug { animation: slide-aside 3.2s both; }
-@keyframes hide-arm { 0%,100% { opacity: 1; } 12%,82% { opacity: 0; } }
+@keyframes hide-arm {
+  0%,100% { opacity: 1; transform: none; }
+  9%,86% { opacity: 1; transform: rotate(-18deg); }
+  17%,78% { opacity: 0; transform: rotate(-61deg); }
+}
 @keyframes scoot {
   0%,100% { transform: none; }
-  8% { transform: translate(30px,-5px); }
+  3% { transform: translate(-3px,1px); animation-timing-function: cubic-bezier(.28,.1,.34,1); }
   16%,78% { transform: translateX(74px); }
-  90% { transform: translate(25px,-4px); }
+  94% { transform: translateX(-3px); }
 }
 @keyframes scowl {
-  14%,23%,35%,47%,59%,76% { transform: rotate(10deg); }
-  28%,40%,52%,64% { transform: translateY(4px) rotate(12deg); }
-  85% { transform: rotate(6deg); }
+  0%,100% { transform: rotate(-1deg); }
+  9% { transform: rotate(5deg); }
+  14%,23%,35%,47%,59% { transform: rotate(9deg); }
+  29%,41%,53%,65% { transform: translate(3px,5px) rotate(14deg); }
+  76%,83% { transform: translateY(2px) rotate(7deg); }
+  94% { transform: rotate(-4deg); }
 }
 @keyframes lock-on {
   0% { transform: translate(-29px,0) scaleY(.4); }

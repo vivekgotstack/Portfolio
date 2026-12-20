@@ -1,3 +1,4 @@
+import { OpHead, OpSmile, ShirtMark } from "./op-art";
 import Link from "next/link";
 import { ArrowUp, ArrowUpRight, Mail } from "lucide-react";
 import { FaGithub, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
@@ -42,9 +43,12 @@ function AboutDoodle() {
         <text x="51" y="98" transform="rotate(-14 51 98)" fill="currentColor" stroke="none" fontSize="29" textLength="155" lengthAdjust="spacingAndGlyphs" fontFamily="var(--pencil)" fontWeight="700">hire this sick fuck</text>
       </g>
       <path d="M186 155L182 211L236 215L230 154M185 173Q145 192 136 160M185 212L163 250L142 249M228 217L241 252L265 252M230 170Q272 215 278 152L271 141M278 152L282 136M278 152L292 143" />
-      <path fill="var(--paper)" d="M207 89Q164 86 164 131Q167 166 215 163Q257 159 248 116Q245 88 206 89Z" />
-      <path d="M209 90Q203 65 223 60M210 89L230 76M187 142L208 144L225 137M295 158L309 153M295 167L306 169"/>
-      <path className="blink" d="M190 124v1M212 123v1" strokeWidth="6"/>
+      <g transform="translate(16 15) scale(.6)" strokeWidth="6">
+        <ShirtMark />
+        <OpHead />
+        <OpSmile />
+      </g>
+      <path d="M295 158L309 153M295 167L306 169"/>
       <path strokeWidth="2" d="M111 251L280 255M143 258L236 260M257 250l27-1"/>
     </svg>
   );
