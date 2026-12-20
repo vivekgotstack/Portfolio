@@ -215,8 +215,13 @@ export function PetProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!message) return;
-    const timer = window.setTimeout(() => setMessage(null), 7600);
-    return () => clearTimeout(timer);
+    const dismiss = () => setMessage(null);
+    const timer = window.setTimeout(dismiss, 7600);
+    window.addEventListener("scroll", dismiss, { once: true, passive: true });
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("scroll", dismiss);
+    };
   }, [message]);
 
   useEffect(() => {

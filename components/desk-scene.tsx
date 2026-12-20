@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CoffeeThrow } from "./coffee-throw";
 import { PetButton, useDeskPet } from "./pet-companion";
 import { Sky } from "./sky";
 import { BugHunt } from "./bug-hunt";
+import { Arrest, PerpWalk, Blackout, Shock } from "./arrest";
+import { playSiren } from "./siren-audio";
 import "./desk.css";
 
 const replies = [
@@ -17,9 +19,9 @@ const replies = [
   ["“work this weekend?”", "read between the knuckles."],
   ["“any last words?”", "just the one, dickhead."],
 ];
-type Gag = "reply" | "clock" | "coffee";
+type Gag = "reply" | "clock" | "coffee" | "siren";
 
-function Face() {
+function Face({ siren }: { siren: boolean }) {
   return (
     <g className="head">
       <path className="hair" d="M319 101Q316 76 341 60M321 96Q331 78 353 81M314 99Q311 81 301 78" />
@@ -31,6 +33,7 @@ function Face() {
         </g>
         <path d="M267 207L277 208L306 207Q317 206 327 199M325 197L329 202" strokeWidth="4.4" />
       </g>
+      {siren && <Shock />}
       <g className="suspicious" strokeWidth="3.8">
         <path d="M254 149q11-14 26-6M301 151l28-3M256 165q12-10 27-3q-7 16-27 3ZM302 165q15-6 28 1q-15 13-28-1Z"/>
         <path d="M264 162v4M312 165v4" strokeWidth="6"/>
@@ -111,7 +114,7 @@ function Laptop() {
   );
 }
 
-function Cartoon({ coffee }: { coffee: boolean }) {
+function Cartoon({ throwing, siren }: { throwing: boolean; siren: boolean }) {
   const { selected } = useDeskPet();
   return (
     <svg viewBox="0 0 600 480" className="ink cartoon" strokeWidth="5.2" aria-hidden="true">
@@ -124,25 +127,29 @@ function Cartoon({ coffee }: { coffee: boolean }) {
       </g>
       <Desk />
       <g className="coder">
-        <path d="M265 393L268 301Q272 243 288 218L337 216Q366 251 364 319L359 393" fill="var(--paper)"/>
+        <path className="torso" d="M265 393L268 301Q272 243 288 218L337 216Q366 251 364 319L359 393" fill="var(--paper)"/>
         <path className="typing" fill="var(--paper)" d="M343 279Q372 357 335 362L286 367Q272 369 278 353Q282 346 318 342Q326 340 317 311"/>
         <path className="typing ticks" strokeWidth="2.6" d="M291 327l7 9M302 322l1 10M313 327l-4 8"/>
-        <Face />
+        {siren && <PerpWalk />}
+        <Face siren={siren} />
         <g className="finger" fill="var(--paper)" strokeWidth="4.5">
           <path d="M342 287Q428 323 439 244L436 224Q421 214 421 193Q420 175 433 179L431 158Q432 149 443 155L443 115Q445 98 456 111L458 156Q467 151 472 163Q483 158 484 174L483 206Q482 218 463 226Q477 344 358 335"/>
           <path d="M433 179Q456 196 442 201L428 194M443 155L444 177M458 156L459 184Q462 192 472 183L472 163M472 182Q476 190 483 181" />
           <path d="M423 121l-17-9M423 140l-23 1M476 116l11-15M480 132l26-6"/>
         </g>
       </g>
+      {siren && <Arrest />}
       <Laptop />
       <DeskProp />
-      {coffee && selected && <CoffeeThrow pet={selected} />}
+      {siren && <Blackout />}
+      {throwing && selected && <CoffeeThrow pet={selected} />}
     </svg>
   );
 }
 
 export function DeskScene() {
   const { selected, leaving } = useDeskPet();
+  const sound = useRef<(() => void) | null>(null);
   const [reply, setReply] = useState(-1);
   const [action, setAction] = useState<{ gag: Gag; pet: typeof selected } | null>(null);
   const gag = !leaving && action?.pet === selected ? action.gag : "idle";
@@ -151,32 +158,40 @@ export function DeskScene() {
 
   useEffect(() => {
     if (!action) return;
-    const duration = gag === "idle" ? 0 : throwing ? 4600 : 3500;
+    const duration = gag === "idle" ? 0 : throwing ? 4600 : gag === "siren" ? 8400 : 3500;
     const timer = setTimeout(() => setAction(null), duration);
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      if (action.gag === "siren") {
+        sound.current?.();
+        sound.current = null;
+      }
+    };
   }, [action, gag, throwing]);
 
   function play(gag: Gag) {
     if (busy) return;
+    if (gag === "siren") sound.current = playSiren();
     if (gag === "reply") setReply((previous) => (previous + 1) % replies.length);
     setAction({ gag, pet: selected });
   }
 
   const caption = leaving ? "nothing personal." :
     gag === "reply" ? replies[reply] :
+    gag === "siren" ? ["“spread ’em.”", "can I work standing up?"] :
     gag === "clock" ? ["rise and shine.", "snooze that, asshole."] :
     gag === "coffee" ? ["one flat white.", "now hold the fuck still."] :
     "literally me";
 
   return (
     <div className="scene" data-gag={gag} data-exit={leaving}>
-      <Sky disabled={throwing || leaving} />
+      <Sky disabled={busy} />
       <span className="note" aria-live="polite" aria-atomic="true">
         {Array.isArray(caption) ? (
           <span key={gag} className="exchange"><span>{caption[0]}</span><span>{caption[1]}</span></span>
         ) : caption}
       </span>
-      <Cartoon coffee={throwing} />
+      <Cartoon throwing={throwing} siren={gag === "siren"} />
       <BugHunt />
       <button type="button" className="laptop-control" onClick={() => play("reply")} disabled={busy} aria-label="Play the next laptop gag" title="Check the inbox" />
       <button type="button" className="coffee day-only" disabled={busy || !selected} aria-label="Throw the alarm clock"
@@ -184,8 +199,8 @@ export function DeskScene() {
       <button type="button" className="coffee night-only" disabled={busy || !selected} aria-label="Throw the coffee"
         title={selected ? "Start a coffee fight" : "Revive your pet first"} onClick={() => play("coffee")} />
       <div className="desk-pet"><PetButton /></div>
-      <button type="button" className="detonator" aria-label="Do not press. Play a cartoon gag"
-        disabled={busy} onClick={() => play("reply")}>
+      <button type="button" className="detonator" aria-label={gag === "siren" ? "Stop the siren scene" : "Do not press. Sound the police siren"}
+        disabled={busy && gag !== "siren"} onClick={() => gag === "siren" ? setAction(null) : play("siren")}>
         <svg viewBox="0 0 100 68" className="ink" strokeWidth="4" aria-hidden="true">
           <path fill="var(--paper)" d="M10 44Q45 30 90 44L90 59Q52 66 10 59Z"/>
           <g className="plunger">
@@ -195,7 +210,7 @@ export function DeskScene() {
           </g>
           <path className="ticks" d="M9 12l7 6M1 28l8 3M86 15l6-8M89 28l9-4" strokeWidth="3"/>
         </svg>
-        <span className="warning">do NOT press</span>
+        <span className="warning">{gag === "siren" ? "stop!" : "do NOT press"}</span>
         <svg viewBox="0 0 90 44" className="ink warning-arrow" aria-hidden="true" strokeWidth="2.8">
           <path d="M87 30Q32 55 9 5M5 22L9 4L27 13"/>
         </svg>

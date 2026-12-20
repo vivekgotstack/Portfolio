@@ -80,7 +80,8 @@
 .scene[data-gag="reply"] .smug { animation: last-laugh 3.5s steps(1) both; }
 .scene[data-gag="reply"] .finger { transform-origin: 345px 310px; animation: flip-off 3.5s both; }
 .scene[data-gag="reply"] .head { animation: double-take 3.5s both; }
-.scene[data-gag="reply"] .margins, .scene[data-exit="true"] .margins { opacity: 0; }
+.scene[data-gag="reply"] :is(.margins,.steam,.ring), .scene[data-exit="true"] :is(.margins,.ring) { opacity: 0; visibility: hidden; }
+.scene[data-exit="true"] .sky { transform: translate(12%,-7%) scale(.82); }
 @keyframes stop-typing { 0%,97% { opacity: 1; } 35% { opacity: 0; } }
 @keyframes read-mail { 0% { opacity: 1; } 32%,100% { opacity: 0; } }
 @keyframes pissed-off { 0%,73%,100% { opacity: 0; } 32% { opacity: 1; } }
@@ -102,6 +103,7 @@
 .scene[data-exit="true"] .typing { animation: hide-arm 3.2s both; }
 .scene[data-exit="true"] .coder { animation: scoot 3.2s both; }
 .scene[data-exit="true"] .head { animation: scowl 3.2s both; }
+.scene[data-exit="true"] .glare { transform-origin: 340px 171px; animation: lock-on 3.2s both; }
 .scene[data-exit="true"] .mug { animation: slide-aside 3.2s both; }
 @keyframes hide-arm { 0%,100% { opacity: 1; } 12%,82% { opacity: 0; } }
 @keyframes scoot {
@@ -110,7 +112,16 @@
   16%,78% { transform: translateX(74px); }
   90% { transform: translate(25px,-4px); }
 }
-@keyframes scowl { 14%,76% { transform: rotate(13deg); } 85% { transform: rotate(6deg); } }
+@keyframes scowl {
+  14%,23%,35%,47%,59%,76% { transform: rotate(10deg); }
+  28%,40%,52%,64% { transform: translateY(4px) rotate(12deg); }
+  85% { transform: rotate(6deg); }
+}
+@keyframes lock-on {
+  0% { transform: translate(-29px,0) scaleY(.4); }
+  10%,75% { transform: translate(0,8px); }
+  95%,100% { transform: translate(-29px,0); }
+}
 @keyframes slide-aside { 16%,78% { transform: translateX(-78px); } }
 @keyframes rays { to { transform: rotate(360deg); } }
 @keyframes glow { to { opacity: .72; transform: scale(1.08); } }

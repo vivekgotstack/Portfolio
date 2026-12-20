@@ -28,6 +28,8 @@
   .shake-roll .shake-squint { animation: shake-relax var(--scene-time) steps(1) both; }
   .shake-roll .shake-smile { animation: shake-smile var(--scene-time) steps(1) both; }
   .shake-roll .shake-bite { animation: shake-bite var(--scene-time) steps(1) both; }
+  .shake-roll .shake-pucker { transform-origin: 137px 97px; animation: shake-pucker .53s .35s 4; }
+  .shake-roll .shake-sweat { animation: shake-sweat 1.75s .52s both; }
   .shake-roll .shake-sip, .shake-roll .shake-slurp { animation: shake-sip var(--scene-time) steps(1) both; }
   .shake-roll .shake-fruit { animation: shake-slosh var(--scene-time) both; }
   .shake-roll .shake-censor { animation: shake-reveal var(--scene-time) both; }
@@ -62,6 +64,12 @@
 @keyframes shake-relax { 0%, 35%, 87% { opacity: 0; } 14%, 72% { opacity: 1; } }
 @keyframes shake-smile { 0%, 34%, 87% { opacity: 1; } 6%, 71% { opacity: 0; } }
 @keyframes shake-bite { 0%, 34% { opacity: 0; } 6% { opacity: 1; } }
+@keyframes shake-pucker { 58% { transform: translate(2px,-1px) scale(.78,.84); } }
+@keyframes shake-sweat {
+  0% { opacity: 0; transform: translateY(-3px); }
+  24%, 83% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-3px,16px); }
+}
 @keyframes shake-sip { 0%, 87% { opacity: 0; } 71% { opacity: 1; } }
 @keyframes shake-slosh {
   45%, 65%, 71% { transform: none; }

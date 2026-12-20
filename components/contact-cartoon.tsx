@@ -8,7 +8,8 @@ function Developer() {
   return (
     <>
       <path fill="var(--paper)" d="M62 225Q39 202 59 156L76 133Q60 116 84 109L163 107Q190 109 180 135Q208 151 207 225Z" />
-      <path d="M76 132L122 159L180 135M107 153L108 174M143 150L140 167M84 153Q51 216 126 210M82 197l-5 6" />
+      <path d="M76 132L122 159L180 135M107 153L108 174M143 150L140 167M84 153Q51 221 134 209L142 198" />
+      <path d="M74 177l7-8-2 8M78 198l8-7m-4 12 5-5M119 146l8-3" strokeWidth="2.3" />
       <g className="shake-head">
         <path d="M118 29Q116 10 137 5M123 25Q132 15 150 18M115 24L103 12" />
         <path fill="var(--paper)" d="M126 25Q78 24 78 79Q79 127 132 127C170 127 188 108 183 68Q180 22 123 25Z" />
@@ -18,9 +19,13 @@ function Developer() {
         <path className="shake-squint" d="M105 70q10 9 20-2m20 1q10 8 18-2" />
         <path className="shake-smile" d="M118 96l27 1 11-5" />
         <g className="shake-bite">
-          <path fill="currentColor" d="M113 93q23 5 44-4-2 20-23 16-13 0-21-12Z" />
-          <path fill="var(--paper)" strokeWidth="1.8" d="M127 94v7h15l2-9Z" />
-          <path d="M129 108q8 4 14-1" strokeWidth="2"/>
+          <g className="shake-pucker">
+            <path d="M119 95q8 4 15-1 5-4 9-1 5 2 11-4" strokeWidth="3.6" />
+            <path d="M128 97q6 11 17 4l4-7M134 106q6 3 11-1" strokeWidth="2.6" />
+            <path d="M114 97l4-6m38-5 3 6" strokeWidth="2" />
+          </g>
+          <path d="M95 91l6-9m1 9 6-9m1 7 4-6m46 1 4-6m2 7 4-7m1 8 4-7M125 57l4 4m11-5-3 5" strokeWidth="2" />
+          <path className="shake-sweat" d="M94 49q-12 15-4 17 8 2 4-17Z" strokeWidth="2.6" />
         </g>
         <path className="shake-sip" d="M148 92q8 3 1 8l-8-4Z" fill="currentColor" />
       </g>
@@ -31,8 +36,8 @@ function Developer() {
 function Shaker() {
   return (
     <g className="shake-arm">
-      <path fill="var(--paper)" d="M120 178Q165 161 227 154L234 192Q166 203 131 209Q109 211 112 193" />
-      <path d="M207 157l6 38m-15-34 6 34M136 183l-9 9" strokeWidth="2.5" />
+      <path fill="var(--paper)" d="M115 181Q165 161 227 154L234 192Q166 203 131 209Q113 213 104 203" />
+      <path d="M207 157l6 38m-15-35 6 35M117 192l16-14-5 10m-12 11 4-4m67-27 11 6m-10 15 14-5" strokeWidth="2.5" />
       <path fill="var(--paper)" d="M220 137l10 64q23 5 47 0l9-66Z"/>
       <g className="shake-fruit">
         <path fill="currentColor" d="M227 156Q238 149 253 156Q271 161 280 153L275 198Q249 203 233 198Z" />

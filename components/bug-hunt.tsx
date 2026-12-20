@@ -7,27 +7,63 @@ import "./bug-hunt.css";
 const duration = 15;
 const holes = [0, 1, 2, 3, 4, 5] as const;
 
-function GrandmaBugs({ hit = false }: { hit?: boolean }) {
+function Specs() {
   return (
-    <svg className={hit ? "ink granny bonked" : "ink granny"} viewBox="0 0 130 126" aria-hidden="true" strokeWidth="4">
-      <g className="granny-bun" fill="var(--paper)">
-        <path d="M73 33C54 11 90-7 105 14Q118 32 94 43Z" />
-        <path d="M82 26Q71 13 91 12M90 23Q112 12 118 20M81 25L102 35" strokeWidth="2.5"/>
-      </g>
-      <path fill="var(--paper)" d="M20 66C5 38 31 17 62 21Q115 18 105 66Q121 61 119 76Q117 88 102 86Q96 114 64 116Q37 121 25 94Q11 91 17 77Z"/>
-      <path d="M20 61Q38 59 56 35Q73 56 104 61M46 29Q29 32 25 47M74 30L93 43M100 90Q95 104 106 102Q115 99 105 89M50 77L44 88L55 87M71 90L76 97M30 91L28 94" strokeWidth="3"/>
+    <path d="M25 59Q37 62 45 59M49 78C36 62 57 46 67 51C81 55 73 83 57 78M75 60L85 59C89 45 107 48 109 61Q114 80 94 76Q84 74 85 59Z" />
+  );
+}
+
+function GrannyHead({ hit = false }: { hit?: boolean }) {
+  return (
+    <g fill="var(--paper)" strokeWidth="5.8">
+      <path d="M25 56L26 91Q27 110 45 126C59 139 88 141 102 130Q117 117 107 74L104 40L60 24Z" />
+      <path d="M17 86Q1 80 2 65C-1 20 32 13 60 9Q96-6 112 20C125 30 108 43 126 46Q127 57 111 58L104 48L77 47L65 40Q53 62 25 59" />
+      <path d="M65 35L63 42M66 40Q85 42 102 39M97 77Q109 98 80 89" fill="none"/>
       {hit ? (
-        <>
-          <path d="M29 63L41 69L29 74M74 63L63 69L77 73M14 34L5 22M13 47L3 43M112 48L126 40" />
-          <path fill="currentColor" d="M44 102Q48 88 63 95Q74 105 59 109Q41 111 44 102Z" />
-        </>
+        <path d="M48 58l17 13m0-16L50 73m38-18 16 14m-2-16L89 70M59 116q27-31 37 3l-14 9Z" />
       ) : (
         <>
-          <path className="blink" d="M35 69v2M68 68v2" strokeWidth="6" />
-          <path d="M34 51L45 57M61 56L77 50M39 101Q50 93 68 98M55 98L53 103L62 103L61 98" strokeWidth="3"/>
+          <g fill="none"><Specs /></g>
+          <path d="M60 119Q89 121 96 108M71 117l7-9M82 119L94 128L102 124L98 112" />
         </>
       )}
-      <path className="granny-specs" d="M53 69Q52 51 32 55C10 57 11 88 35 86Q52 85 53 69L58 68C54 47 94 45 93 67C93 89 57 91 58 68M94 67L110 64M16 68L10 67" />
+    </g>
+  );
+}
+
+function GrandmaBugs({ hit = false }: { hit?: boolean }) {
+  return (
+    <svg className={hit ? "ink granny bonked" : "ink granny"} viewBox="0 0 190 208" aria-hidden="true" strokeWidth="5">
+      <path d="M25 198L173 196M62 203L115 202" strokeWidth="2.4"/>
+      <g className="granny-stance">
+        <path d="M58 165L54 190L64 193M87 171L86 193L96 192" strokeWidth="6"/>
+        <path className="granny-elbow" d="M56 135Q37 137 33 175" />
+        <path fill="var(--paper)" d="M63 121Q42 135 45 164L55 166Q68 174 91 173Q104 173 110 135Z"/>
+        <path d="M107 146Q119 173 142 158" strokeWidth="5.8" />
+        <path d="M136 165Q133 153 149 156Q163 154 162 169L158 193M153 193L162 193" strokeWidth="5.5"/>
+        <path fill="var(--paper)" d="M140 157Q139 150 149 150Q158 150 155 160Q148 169 140 161Z" />
+        <path d="M148 152l-1 5" strokeWidth="2.6"/>
+        <g transform="translate(29 4) rotate(6 51 127)">
+          <g className="granny-nod"><GrannyHead /></g>
+        </g>
+      </g>
+      {hit && (
+        <g className="granny-pancake">
+          <path d="M35 191L158 163Q179 157 179 174" strokeWidth="6"/>
+          <path fill="currentColor" d="M138 175Q161 143 166 163L161 177Q186 163 182 190L149 191Z"/>
+          <path fill="var(--paper)" d="M54 189Q47 159 96 158L119 166L142 161L158 187L138 185L128 192L101 186L87 195Z"/>
+          <path d="M131 173L148 177M112 175L128 182M142 128L161 107M154 139L180 130M21 127L9 113M24 142L6 137"/>
+          <g transform="translate(9 123) rotate(-5 57 30) scale(.89 .5)">
+            <GrannyHead hit />
+          </g>
+          <g className="granny-splat">
+            <path d="M37 62L24 50M153 49L169 33M145 33L151 16M48 39L42 24" strokeWidth="3.5"/>
+            <text x="97" y="60" textAnchor="middle" transform="rotate(-9 97 60)" stroke="none" fill="currentColor"
+              fontFamily="var(--marker)" fontWeight="700" fontSize="40">SPLAT!</text>
+          </g>
+        </g>
+      )}
+      {hit && <g className="granny-specs"><Specs /></g>}
     </svg>
   );
 }
@@ -83,7 +119,9 @@ export function BugHunt() {
   return (
     <>
       <button type="button" className="bug-invite" onClick={open}>
-        <GrandmaBugs /> kill bugs
+        <svg className="ink" aria-hidden="true" viewBox="0 0 48 24" strokeWidth="3">
+          <path d="M21 11Q19 1 9 4C-1 7 2 23 13 21Q24 19 21 11L27 10C26-2 44 0 45 9C47 20 28 24 27 10" />
+        </svg> kill bugs
       </button>
       <dialog ref={modal} className="game" aria-labelledby="bug-title" onClose={() => setStage("closed")}
         onKeyDown={(event) => { if (!event.repeat && /^[1-6]$/.test(event.key)) hit(Number(event.key) - 1); }}
@@ -95,7 +133,7 @@ export function BugHunt() {
           </div>
           {stage === "playing" ? (
             <>
-              <div className="score"><span>{left}s</span><strong>{score} bonks</strong><span>Best {best}</span></div>
+              <div className="score"><span>{left}s</span><strong>{score} {score === 1 ? "bonk" : "bonks"}</strong><span>Best {best}</span></div>
               <div className="board">
                 {holes.map((hole) => (
                   <button type="button" key={hole} onClick={() => hit(hole)}
@@ -111,8 +149,8 @@ export function BugHunt() {
             <div className="game-start">
               <GrandmaBugs hit={stage === "done" && score > 0} />
               {stage === "done" ?
-                <p role="status">{score} bonks. Best {best}.<br />{score === 0 ? "She’s still faster than you. She’s eighty-fucking-six." : "“Well, there goes your fucking inheritance.”"}</p> :
-                <p>She found the family group chat.<br />You’ve got 15 seconds to stop her. Tap Grandma or press her number.</p>}
+                <p role="status">{score} {score === 1 ? "bonk" : "bonks"}. Best {best}.<br />{score === 0 ? "She’s still faster than you. She’s eighty-fucking-six." : "“Well, there goes your fucking inheritance.”"}</p> :
+                <p>That’s her good cane. You’re in deep shit.<br />You’ve got 15 seconds to stop her. Tap Grandma or press her number.</p>}
               <button className="button solid" type="button" onClick={play}>{stage === "done" ? "Again" : "Start hunting"}</button>
             </div>
           )}

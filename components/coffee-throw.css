@@ -5,16 +5,38 @@
 .scene:has(.bully) :is(.head,.alarm) { animation: none; }
 .scene:has(.bully) .typing { animation: none; }
 .scene:has(.bully) :is(.suspicious,.wired,.wince) { display: inline; }
-.scene:has(.bully) .suspicious { animation: notice 3s steps(1) both; }
-.scene:has(.bully) .wired { animation: panic 3s steps(1) both; }
-.scene:has(.bully) .wince { animation: brace 3s steps(1) both; }
+/* One clock for the throw, palm contact at 3.0s, flinch and delayed stare.
+   Adjacent expressions trade places on the same frame. */
+.scene:has(.bully) .suspicious { animation: notice 4.6s steps(1) both; }
+.scene:has(.bully) .wired { animation: panic 4.6s steps(1) both; }
+.scene:has(.bully) .wince { animation: brace 4.6s steps(1) both; }
+.scene:has(.bully) .deadpan { animation: stare 4.6s steps(1) both; }
+.scene:has(.bully) .head { transform-origin: 319px 238px; animation: absorb-slap 4.6s both; }
 .pupils { animation: follow-prop 3s both; }
-@keyframes notice { 0% { opacity: 1; } 26%,100% { opacity: 0; } }
-@keyframes panic { 0%,45%,96%,100% { opacity: 0; } 26%,64% { opacity: 1; } }
-@keyframes brace { 0%,26%,64%,100% { opacity: 0; } 45%,96% { opacity: 1; } }
+@keyframes notice { 0%,95% { opacity: 1; } 17% { opacity: 0; } }
+@keyframes panic { 0%,29.4%,65.2%,100% { opacity: 0; } 17%,41.7% { opacity: 1; } }
+@keyframes brace { 0%,41.7%,70%,100% { opacity: 0; } 29.4%,65.2% { opacity: 1; } }
+@keyframes stare { 0%,95%,100% { opacity: 0; } 70% { opacity: 1; } }
+@keyframes absorb-slap {
+  0%,65%,70%,100% { transform: none; }
+  66.5% { transform: scale(1.015,.954); }
+  68.5% { transform: scale(.995,1.015); }
+}
 @keyframes follow-prop { 26%,76% { transform: translate(5px,10px); } 44%,91% { transform: translate(5px,-6px); } }
 
 /* Extend the legs while the head rises at its seated size. */
+.standing-tail { animation: tail-lift 4.6s both; }
+.standing-tail .tail { animation: tail-flick 4.6s both; }
+@keyframes tail-lift {
+  0%,100% { transform: translateY(34px); }
+  9%,93% { transform: none; }
+}
+@keyframes tail-flick {
+  0%,100% { transform: rotate(0); }
+  11%,39%,73% { transform: rotate(17deg) scaleX(1.1); }
+  21%,48%,85% { transform: rotate(-4deg) scaleX(1.06); }
+  30%,65% { transform: rotate(29deg) scaleX(1.12); }
+}
 .bully-body { transform-origin: 511px 392px; animation: extend-legs 4.6s both; }
 .rising-head { animation: stand-up 4.6s both; }
 .bully-face .pet-head { animation: sneer 4.6s both; }
@@ -43,11 +65,11 @@
 }
 @keyframes eyebrows { to { transform: translateY(-4px) rotate(-7deg); } }
 @keyframes reach-mug {
-  0%,11%,64%,100% { d: path("M491 292Q461 305 481 332"); }
-  20% { d: path("M491 292Q484 345 446 354"); }
-  32% { d: path("M491 292Q463 326 453 293"); }
-  41% { d: path("M491 292Q458 288 454 247"); }
-  48%,57% { d: path("M491 292Q454 280 432 238"); }
+  0%,11%,64%,100% { d: path("M485 286Q460 307 474 334L487 331Q478 314 496 297"); }
+  20% { d: path("M485 286Q478 333 444 346L450 361Q495 347 497 295"); }
+  32% { d: path("M485 286Q467 313 459 290L446 296Q458 337 496 297"); }
+  41% { d: path("M485 286Q462 275 461 245L447 248Q448 289 496 298"); }
+  48%,57% { d: path("M485 286Q457 272 437 232L426 243Q447 284 496 298"); }
 }
 @keyframes release-mug {
   0%,11%,64%,100% { transform: translate(35px,-22px); }
@@ -86,7 +108,6 @@
 .backhand, .palm-impact, .deadpan { opacity: 0; }
 .backhand { transform-origin: 488px 292px; animation: backhand 1.1s 2.53s both; }
 .palm-impact { transform-origin: 390px 146px; animation: smack-lines .25s 2.98s both; }
-.deadpan { animation: stare 4.6s steps(1) both; }
 .side-eye { animation: glance 4.6s both; }
 @keyframes backhand {
   0%,100% { opacity: 0; transform: rotate(-110deg) scale(.08); }
@@ -98,9 +119,15 @@
 }
 @keyframes rest-paw { 0%,6%,57%,76%,96%,100% { opacity: 0; } 8%,55%,78%,93% { opacity: 1; } }
 @keyframes smack-lines { 0%,100% { opacity: 0; transform: scale(.75); } 30%,70% { opacity: 1; transform: scale(1.06); } }
-@keyframes stare { 0% { opacity: 0; } 65.2%,100% { opacity: 1; } }
-@keyframes glance { 0%,78% { transform: none; } 82%,100% { transform: translateX(7px); } }
+@keyframes glance {
+  0%,70% { transform: translateY(4px); }
+  74%,81% { transform: none; }
+  83%,94% { transform: translateX(7px); }
+  100% { transform: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   .scene:has(.bully) :is(.rising-head,.bully-body,.paw-gesture,.toss-paw,.toss-arm,.bonk) { animation: none !important; }
   .toss-paw { transform: translate(35px,-22px); }
+  .scene:has(.bully) .suspicious { visibility: hidden; }
+  .scene:has(.bully) .deadpan { animation: none !important; opacity: 1; }
 }

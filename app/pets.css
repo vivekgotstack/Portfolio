@@ -33,6 +33,12 @@
 .pet-bubble::after { content: ""; width: 18px; height: 18px; position: absolute; right: 33px; bottom: -10px; transform: rotate(45deg); background: var(--paper); border-right: 2px solid; border-bottom: 2px solid; }
 .pet-toast { position: fixed; bottom: 24px; right: 24px; z-index: 10; }
 .pet-toast::after { display: none; }
+@media (min-width: 821px) {
+  .pet-float { right: 1px; width: clamp(56px, 6.8vw, 92px); }
+}
+@media (min-width: 821px) and (max-width: 1024px) {
+  .pet-float { right: -9px; }
+}
 .tail { transform-origin: 80px 101px; animation: tail 2.4s ease-in-out infinite; }
 .pet-head { transform-origin: 51px 68px; animation: tilt 6s ease-in-out infinite; }
 .pet-breathe { transform-origin: 52px 112px; animation: breathe 2.6s ease-in-out infinite; }
