@@ -40,8 +40,6 @@
 .glint { transform-box: fill-box; transform-origin: center; animation: twinkle 3.7s infinite; }
 .small-star { animation-delay: -2s; }
 .head { transform-origin: 325px 240px; animation: nod 5.7s infinite; }
-.hair { transform-origin: 315px 95px; animation: wind 2.3s infinite; }
-.skull { animation: retrace .54s steps(1) infinite; }
 .typing { transform-origin: 342px 285px; animation: type 1.72s infinite; }
 .steam { stroke-dasharray: 22 19; animation: steam 2.3s linear infinite; }
 .desk-pet { position: absolute; width: 21%; right: 3%; bottom: 15.8%; }
@@ -138,13 +136,6 @@
   20%, 60% { transform: translateY(4px) rotate(-4deg); }
   80%, 95% { transform: translateY(-4px) rotate(4deg); }
 }
-/* Alternate hand-traced contours, leaving the eyes and jaw anchored. */
-@keyframes retrace {
-  0%, 100% { d: path("M325 98C280 93 256 117 247 151Q235 199 258 225Q272 244 311 247C353 251 389 238 397 191Q403 151 384 126Q365 97 318 98Z"); }
-  33% { d: path("M324 99C279 91 254 121 246 153Q236 200 257 223Q274 246 313 246C352 252 391 237 396 189Q405 150 383 126Q363 95 318 99Z"); }
-  66% { d: path("M326 97C282 94 255 116 248 150Q233 197 259 226Q273 245 309 248C355 250 389 236 398 193Q402 148 385 128Q366 96 319 97Z"); }
-}
-@keyframes wind { 0%, 40%, 100% { transform: rotate(-3deg); } 50%, 80% { transform: rotate(10deg); } }
 @keyframes type {
   0%,20%,40%,65%,85%,100% { transform: rotate(0); }
   10%,30%,75%,94% { transform: rotate(8deg); }
