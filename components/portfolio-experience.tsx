@@ -4,10 +4,22 @@ import { FaGithub, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
 import { ContactForm } from "./contact-form";
 import { ContactCartoon } from "./contact-cartoon";
 import { DeskScene } from "./desk-scene";
+import { JobDetails } from "./job-details";
 
 const jobs = [
-  { company: "UP24Network", role: "Web Developer", period: "2026 – present", text: "I built and deployed a fashion store with a Next.js storefront, Spring Boot services and PostgreSQL. I also work on The Morning Express, a bilingual news portal." },
-  { company: "TrainX", role: "Apprentice", period: "2025", text: "I spent my apprenticeship writing Java, working through data structures and designing relational databases." },
+  {
+    company: "UP24Network",
+    role: "Web Developer",
+    period: "June 2026 – present",
+    text: "I built and deployed ModaStitch, a fashion store, and work on The Morning Express, a Hindi and English news portal covering Uttar Pradesh and beyond.",
+    details: <JobDetails />,
+  },
+  {
+    company: "TrainX",
+    role: "Apprentice",
+    period: "Sep – Dec 2025",
+    text: "I spent my on-site apprenticeship writing Java, working through data structures and designing relational databases.",
+  },
 ];
 
 function Socials() {
@@ -73,11 +85,17 @@ export function PortfolioExperience() {
         <div className="column"><h2>About me</h2><AboutDoodle /></div>
         <div className="bio">
           <p>I like owning the whole build. If the checkout breaks at 3 a.m., I can call the frontend guy, the backend guy and the idiot who deployed it. It’s a very short call.</p>
-          <p>I study computer science at RR Institute of Modern Technology in Lucknow. At UP24Network I’ve built a fashion store and a news portal, from the screens readers see to the services running behind them.</p>
+          <p>I studied computer science at RR Institute of Modern Technology in Lucknow. I like building products I can follow all the way from a click in the browser to a row in the database.</p>
+          <h3 className="skills-title">Skills</h3>
           <dl className="stack">
-            <dt>Backend</dt><dd>Java, Spring Boot, REST APIs, Spring Security</dd>
-            <dt>Frontend</dt><dd>React, Next.js, TypeScript, Tailwind CSS</dd>
-            <dt>Data &amp; ops</dt><dd>PostgreSQL, MySQL, Docker, NGINX, Linux</dd>
+            <dt>Languages</dt><dd>Java 21, JavaScript, TypeScript, SQL, HTML, CSS</dd>
+            <dt>Frontend</dt><dd>React, Next.js, Tailwind CSS, shadcn/ui</dd>
+            <dt>Backend</dt><dd>Spring Boot, Spring Core, Spring AOP, Spring REST, REST API design</dd>
+            <dt>Security</dt><dd>Spring Security, JWT, OAuth, Clerk</dd>
+            <dt>Data</dt><dd>PostgreSQL, Neon, MySQL, Firebase, IndexedDB, Spring Data JPA, Hibernate, Spring JDBC, Prisma</dd>
+            <dt>Deployment</dt><dd>Ubuntu Linux, SSH, NGINX, Docker, Vercel</dd>
+            <dt>Tools</dt><dd>Git, GitHub, Maven, Postman</dd>
+            <dt>Integrations</dt><dd>OpenRouter, Chrome extensions, progressive web apps, Tauri</dd>
           </dl>
           <Link className="text-link" href="/work">See what I’ve built <ArrowUpRight /></Link>
         </div>
@@ -90,6 +108,7 @@ export function PortfolioExperience() {
               <div className="job-line"><h3>{job.company}</h3><span>{job.period}</span></div>
               <p className="role">{job.role}</p>
               <p>{job.text}</p>
+              {job.details}
             </article>
           ))}
         </div>

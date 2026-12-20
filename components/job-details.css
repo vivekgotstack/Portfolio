@@ -1,0 +1,19 @@
+.bio .skills-title, .job-details h4 {
+  margin-top: 25px;
+  font: 700 1.85rem/1.15 var(--marker), sans-serif;
+  letter-spacing: -.04em;
+  color: var(--ink);
+}
+.bio .stack { margin-top: 13px; }
+.job-details p { margin-top: 14px; }
+.job-details strong { color: var(--ink); }
+.job-details button {
+  margin-top: 12px;
+  min-height: 44px;
+  overflow-anchor: none;
+}
+.job-details > div:not([hidden]) { animation: flip-in .26s ease-out; }
+@media (max-width: 460px) {
+  .bio .stack { grid-template-columns: 1fr; gap: 4px; }
+  .bio .stack dd { margin-bottom: 10px; }
+}

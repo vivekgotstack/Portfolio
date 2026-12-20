@@ -28,7 +28,8 @@
 @keyframes snack { from { transform: translate(-170%,-165%) rotate(-160deg); } 50% { transform: scale(1.05); } 80% { transform: scale(.6); } to { transform: scale(0); } }
 @keyframes dream { 0% { opacity: 0; transform: translateY(18px) scale(.65); } 42% { opacity: 1; } 100% { opacity: 0; transform: translateY(-16px) rotate(-10deg); } }
 .pet-button span { transform-origin: center 92%; }
-.pet-bubble { position: absolute; right: 4px; bottom: calc(100% + 14px); width: min(310px, 88vw); text-align: left; font-size: 22px; line-height: 1.12; }
+.pet-bubble { position: absolute; right: 4px; bottom: calc(100% + 14px); width: min(310px, 88vw); text-align: left; font-size: 22px; line-height: 1.12; animation: pet-message-in .14s ease-out; }
+@keyframes pet-message-in { from { opacity: 0; } }
 .pet-bubble::after { content: ""; width: 18px; height: 18px; position: absolute; right: 33px; bottom: -10px; transform: rotate(45deg); background: var(--paper); border-right: 2px solid; border-bottom: 2px solid; }
 .pet-toast { position: fixed; bottom: 24px; right: 24px; z-index: 10; }
 .pet-toast::after { display: none; }

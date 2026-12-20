@@ -2,23 +2,22 @@
 
 import { useEffect, useState } from "react";
 import { CoffeeThrow } from "./coffee-throw";
-import { LaptopGags } from "./laptop-gags";
 import { PetButton, useDeskPet } from "./pet-companion";
 import { Sky } from "./sky";
 import { BugHunt } from "./bug-hunt";
 import "./desk.css";
 
-const lines = [
-  ["literally me"],
-  ["the bug fought back.", "fuck my jaw.", "merge conflict."],
-  ["dear production,", "to whom it may fuck,", "kind regards, asshole."],
-  ["fuck. he’s dead.", "out of office. forever.", "cause of death? Jira."],
-  ["drink up, dickhead.", "eat mug, fuckface.", "decaf, my arse."],
-  ["HR just joined.", "oh shit. management.", "Satan from payroll."],
-  ["fuck. my kidneys.", "sell the left one.", "cloud’s fucking cheap."],
-  ["git push to hell.", "smells like bacon.", "fried the last cell."],
+const replies = [
+  ["“unpaid trial?”", "try this."],
+  ["“for exposure?”", "here. exposed."],
+  ["“we’re a family.”", "put me up for adoption."],
+  ["“one tiny change?”", "one tiny finger."],
+  ["“fuck you money?”", "still saving. here’s a deposit."],
+  ["“can you do it cheaper?”", "this bit’s free."],
+  ["“work this weekend?”", "read between the knuckles."],
+  ["“any last words?”", "just the one, dickhead."],
 ];
-const sequence = [1, 6, 7, 2, 3, 5];
+type Gag = "reply" | "clock" | "coffee";
 
 function Face() {
   return (
@@ -32,17 +31,38 @@ function Face() {
         </g>
         <path d="M267 207L277 208L306 207Q317 206 327 199M325 197L329 202" strokeWidth="4.4" />
       </g>
-      <g className="shock-face">
-        <path d="M260 156l24 23m0-25-23 26m45-29 25 27m-1-27-23 29" />
-        <path fill="currentColor" d="M269 216Q264 194 285 193Q315 189 321 216Q291 210 269 216" />
+      <g className="suspicious" strokeWidth="3.8">
+        <path d="M254 149q11-14 26-6M301 151l28-3M256 165q12-10 27-3q-7 16-27 3ZM302 165q15-6 28 1q-15 13-28-1Z"/>
+        <path d="M264 162v4M312 165v4" strokeWidth="6"/>
+        <path d="M258 177l12 2m38 0 14-2M272 209q19-8 42 1m-29 6 13 1" strokeWidth="3"/>
       </g>
       <g className="rage-face">
-        <path d="M250 152l29 14m20-2 35-18M268 172l1 3M310 169v4M259 211Q287 191 326 209L324 218L260 221ZM275 207v11M291 204l1 12M309 206v11" />
+        <path d="M250 147l32 16m15 0 38-22M257 163q10 35 26 3m16 0q16 30 33-11" strokeWidth="5"/>
+        <path d="M266 161v9M310 160v10M348 139l7-9m0 0 6 6m-1 4-6 4 3 6"/>
+        <path fill="currentColor" d="M256 211Q278 179 317 199L323 219Q297 211 261 222Z"/>
+        <path fill="var(--paper)" strokeWidth="2" d="M261 207q23-21 54-7l-1 7q-30-5-53 7ZM277 198v8m18-10v8"/>
+        <path d="M258 183l-8 2m76-7 9-2m-10 5 7 2m-41 42 13-1m-21-69 3 5 4-11" strokeWidth="2.5"/>
+      </g>
+      <g className="smug" strokeWidth="4">
+        <path d="M258 161q8-17 25-4M299 156q14-17 29-3M261 142l16-5m22 1 22-7"/>
+        <path d="M257 189q32 13 77-7q-11 28-45 27q-20 1-32-20Z" fill="var(--paper)"/>
+        <path d="M259 197q40 12 71-6m-61 5 4 9m14-10 1 13m16-15 1 14m13-18 1 11m-35 20 18-2m30-39 6 6" strokeWidth="2.2"/>
+      </g>
+      <g className="glare" strokeWidth="3.4">
+        <path d="M289 142l48 21-3 6-36-11ZM351 164l41-17-3 12-38 12Z" fill="currentColor"/>
+        <path d="M302 161q13 30 32 8m20 3q13 20 30-10M326 168v5m50-7v5" strokeWidth="4.8"/>
+        <path d="M342 161l7 27-11 3m-21 17 44 2m-33 6 21 2m-50-34 15 4m51-1 12-5m-46-42 9 8 1-14"/>
+        <path d="M278 163l13 16m-11-8 12 16m-9-6 10 13m-3-2 3 5m21-65 20 3m-6-12 27 3m-9 13 12-6m12 61 8-4m-9 10 7-4" strokeWidth="2"/>
       </g>
       <g className="wired">
-        <path d="M269 142C228 144 228 204 268 203Q301 200 298 170Q298 141 269 142ZM327 137C288 139 289 200 329 199C375 199 372 134 327 137Z" />
-        <path d="M262 172v2M318 168v3" strokeWidth="9"/>
-        <path d="M269 215l8 9 9-11 9 11 6-10 8 9 9-11 8 6M255 129l23-5M315 119l23-3M348 125l-4 8" strokeWidth="3.4" />
+        <path d="M269 142C232 144 236 204 268 200Q296 199 295 171Q293 141 269 142ZM329 137C287 139 293 200 329 199C375 199 372 134 327 137Z" strokeWidth="4"/>
+        <path className="pupils" d="M276 168v2M337 166v3" strokeWidth="8"/>
+        <path d="M279 217q8-14 23-5t-7 14q-15 2-16-9ZM255 129l23-5M315 119l23-3M348 125l-4 8" strokeWidth="3.4" />
+      </g>
+      <g className="wince" strokeWidth="5">
+        <path d="M256 157l27 17-30 6m72-30-25 22 31 3M262 138l21 17m14-4 18-20"/>
+        <path d="M262 211q20-32 55-9l8 17-61 3Z" fill="var(--paper)"/>
+        <path d="M264 213l57-5m-41-10 3 20m14-20 2 21m12-19 3 19m-54-32 14-4m40-3 15 3" strokeWidth="2.4"/>
       </g>
     </g>
   );
@@ -57,14 +77,26 @@ function Desk() {
   );
 }
 
-function Mug() {
+function DeskProp() {
   return (
-      <g className="mug" strokeWidth="3.6">
+    <g className="mug" strokeWidth="3.6">
+      <g className="day-only">
+        <g className="alarm" fill="var(--paper)">
+          <path d="M390 378l-7 13 9-1 5-10m21-2 7 13 7-1-7-16M405 327v-9m-6-1 12-1"/>
+          <path d="M371 337q-8-19 13-21l6 7-18 17ZM421 322q13-16 23 1l-2 13Z"/>
+          <path d="M406 324c-45-1-44 64-1 62 44 1 43-64-1-62Z"/>
+          <path d="M406 330c-35-1-35 51 0 50 34 0 32-51-1-50ZM405 335v3m19 16h-3m-29 1h-4m17 17v3" strokeWidth="2.4"/>
+          <path d="M405 343v13l11 6m-12-5 1-1"/>
+          <path className="ring" d="M371 308l-6-7m16 6-3-11m62 11 8-10m-2 17 10-5" strokeWidth="3"/>
+        </g>
+      </g>
+      <g className="night-only">
         <path className="steam" d="M394 312C378 290 415 289 395 263M410 313C393 299 426 291 417 276" strokeWidth="3" />
         <path d="M433 343C466 328 463 375 431 373M434 351Q453 341 434 366" />
         <path fill="var(--paper)" d="M375 330Q375 387 385 391Q413 397 429 390Q436 374 435 330Q408 324 375 330Z"/>
         <path d="M377 332Q399 339 434 332M388 355l7 1M409 356l7-1M394 370l13-2M426 382l5-6m-7 12 6-6" strokeWidth="3" />
       </g>
+    </g>
   );
 }
 
@@ -92,7 +124,7 @@ function Cartoon({ coffee }: { coffee: boolean }) {
       </g>
       <Desk />
       <g className="coder">
-        <path d="M268 301Q272 243 288 218L337 216Q366 251 364 319L359 376" fill="var(--paper)"/>
+        <path d="M265 393L268 301Q272 243 288 218L337 216Q366 251 364 319L359 393" fill="var(--paper)"/>
         <path className="typing" fill="var(--paper)" d="M343 279Q372 357 335 362L286 367Q272 369 278 353Q282 346 318 342Q326 340 317 311"/>
         <path className="typing ticks" strokeWidth="2.6" d="M291 327l7 9M302 322l1 10M313 327l-4 8"/>
         <Face />
@@ -102,67 +134,58 @@ function Cartoon({ coffee }: { coffee: boolean }) {
           <path d="M423 121l-17-9M423 140l-23 1M476 116l11-15M480 132l26-6"/>
         </g>
       </g>
-      <g className="punch" fill="var(--paper)">
-        <path d="M205 272L226 236L207 234L249 217L232 207L278 200L265 188L301 181"/>
-        <path d="M291 221L276 157L314 145L330 210Z" fill="currentColor" />
-        <path d="M322 202C304 183 296 154 316 132L350 121Q386 111 386 131Q402 138 394 153Q409 160 397 175Q410 201 369 207Q342 216 322 202Z"/>
-        <path d="M357 138L385 131M362 158L394 153M370 179L398 175M325 158Q339 122 357 144Q362 151 344 166L349 179"/>
-        <path d="M282 128l-30-27M296 121l-8-31M400 111l32-31M412 126l34-10"/>
-      </g>
       <Laptop />
-      <LaptopGags />
-      <g className="ghost" fill="var(--paper)" strokeWidth="4">
-        <path d="M318 206Q291 189 293 157C296 109 365 106 368 157Q370 179 355 193L364 215L347 208L329 222Z"/>
-        <path d="M305 156l10 10m0-11-10 11m30-11 10 10m0-11-10 11M316 181l14-1M305 117q-14-9 18-12t29 4q0 7-39 7"/>
-      </g>
-      <g className="hell" strokeWidth="4.5" fill="var(--paper)">
-        <path d="M161 247Q119 218 142 177Q140 202 164 201Q153 158 185 136Q173 176 199 182Q236 145 229 125Q260 142 237 198Q266 189 269 170Q287 227 260 246Z"/>
-        <path fill="currentColor" d="M151 156Q131 144 131 114Q141 128 162 130Q185 108 212 124Q231 122 238 101Q250 134 226 147Q236 187 198 196Q154 203 151 156Z"/>
-        <path stroke="white" fill="none" d="M166 144l15 6m20 0 13-11m-47 26q27 24 50-6m-42 13 1-4m31-3 2 6"/>
-        <path d="M197 198l-2 36m-3-22-29 17m36-15 31 3 12-24m-51 40-19 14m24-14 20 11"/>
-        <path d="M152 228L128 168M117 151l6 17 14-3-4-15M125 151l3 13" />
-      </g>
-      <Mug />
-      {coffee && <CoffeeThrow pet={selected} />}
+      <DeskProp />
+      {coffee && selected && <CoffeeThrow pet={selected} />}
     </svg>
   );
 }
 
 export function DeskScene() {
   const { selected, leaving } = useDeskPet();
-  const [count, setCount] = useState(0);
-  const [action, setAction] = useState({ gag: 0, caption: 0, pet: selected });
-  const gag = leaving || action.pet !== selected ? 0 : action.gag;
+  const [reply, setReply] = useState(-1);
+  const [action, setAction] = useState<{ gag: Gag; pet: typeof selected } | null>(null);
+  const gag = !leaving && action?.pet === selected ? action.gag : "idle";
+  const throwing = gag === "coffee" || gag === "clock";
+  const busy = leaving || gag !== "idle";
 
   useEffect(() => {
-    if (!action.gag) return;
-    const timer = setTimeout(() => setAction({ gag: 0, caption: 0, pet: selected }), !gag ? 0 : gag === 4 && selected ? 4600 : gag === 4 ? 3000 : 2800);
+    if (!action) return;
+    const duration = gag === "idle" ? 0 : throwing ? 4600 : 3500;
+    const timer = setTimeout(() => setAction(null), duration);
     return () => clearTimeout(timer);
-  }, [action, gag, selected]);
+  }, [action, gag, throwing]);
 
-  function play(next: number) {
-    if (leaving || next === gag) return;
-    const caption = Math.floor(Math.random() * lines[next].length);
-    setAction({ gag: next, caption, pet: selected });
+  function play(gag: Gag) {
+    if (busy) return;
+    if (gag === "reply") setReply((previous) => (previous + 1) % replies.length);
+    setAction({ gag, pet: selected });
   }
 
-  function nextGag() {
-    play(sequence[count % sequence.length]);
-    setCount((n) => n + 1);
-  }
+  const caption = leaving ? "nothing personal." :
+    gag === "reply" ? replies[reply] :
+    gag === "clock" ? ["rise and shine.", "snooze that, asshole."] :
+    gag === "coffee" ? ["one flat white.", "now hold the fuck still."] :
+    "literally me";
 
   return (
     <div className="scene" data-gag={gag} data-exit={leaving}>
-      <Sky />
-      <span className="note" aria-live="polite">{leaving ? "terms terminated." : lines[gag][gag ? action.caption : 0]}</span>
-      <Cartoon coffee={gag === 4} />
+      <Sky disabled={throwing || leaving} />
+      <span className="note" aria-live="polite" aria-atomic="true">
+        {Array.isArray(caption) ? (
+          <span key={gag} className="exchange"><span>{caption[0]}</span><span>{caption[1]}</span></span>
+        ) : caption}
+      </span>
+      <Cartoon coffee={throwing} />
       <BugHunt />
-      <button type="button" className="laptop-control" onClick={nextGag} disabled={leaving} aria-label="Play the next laptop gag" title="Tempt fate" />
-      <button type="button" className="coffee" disabled={leaving} aria-label="Throw the coffee" title="Start a coffee fight"
-        onClick={() => play(4)} />
+      <button type="button" className="laptop-control" onClick={() => play("reply")} disabled={busy} aria-label="Play the next laptop gag" title="Check the inbox" />
+      <button type="button" className="coffee day-only" disabled={busy || !selected} aria-label="Throw the alarm clock"
+        title={selected ? "Wake him up" : "Revive your pet first"} onClick={() => play("clock")} />
+      <button type="button" className="coffee night-only" disabled={busy || !selected} aria-label="Throw the coffee"
+        title={selected ? "Start a coffee fight" : "Revive your pet first"} onClick={() => play("coffee")} />
       <div className="desk-pet"><PetButton /></div>
       <button type="button" className="detonator" aria-label="Do not press. Play a cartoon gag"
-        disabled={leaving} onClick={nextGag}>
+        disabled={busy} onClick={() => play("reply")}>
         <svg viewBox="0 0 100 68" className="ink" strokeWidth="4" aria-hidden="true">
           <path fill="var(--paper)" d="M10 44Q45 30 90 44L90 59Q52 66 10 59Z"/>
           <g className="plunger">

@@ -13,7 +13,7 @@ const pets = [
 ] as const;
 
 const dialogue = {
-  top: ["Press the button. His will leaves me the fucking house.", "Click his coffee. I’m about to make this prick a flat white.", "Click the laptop. The little bastards in there are multiplying."],
+  top: ["Press the button. His will leaves me the fucking house.", "Night shift gets coffee. Day shift gets a screaming clock. Both shifts can fuck off.", "Click the laptop. He signs his emails with his middle finger."],
   about: ["That’s his tech stack. I dragged a dead rat onto it. He listed it under Docker.", "Full stack means he gets fucked from both ends. It’s a technical term.", "He can model a database. I watched him spend six minutes pushing a pull door."],
   experience: ["Employment history. He put me down as a reference. I lick my own arse.", "He asked for a raise. They gave him root access and a fucking ulcer.", "They said ‘we’re a family.’ He asked who died and how much he gets."],
   contact: ["Put the budget in the email. Last bloke offered exposure. I’ve buried him in the garden.", "Send the brief. If it starts with ‘Tinder for landlords,’ I’m calling the fucking police.", "This goes straight to his inbox. I’ve marked his therapist as spam."],
@@ -22,8 +22,8 @@ const dialogue = {
 
 const outtakes = {
   top: [
-    ["Touch the mug. I’ve been practising my overarm in the fucking litter box.", "He said ‘fetch.’ I brought him a fucking subpoena.", "Press that button. If he dies again, I’m doing the eulogy in PowerPoint."],
-    ["He bought a standing desk. I’m the only bastard who stands.", "One more cup and the coroner gets a loyalty stamp.", "I tried to uninstall him. Apparently I need a fucking priest."],
+    ["He told me I get nine lives. Then I caught him counting the fucking clicks.", "He said ‘fetch.’ I brought him a fucking subpoena.", "Press that button. If he dies again, I’m doing the eulogy in PowerPoint."],
+    ["He bought a standing desk. I’m the only bastard who stands.", "One more visit and the coroner gets a loyalty stamp.", "I tried to uninstall him. Apparently I need a fucking priest."],
   ],
   about: [
     ["Java, React and a chair that smells like a fucking war crime.", "He said he was into bondage. Turns out he meant a two-year employment contract.", "He’s self-taught. Which explains why he wants to punch his teacher."],
@@ -46,6 +46,65 @@ const outtakes = {
 type Exit = { id: PetId; playing: boolean };
 type Selection = PetId | null;
 type Section = keyof typeof dialogue;
+
+const shared: Record<Section, string[]> = {
+  top: [
+    "He told me to play dead. I pointed at his fucking social life.",
+    "The laptop knows one trick. It’s the same one he showed his boss.",
+    "The button says don’t. So did his doctor. Look how well that went.",
+    "His emergency contact is me. I can’t even open the fucking door.",
+    "I asked for a scratching post. He bought a headstone with his name on it. That’ll do.",
+  ],
+  about: [
+    "He donated his body to science. They sent it back with a fucking receipt.",
+    "He keeps a photo of the sun by his desk. It’s how they stay in fucking touch.",
+    "He built his own website because his mum refused to clap a fourth time.",
+    "He talks to the rubber duck. Yesterday it asked me to fucking drown it.",
+    "He’s got a six-pack. It’s in the fridge next to the salad that died in March.",
+  ],
+  experience: [
+    "He took a sick day. They asked the corpse if it could still join the call.",
+    "The boss said he’d be missed. Then the bastard posted the vacancy during the funeral.",
+    "First job perk? Free coffee. Second perk? The fucking toilet was on the same floor.",
+    "He trained his replacement. It was a spreadsheet called ‘cheaper bastard final.xlsx’.",
+    "They gave him a standing ovation. They’d sold all the fucking chairs.",
+  ],
+  contact: [
+    "He’ll work for exposure. The last client is still exposed in a field somewhere.",
+    "Please include a deadline. I like to book the fucking hearse early.",
+    "Ask for his hourly rate. He’ll say a number, then mute himself and scream.",
+    "Send a brief. Last guy sent a dick pic. Still the smallest project we’ve seen.",
+    "His out-of-office says ‘back Monday.’ The priest was less optimistic.",
+  ],
+  work: [
+    "The Morning Express has local news. Mum checks it before she calls to ask what I’ve done.",
+    "ChatSaver keeps your old messages. Congratulations, you’ve built a case against yourself.",
+    "ModaStitch sells shirts. He wore one to a funeral and got mistaken for the fucking body.",
+    "ReplyCraft wrote his breakup email. She still gets ‘just following up’ every Friday.",
+    "Four projects survived. The others are under the patio. Don’t fucking dig.",
+  ],
+};
+
+type Message = { pet: PetId; section: Section; text: string };
+type Deck = { lines: string[]; last?: string };
+
+// Consume a line only when a message is about to be shown. The deck stays
+// intact across route changes, pet switches, wake-ups and re-renders.
+function drawMessage(decks: Map<string, Deck>, pet: PetId, section: Section): Message {
+  const key = pet + "/" + section;
+  const deck: Deck = decks.get(key) ?? { lines: [] };
+  if (!deck.lines.length) {
+    const index = pets.findIndex((entry) => entry.id === pet);
+    deck.lines = [dialogue[section][index], ...outtakes[section].map((set) => set[index]), ...shared[section]];
+    decks.set(key, deck);
+  }
+  let position = Math.floor(Math.random() * deck.lines.length);
+  if (deck.lines[position] === deck.last) position = (position + 1) % deck.lines.length;
+  const [text] = deck.lines.splice(position, 1);
+  deck.last = text;
+  return { pet, section, text };
+}
+
 type Companion = {
   selected: Selection;
   exit: Exit | null;
@@ -79,13 +138,14 @@ export function useDeskPet() {
 export function PetProvider({ children }: { children: ReactNode }) {
   const [selected, setSelected] = useState<Selection>("mochi");
   const [exit, setExit] = useState<Exit | null>(null);
-  const [take, setTake] = useState(0);
+  const decks = useRef(new Map<string, Deck>());
   const [section, setSection] = useState<Section>("top");
   const [sleeping, setSleeping] = useState(false);
   const [quiet, setQuiet] = useState(false);
   const [eating, setEating] = useState(false);
-  const [talk, setTalk] = useState(false);
+  const [message, setMessage] = useState<Message | null>(null);
   const [interaction, setInteraction] = useState(0);
+  const previousInteraction = useRef(0);
   const path = usePathname();
   const current = path === "/work" ? "work" : section;
 
@@ -103,7 +163,7 @@ export function PetProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!exit?.playing) return;
-    const timer = setTimeout(() => setExit({ id: exit.id, playing: false }), 2400);
+    const timer = setTimeout(() => setExit({ id: exit.id, playing: false }), 3200);
     return () => clearTimeout(timer);
   }, [exit]);
 
@@ -136,18 +196,28 @@ export function PetProvider({ children }: { children: ReactNode }) {
   }, [path]);
 
   useEffect(() => {
-    if (sleeping || quiet || eating || !selected || (current === "top" && !interaction)) {
-      setTalk(false);
+    const requested = previousInteraction.current !== interaction;
+    previousInteraction.current = interaction;
+    if (sleeping || quiet || eating || !selected) {
+      setMessage(null);
       return;
     }
-    const show = window.setTimeout(() => {
-      const offset = 1 + Math.floor(Math.random() * outtakes[current].length);
-      setTake((previous) => (previous + offset) % (outtakes[current].length + 1));
-      setTalk(true);
-    }, 180);
-    const hide = window.setTimeout(() => setTalk(false), 7600);
-    return () => { clearTimeout(show); clearTimeout(hide); };
+    const show = () => setMessage(drawMessage(decks.current, selected, current));
+    if (requested) {
+      show();
+      return;
+    }
+    setMessage(null);
+    if (current === "top") return;
+    const timer = window.setTimeout(show, 420);
+    return () => clearTimeout(timer);
   }, [current, interaction, selected, sleeping, quiet, eating]);
+
+  useEffect(() => {
+    if (!message) return;
+    const timer = window.setTimeout(() => setMessage(null), 7600);
+    return () => clearTimeout(timer);
+  }, [message]);
 
   useEffect(() => {
     if (!eating) return;
@@ -173,7 +243,6 @@ export function PetProvider({ children }: { children: ReactNode }) {
     if (!id && !selected) return;
     setExit(!id && selected ? { id: selected, playing: !window.matchMedia("(prefers-reduced-motion: reduce)").matches } : null);
     setSelected(id);
-    setTalk(false);
     setSleeping(false);
     setEating(false);
     if (id) speak();
@@ -183,24 +252,23 @@ export function PetProvider({ children }: { children: ReactNode }) {
     } catch { /* Keep the selection for this visit. */ }
   }
 
-  const index = pets.findIndex((pet) => pet.id === selected);
-  const line = (take ? outtakes[current][take - 1] : dialogue[current])[index];
+  const line = message?.section === current && message.pet === selected ? message.text : null;
   return (
     <PetContext.Provider value={{ selected, exit, choose, speak, sleeping, nap: () => setSleeping(!sleeping), eating, feed, quiet, mute, current }}>
       {children}
       {(selected || exit?.playing) && current !== "top" && (
         <div className="pet-float">
-          {talk && (
-            <button type="button" className="pet-bubble" onClick={() => setTalk(false)} title="Dismiss message">
+          {line && (
+            <button type="button" className="pet-bubble" onClick={() => setMessage(null)} title="Dismiss message">
               {line}
             </button>
           )}
           <PetButton />
         </div>
       )}
-      {selected && current === "top" && talk && (
-        <button type="button" className="pet-bubble pet-toast" onClick={() => setTalk(false)} title="Dismiss message">
-          {pets[index].name} — {line}
+      {selected && current === "top" && line && (
+        <button type="button" className="pet-bubble pet-toast" onClick={() => setMessage(null)} title="Dismiss message">
+          {pets.find((pet) => pet.id === selected)?.name} — {line}
         </button>
       )}
     </PetContext.Provider>

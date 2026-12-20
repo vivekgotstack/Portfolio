@@ -3,7 +3,7 @@ export type PetId = "mochi" | "byte" | "pip";
 // The same ground line and pivot points let each animal share the jump and wave.
 export function PetArt({ id, upright = false }: { id: PetId; upright?: boolean }) {
   return (
-    <svg viewBox="0 0 130 125" aria-hidden="true" className="ink animal" strokeWidth="3.6">
+    <svg viewBox="0 0 130 125" width={upright ? 130 : undefined} height={upright ? 125 : undefined} overflow="visible" aria-hidden="true" className="ink animal" strokeWidth="3.6">
       <g className="tail" visibility={upright ? "hidden" : undefined}>
         {id === "mochi" && <path d="M83 103Q112 112 110 82C108 60 128 61 124 72Q123 75 120 80Q126 122 81 114" />}
         {id === "byte" && <path fill="var(--paper)" d="M79 109C95 124 119 109 119 85Q116 60 126 56Q92 59 92 84Q93 95 81 95M101 68L101 80L111 75L109 85L118 82" />}

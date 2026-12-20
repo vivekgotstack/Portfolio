@@ -4,53 +4,73 @@ import { useState } from "react";
 import { Play, RotateCcw } from "lucide-react";
 import "./contact-cartoon.css";
 
+function Developer() {
+  return (
+    <>
+      <path fill="var(--paper)" d="M62 225Q39 202 59 156L76 133Q60 116 84 109L163 107Q190 109 180 135Q208 151 207 225Z" />
+      <path d="M76 132L122 159L180 135M107 153L108 174M143 150L140 167M84 153Q51 216 126 210M82 197l-5 6" />
+      <g className="shake-head">
+        <path d="M118 29Q116 10 137 5M123 25Q132 15 150 18M115 24L103 12" />
+        <path fill="var(--paper)" d="M126 25Q78 24 78 79Q79 127 132 127C170 127 188 108 183 68Q180 22 123 25Z" />
+        <path d="M86 48l-7 17m25 49 4-6m5 10 4-7m6 8 3-5m31 2 4-6" strokeWidth="2" />
+        <path className="shake-brows" d="M103 58l19-4m23-3 18 3" />
+        <path className="shake-eyes" strokeWidth="6" d="M117 72v1M154 71v1" />
+        <path className="shake-squint" d="M105 70q10 9 20-2m20 1q10 8 18-2" />
+        <path className="shake-smile" d="M118 96l27 1 11-5" />
+        <g className="shake-bite">
+          <path fill="currentColor" d="M113 93q23 5 44-4-2 20-23 16-13 0-21-12Z" />
+          <path fill="var(--paper)" strokeWidth="1.8" d="M127 94v7h15l2-9Z" />
+          <path d="M129 108q8 4 14-1" strokeWidth="2"/>
+        </g>
+        <path className="shake-sip" d="M148 92q8 3 1 8l-8-4Z" fill="currentColor" />
+      </g>
+    </>
+  );
+}
+
+function Shaker() {
+  return (
+    <g className="shake-arm">
+      <path fill="var(--paper)" d="M120 178Q165 161 227 154L234 192Q166 203 131 209Q109 211 112 193" />
+      <path d="M207 157l6 38m-15-34 6 34M136 183l-9 9" strokeWidth="2.5" />
+      <path fill="var(--paper)" d="M220 137l10 64q23 5 47 0l9-66Z"/>
+      <g className="shake-fruit">
+        <path fill="currentColor" d="M227 156Q238 149 253 156Q271 161 280 153L275 198Q249 203 233 198Z" />
+        <path stroke="white" d="M257 168l3-2m9 15v1m-19 10h2m3-12 1 1" strokeWidth="3"/>
+      </g>
+      <path className="shake-straw" pathLength="1" d="M248 138L239 120L199 122" strokeWidth="6"/>
+      <path fill="var(--paper)" d="M217 139l-1-9 11-1 2-9 46-1 4 9 10 1 1 10Z" />
+      <path d="M228 129l49-1m-40-7v5m27-6 1 6" strokeWidth="2" />
+      <path fill="var(--paper)" d="M227 161Q239 148 247 153Q256 157 248 165Q261 170 249 177Q254 191 233 189L227 184Z" />
+      <path d="M237 166l11-1m-9 12h10" strokeWidth="2.5"/>
+    </g>
+  );
+}
+
 export function ContactCartoon() {
   const [take, setTake] = useState(0);
   return (
     <button type="button" className="contact-comic" onClick={() => setTake((n) => n + 1)}
-      aria-label={take ? "Replay the backend joke" : "Play the backend joke"}>
-      <svg key={take} viewBox="0 0 346 164" className={take ? "ink rolling" : "ink"} aria-hidden="true" strokeWidth="3.5">
-        <g className="comic-label">
-          <text x="16" y="49" transform="rotate(-9 16 49)">me</text>
-          <text x="275" y="30" transform="rotate(6 275 30)">you</text>
-          <path strokeWidth="2" d="M45 44Q53 54 73 48l-8-4m8 4-6 7M276 37q-1 14-20 17l5-8m-5 8 9 2" />
-        </g>
-        <g className="coder-doodle">
-          <path fill="var(--paper)" d="M94 73Q82 95 85 133L144 132Q148 88 129 72L114 83Z" />
-          <path d="M98 77l16 19 13-17m-16 16-3 19 7 6 4-7-4-18m-27 0q-18 11-15 30m67-32 28 19" />
-          <path fill="var(--paper)" d="M115 25Q80 25 82 55Q84 85 118 84Q146 84 145 52Q145 22 113 25Z" />
-          <path d="M111 25q-6-15 8-18m-4 17q2-8 14-8M111 70l14 1 9-6" />
-          <path className="blink" strokeWidth="5" d="M111 54v1m18-2v1" />
-        </g>
-        <g className="visitor-doodle">
-          <path fill="var(--paper)" d="M133 128Q147 90 196 85L222 93L201 134Z" />
-          <path d="M194 99l18 30 31-1m-86-20 12 19" />
-          <path fill="var(--paper)" d="M213 43Q184 43 183 73Q183 101 215 103Q246 104 246 74Q247 41 212 43Z"/>
-          <path d="M193 46q12-14 25-4l10-7-2 8 10-1m-18 48 15-4" />
-          <path className="blink" strokeWidth="5" d="M215 74v1m19-4v1" />
-        </g>
-        <g className="comic-desk">
-          <path fill="var(--paper)" d="M31 130L316 128L318 138L32 140Z"/>
-          <path d="M46 141l1 18m10-18 1 13m230-15v19m11-19v15"/>
-          <path fill="var(--paper)" d="M218 124h24l12-35 50 3-12 36-73 1Z"/>
-          <path d="M267 104l-4 8 6 2m6-11 6 6-6 6" strokeWidth="2.4" />
-          <g className="comic-cup">
-            <path fill="var(--paper)" d="M41 103l4 25 21 1 3-27Z" />
-            <path d="M42 109q-18-2 1 13m6-29q-6-8 1-13m10 13q-4-4 0-10" strokeWidth="2.5"/>
+      aria-label={take ? "Replay the smoothie reveal" : "Play the censored cartoon"}>
+      <span key={take} className={take ? "shake-roll" : ""}>
+        <svg viewBox="0 0 352 242" className="ink" aria-hidden="true" strokeWidth="4">
+          <Developer />
+          <Shaker />
+          <path className="shake-lines" d="M35 104L12 91M34 119l-24 4M312 78l14-19m-2 30 20-11" />
+          <g className="shake-censor">
+            <path fill="currentColor" d="M185 102L321 95L325 222L179 224Z" />
+            <text textAnchor="middle" x="251" y="165" transform="rotate(-4 251 165)" fill="white" stroke="none">CENSORED</text>
           </g>
-        </g>
-        {take > 0 && (
-          <>
-            <g className="comic-bar">
-              <path fill="currentColor" d="M72 93l148-6 2 45-152 4Z" />
-              <text x="147" y="120" textAnchor="middle" stroke="none" fill="white" transform="rotate(-2 147 120)">CENSORED</text>
-            </g>
-            <path className="comic-hearts" d="M162 53C131 33 161 23 163 37C174 22 185 40 162 53ZM182 28C166 4 185 4 186 15C198 9 199 25 182 28Z" />
-          </>
-        )}
-      </svg>
-      <span aria-live="polite">
-        {take ? <><RotateCcw size={17} />I meant the fucking API.</> : <><Play size={17} />Show me your backend</>}
+          <path d="M9 227Q130 224 344 228M34 236l279-1" />
+          <g className="shake-label">
+            <text x="226" y="43" fill="currentColor" stroke="none" transform="rotate(-6 226 43)">mango.</text>
+            <path d="M297 44Q326 76 292 108l2-16m-2 16 16-4" strokeWidth="2.6" />
+          </g>
+          <text className="shake-slurp" x="261" y="112" fill="currentColor" stroke="none" transform="rotate(-8 261 112)">slurp!</text>
+        </svg>
+        <span className="shake-caption" aria-live="polite">
+          {take ? <><RotateCcw size={17} />It’s a fucking smoothie.</> : <><Play size={17} />What’s he doing?</>}
+        </span>
       </span>
     </button>
   );
