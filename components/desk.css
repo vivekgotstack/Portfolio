@@ -61,13 +61,7 @@
 .exchange > span:last-child { animation: answer .22s calc(var(--pause,1.2s) + .16s) both; }
 @keyframes ask { to { opacity: 0; transform: translateY(-4px); } }
 @keyframes answer { from { opacity: 0; transform: rotate(4deg) translateY(7px); } }
-.alarm { transform-origin: 405px 385px; animation: ring-clock 4.8s infinite; }
 .ring { animation: ring-lines 4.8s infinite; }
-@keyframes ring-clock {
-  0%,7%,14%,100% { transform: none; }
-  1%,5%,10% { transform: rotate(5deg); }
-  3%,8%,12% { transform: rotate(-6deg); }
-}
 @keyframes ring-lines { 0%,12% { opacity: 1; } 14%,100% { opacity: 0; } }
 .scene[data-gag="reply"] :is(.suspicious,.rage-face,.smug,.finger),
 .scene[data-exit="true"] .glare { display: inline; }
@@ -99,7 +93,6 @@
 .scene:is([data-gag="clock"],[data-gag="coffee"]) {
   --pause: 1.65s;
   .margins, .typing.ticks { display: none; }
-  .alarm { animation: ring-clock 1s 3; }
   .ring { animation: ring-lines 1s 3; }
   .steam { animation-duration: .63s; }
   .head { animation: follow-beat .6s 6; }

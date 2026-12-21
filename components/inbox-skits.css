@@ -4,7 +4,6 @@
   display: none;
 }
 .scene:is([data-gag="receipt"], [data-gag="call"]) .typing { animation: none; }
-.scene:is([data-gag="receipt"], [data-gag="call"]) .laptop { transform: none !important; }
 .inbox-before { animation: inbox-out var(--pause) steps(1, end) both; }
 .inbox-after { animation: inbox-in var(--pause) steps(1, end) both; }
 @keyframes inbox-out { from { opacity: 1; } to { opacity: 0; } }

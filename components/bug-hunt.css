@@ -1,9 +1,6 @@
 .laptop-control,.coffee { position: absolute; border-radius: 10%; }
 .laptop-control { width: 24%; left: 25%; top: 52%; height: 27%; transform: skewX(15deg); }
 .coffee { width: 13%; height: 15%; top: 67%; left: 62%; }
-.scene:has(.laptop-control:hover) .laptop { transform-origin: 217px 388px; transform: rotate(-3deg); }
-.scene:has(.coffee:enabled:hover) .mug { transform-origin: 402px 389px; transform: rotate(7deg); }
-.mug, .laptop { transition: transform .2s; }
 .bug-invite {
   position: absolute; right: 8%; bottom: 1%;
   font: 600 4.6cqw/1 var(--pencil); display: flex; gap: 1cqw; align-items: center; transform: rotate(4deg);
