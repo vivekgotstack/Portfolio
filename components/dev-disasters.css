@@ -6,8 +6,8 @@
   .head .smug { display: inline; animation: idea-smirk 5.4s steps(1) both; }
   .head .wired { display: inline; transform: translateX(23px); animation: idea-shock 5.4s steps(1) both; }
   .head .wince { display: inline; animation: idea-end 5.4s steps(1) both; }
-  .typing { animation: type .89s 2; }
-  .typing.ticks { animation: before-enter var(--pause) steps(1) both; }
+  .typing-wrist, .typing-taps { animation-duration: .89s; animation-iteration-count: 2; }
+  .typing-taps { opacity: 0; }
 }
 @keyframes idea-start { 0% { opacity: 1; } 21%,100% { opacity: 0; } }
 @keyframes idea-smirk { 0%,36%,100% { opacity: 0; } 21% { opacity: 1; } }

@@ -39,7 +39,8 @@
 .glint { transform-box: fill-box; transform-origin: center; animation: twinkle 3.7s infinite; }
 .small-star { animation-delay: -2s; }
 .head { transform-origin: 325px 240px; animation: nod 5.7s infinite; }
-.typing { transform-origin: 342px 285px; animation: type 1.72s infinite; }
+.typing-wrist { transform-origin: 356px 325px; animation: type 1.62s ease-in-out infinite; }
+.typing-taps { animation: key-taps 1.62s steps(1) infinite; }
 .steam { stroke-dasharray: 22 19; animation: steam 2.3s linear infinite; }
 .desk-pet { position: absolute; width: 21%; right: 3%; bottom: 15.8%; }
 .enter-key { position: absolute; top: 71%; left: 8.5%; width: 14%; aspect-ratio: 100 / 68; }
@@ -92,7 +93,7 @@
 }
 .scene:is([data-gag="clock"],[data-gag="coffee"]) {
   --pause: 1.65s;
-  .margins, .typing.ticks { display: none; }
+  .margins, .typing-taps { display: none; }
   .ring { animation: ring-lines 1s 3; }
   .steam { animation-duration: .63s; }
   .head { animation: follow-beat .6s 6; }
@@ -116,9 +117,14 @@
   80%, 95% { transform: translateY(-4px) rotate(4deg); }
 }
 @keyframes type {
-  0%,20%,40%,65%,85%,100% { transform: rotate(0); }
-  10%,30%,75%,94% { transform: rotate(8deg); }
-  49%,56% { transform: rotate(14deg); }
+  0%,21%,38%,68%,85%,100% { transform: none; }
+  11%,77% { transform: rotate(7deg); }
+  30%,94% { transform: rotate(4deg); }
+  47%,60% { transform: rotate(10deg); }
+}
+@keyframes key-taps {
+  0%,21%,38%,68%,85%,100% { opacity: 1; }
+  6%,27%,44%,74%,91% { opacity: 0; }
 }
 @keyframes steam { to { stroke-dashoffset: -41; } }
 @keyframes pop { 0%, 60% { transform: rotate(-6deg); } 33%, 88% { transform: rotate(4deg) scale(.94); } }

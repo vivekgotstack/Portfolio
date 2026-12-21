@@ -1,9 +1,9 @@
 .scene[data-gag="receipt"] { --pause: 1.85s; }
 .scene[data-gag="call"] { --pause: 2.1s; }
-.scene:is([data-gag="receipt"], [data-gag="call"]) :is(.margins, .steam, .ring, .typing.ticks) {
+.scene:is([data-gag="receipt"], [data-gag="call"]) :is(.margins, .steam, .ring, .typing-taps) {
   display: none;
 }
-.scene:is([data-gag="receipt"], [data-gag="call"]) .typing { animation: none; }
+.scene:is([data-gag="receipt"], [data-gag="call"]) .typing-wrist { animation: none; }
 .inbox-before { animation: inbox-out var(--pause) steps(1, end) both; }
 .inbox-after { animation: inbox-in var(--pause) steps(1, end) both; }
 @keyframes inbox-out { from { opacity: 1; } to { opacity: 0; } }

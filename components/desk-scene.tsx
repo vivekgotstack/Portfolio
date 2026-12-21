@@ -100,9 +100,25 @@ function DeskProp() {
   );
 }
 
+function TypingArm() {
+  return (
+    <g className="typing" fill="var(--paper)" strokeWidth="4.6">
+      <path d="M337 265Q354 253 359 284Q364 306 363 327Q364 342 350 342Q338 342 339 323L331 287"/>
+      <path d="M330 289Q345 283 360 288L356 271Q347 252 331 264Q324 269 330 289Z"/>
+      <path d="M330 283Q343 278 357 281M336 293l5-1" strokeWidth="2.6" fill="none"/>
+      <g className="typing-wrist">
+        <path d="M339 319Q339 327 330 333L318 339Q310 342 310 353L310 363Q312 372 320 366Q324 373 330 367Q339 371 341 358L342 353Q366 344 363 322"/>
+        <path d="M320 366l1-11m9 12 2-11m-5-16q7 0 11 6" fill="none" strokeWidth="3.2"/>
+        <path className="typing-taps" d="M303 341l-5-5m12 1-3-8m10 5 3-6" strokeWidth="2.8" fill="none"/>
+      </g>
+    </g>
+  );
+}
+
 function Laptop() {
   return (
     <g className="laptop">
+      <path d="M299 378l-1-6 16-1 1 6m2 0 1-6h14v6m3 0v-6l13-1 1 7" strokeWidth="3.2" fill="var(--paper)"/>
       <path fill="var(--paper)" d="M162 379L360 376Q365 391 351 393L173 393Q166 393 162 379Z"/>
       <path fill="var(--paper)" d="M124 259Q120 250 132 250L267 247Q278 247 280 256L310 378L162 380Z"/>
       <path strokeWidth="2" d="M135 257l135-3 30 120-133 1ZM161 358L178 374M166 355l15 18M164 366l5 6M180 365l7 8M276 281l13 51M182 386l94-2M339 382l-12 1M312 384h5" />
@@ -125,8 +141,7 @@ function Cartoon({ gag, stunt }: { gag: Gag | "idle"; stunt: number }) {
       <g key={"coder-" + stunt} className="coder">
         <path className="torso" d="M265 393L268 301Q272 243 288 218L337 216Q366 251 364 319L359 393" fill="var(--paper)"/>
         <ShirtMark />
-        <path className="typing" fill="var(--paper)" d="M343 279Q372 357 335 362L286 367Q272 369 278 353Q282 346 318 342Q326 340 317 311"/>
-        <path className="typing ticks" strokeWidth="2.6" d="M291 327l7 9M302 322l1 10M313 327l-4 8"/>
+        <TypingArm />
         <Face gag={gag} />
         {leaving && <ExitArm />}
         <g className="finger" fill="var(--paper)" strokeWidth="4.5">
