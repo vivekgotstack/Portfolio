@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CoffeeThrow } from "./coffee-throw";
+import { ExitArm } from "./pet-exit";
 import { PetButton, useDeskPet } from "./pet-companion";
 import { Sky } from "./sky";
 import { BugHunt } from "./bug-hunt";
-import { Server, Soot, Fallout, Panic } from "./meltdown";
+import { Disaster, disasters } from "./dev-disasters";
 import { InboxFace, InboxProps } from "./inbox-skits";
 import { OpHead, OpSmile, ShirtMark } from "./op-art";
-import { playSiren } from "./siren-audio";
+import { playDisasterSound } from "./disaster-audio";
 import "./desk.css";
 
 const replies = [
@@ -22,14 +22,13 @@ const replies = [
   ["“any last words?”", "just the one, dickhead."],
 ];
 const inbox = ["call", "reply", "receipt"] as const;
-type Gag = typeof inbox[number] | "clock" | "coffee" | "siren";
+type Gag = typeof inbox[number] | "clock" | "coffee" | "disaster";
 
 function Face({ gag }: { gag: Gag | "idle" }) {
   return (
     <g className="head">
       <OpHead />
       <g className="normal-face" transform="translate(-10 5)"><OpSmile /></g>
-      {gag === "siren" && <Panic />}
       <InboxFace gag={gag} />
       <g className="suspicious" strokeWidth="3.8">
         <path d="M254 149q11-14 26-6M301 151l28-3M256 165q12-10 27-3q-7 16-27 3ZM302 165q15-6 28 1q-15 13-28-1Z"/>
@@ -111,9 +110,8 @@ function Laptop() {
   );
 }
 
-function Cartoon({ gag }: { gag: Gag | "idle" }) {
-  const siren = gag === "siren";
-  const { selected } = useDeskPet();
+function Cartoon({ gag, stunt }: { gag: Gag | "idle"; stunt: number }) {
+  const { leaving } = useDeskPet();
   return (
     <svg viewBox="0 0 600 480" className="ink cartoon" strokeWidth="5.2" aria-hidden="true">
       <g className="margins" strokeWidth="3.2">
@@ -123,55 +121,61 @@ function Cartoon({ gag }: { gag: Gag | "idle" }) {
         <path className="night-only" d="M207 30l2 22M199 43l20-4M557 247l13-4M563 239l2 12M84 285v12M77 291h15"/>
       </g>
       <Desk />
-      <g className="coder">
+      <g key={"coder-" + stunt} className="coder">
         <path className="torso" d="M265 393L268 301Q272 243 288 218L337 216Q366 251 364 319L359 393" fill="var(--paper)"/>
         <ShirtMark />
         <path className="typing" fill="var(--paper)" d="M343 279Q372 357 335 362L286 367Q272 369 278 353Q282 346 318 342Q326 340 317 311"/>
         <path className="typing ticks" strokeWidth="2.6" d="M291 327l7 9M302 322l1 10M313 327l-4 8"/>
-        {siren && <Soot />}
         <Face gag={gag} />
+        {leaving && <ExitArm />}
         <g className="finger" fill="var(--paper)" strokeWidth="4.5">
           <path d="M342 287Q428 323 439 244L436 224Q421 214 421 193Q420 175 433 179L431 158Q432 149 443 155L443 115Q445 98 456 111L458 156Q467 151 472 163Q483 158 484 174L483 206Q482 218 463 226Q477 344 358 335"/>
           <path d="M433 179Q456 196 442 201L428 194M443 155L444 177M458 156L459 184Q462 192 472 183L472 163M472 182Q476 190 483 181" />
           <path d="M423 121l-17-9M423 140l-23 1M476 116l11-15M480 132l26-6"/>
         </g>
       </g>
-      {siren && <Server />}
       <Laptop />
       <InboxProps gag={gag} />
       <DeskProp />
-      {siren && <Fallout />}
-      {(gag === "coffee" || gag === "clock") && selected && <CoffeeThrow pet={selected} />}
+      {gag === "disaster" && <Disaster key={stunt} index={stunt} />}
     </svg>
   );
 }
 
 export function DeskScene() {
-  const { selected, leaving } = useDeskPet();
+  const { selected, leaving, speak } = useDeskPet();
+  const [stunt, setStunt] = useState(-1);
   const sound = useRef<(() => void) | null>(null);
   const nextMail = useRef(0);
   const [reply, setReply] = useState(-1);
   const [action, setAction] = useState<{ gag: Gag; pet: typeof selected } | null>(null);
   const gag = !leaving && action?.pet === selected ? action.gag : "idle";
-  const throwing = gag === "coffee" || gag === "clock";
+  const dancing = gag === "coffee" || gag === "clock";
   const busy = leaving || gag !== "idle";
 
   useEffect(() => {
     if (!action) return;
-    const duration = gag === "idle" ? 0 : throwing ? 4600 : gag === "siren" ? 8400 : gag === "reply" ? 3500 : 4800;
+    const duration = gag === "idle" ? 0 : dancing ? 3600 : gag === "disaster" ? 5400 : gag === "reply" ? 3500 : 4800;
     const timer = setTimeout(() => setAction(null), duration);
-    return () => {
-      clearTimeout(timer);
-      if (action.gag === "siren") {
-        sound.current?.();
-        sound.current = null;
-      }
-    };
-  }, [action, gag, throwing]);
+    return () => clearTimeout(timer);
+  }, [action, gag, dancing]);
+
+  useEffect(() => {
+    if (gag === "disaster") return;
+    sound.current?.();
+    sound.current = null;
+  }, [gag]);
+  useEffect(() => () => sound.current?.(), []);
 
   function play(gag: Gag) {
-    if (busy) return;
-    if (gag === "siren") sound.current = playSiren();
+    if (leaving || (action && (gag !== "disaster" || action.gag !== "disaster"))) return;
+    if (gag === "disaster") {
+      const next = (stunt + 1) % disasters.length;
+      setStunt(next);
+      sound.current?.();
+      sound.current = playDisasterSound(next);
+    }
+    if (gag === "clock" || gag === "coffee") speak();
     if (gag === "reply") setReply((previous) => (previous + 1) % replies.length);
     setAction({ gag, pet: selected });
   }
@@ -186,9 +190,9 @@ export function DeskScene() {
     gag === "reply" ? replies[reply] :
     gag === "receipt" ? ["“we pay in exposure.”", "so does a fucking trench coat."] :
     gag === "call" ? ["“this meeting’s a fucking funeral.”", "“Vivek, your mic’s ON.”"] :
-    gag === "siren" ? ["that was staging, right?", "oh, fuck. production."] :
-    gag === "clock" ? ["rise and shine.", "snooze that, asshole."] :
-    gag === "coffee" ? ["one flat white.", "now hold the fuck still."] :
+    gag === "disaster" ? disasters[stunt].lines :
+    gag === "clock" ? ["it’s six in the morning.", "why is there a fucking encore?"] :
+    gag === "coffee" ? ["who gave it espresso?", "that was a lethal dose."] :
     null;
 
   return (
@@ -196,29 +200,30 @@ export function DeskScene() {
       <Sky disabled={busy} />
       <span className="note" aria-live="polite" aria-atomic="true">
         {Array.isArray(caption) ? (
-          <span key={gag} className="exchange"><span>{caption[0]}</span><span>{caption[1]}</span></span>
+          <span key={gag + stunt} className="exchange"><span>{caption[0]}</span><span>{caption[1]}</span></span>
         ) : caption}
       </span>
-      <Cartoon gag={gag} />
+      <Cartoon gag={gag} stunt={stunt} />
       <BugHunt />
       <button type="button" className="laptop-control" onClick={openMail} disabled={busy} aria-label="Play the next laptop gag" title="Check the inbox" />
-      <button type="button" className="coffee day-only" disabled={busy || !selected} aria-label="Throw the alarm clock"
-        title={selected ? "Wake him up" : "Revive your pet first"} onClick={() => play("clock")} />
-      <button type="button" className="coffee night-only" disabled={busy || !selected} aria-label="Throw the coffee"
-        title={selected ? "Start a coffee fight" : "Revive your pet first"} onClick={() => play("coffee")} />
-      <div className="desk-pet"><PetButton /></div>
-      <button type="button" className="detonator" aria-label={gag === "siren" ? "Stop the siren scene" : "Do not press. Launch the production disaster"}
-        disabled={busy && gag !== "siren"} onClick={() => gag === "siren" ? setAction(null) : play("siren")}>
+      <button type="button" className="coffee day-only" disabled={busy || !selected} aria-label="Ring the alarm for a pet dance"
+        title={selected ? "Start the morning dance" : "Revive your pet first"} onClick={() => play("clock")} />
+      <button type="button" className="coffee night-only" disabled={busy || !selected} aria-label="Start the midnight pet dance"
+        title={selected ? "Espresso after dark" : "Revive your pet first"} onClick={() => play("coffee")} />
+      <div className="desk-pet"><PetButton performing={dancing} /></div>
+      <button type="button" className="enter-key" aria-label="Do not press. Play the next developer disaster"
+        disabled={busy && gag !== "disaster"} onClick={() => play("disaster")}>
         <svg viewBox="0 0 100 68" className="ink" strokeWidth="4" aria-hidden="true">
-          <path fill="var(--paper)" d="M10 44Q45 30 90 44L90 59Q52 66 10 59Z"/>
-          <g className="plunger">
-            <path stroke="#161616" fill="#414141" d="M19 46L19 31C19 1 81 3 81 30L82 46Q53 54 19 46Z" />
-            <path stroke="#fff" d="M29 29Q32 21 41 21" />
-            <path stroke="#111" strokeWidth="2.5" d="M63 45l13-11m-7 12 7-7m-19 6 16-14" />
+          <path fill="currentColor" d="M7 51L92 49L94 60Q53 65 6 61Z"/>
+          <g className="keycap">
+            <path fill="var(--paper)" d="M7 56L16 21L82 19L92 55Q43 59 7 56Z"/>
+            <path fill="currentColor" d="M12 43L16 17L81 15L86 42Q56 46 12 43Z" />
+            <path stroke="var(--paper)" strokeWidth="3" d="M62 22l1 9-27 1m8-8-9 8 9 6"/>
+            <path strokeWidth="2" d="M15 47l-4 6m10-5-4 6m9-5-3 5m51-7-3 6m10-7-4 7m8-5-2 5" />
           </g>
-          <path className="ticks" d="M9 12l7 6M1 28l8 3M86 15l6-8M89 28l9-4" strokeWidth="3"/>
+          <path className="ticks" d="M8 8l6 4M2 24l6 2M80 9l5-7M89 16l8-4" strokeWidth="3"/>
         </svg>
-        <span className="warning">{gag === "siren" ? "stop!" : "do NOT press"}</span>
+        <span className="warning">{gag === "disaster" ? "next fuckup ↻" : "do NOT press"}</span>
         <svg viewBox="0 0 90 44" className="ink warning-arrow" aria-hidden="true" strokeWidth="2.8">
           <path d="M87 30Q32 55 9 5M5 22L9 4L27 13"/>
         </svg>

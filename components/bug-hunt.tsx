@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
-import { Baby, Dog, GrannyPancake } from "./bug-sketches";
+import { Baby, Dog, Pancake } from "./bug-sketches";
 import "./bug-hunt.css";
 
 const duration = 15;
@@ -15,14 +15,20 @@ function Specs() {
   );
 }
 
-function GrannyHead() {
+function GrannyHead({ hit = false }: { hit?: boolean }) {
   return (
     <g fill="var(--paper)" strokeWidth="5.8">
       <path d="M25 56L26 91Q27 110 45 126C59 139 88 141 102 130Q117 117 107 74L104 40L60 24Z" />
       <path d="M17 86Q1 80 2 65C-1 20 32 13 60 9Q96-6 112 20C125 30 108 43 126 46Q127 57 111 58L104 48L77 47L65 40Q53 62 25 59" />
       <path d="M65 35L63 42M66 40Q85 42 102 39M97 77Q109 98 80 89" fill="none"/>
-      <g fill="none"><Specs /></g>
-      <path d="M60 119Q89 121 96 108M71 117l7-9M82 119L94 128L102 124L98 112" />
+      {hit ? (
+        <path d="M48 58l17 13m0-16L50 73m38-18 16 14m-2-16L89 70M59 116q27-31 37 3l-14 9Z" />
+      ) : (
+        <>
+          <g fill="none"><Specs /></g>
+          <path d="M60 119Q89 121 96 108M71 117l7-9M82 119L94 128L102 124L98 112" />
+        </>
+      )}
     </g>
   );
 }
@@ -42,7 +48,23 @@ function GrandmaBugs({ hit = false }: { hit?: boolean }) {
           <g className="granny-nod"><GrannyHead /></g>
         </g>
       </g>
-      {hit && <GrannyPancake />}
+      {hit && (
+        <Pancake>
+          <path className="squash-cane" d="M35 191L158 163Q179 157 179 174" strokeWidth="6"/>
+          <path fill="currentColor" d="M138 175Q161 143 166 163L161 177Q186 163 182 190L149 191Z"/>
+          <path fill="var(--paper)" d="M54 189Q47 159 96 158L119 166L142 161L158 187L138 185L128 192L101 186L87 195Z"/>
+          <path d="M131 173L148 177M112 175L128 182M142 128L161 107M154 139L180 130M21 127L9 113M24 142L6 137"/>
+          <g transform="translate(9 123) rotate(-5 57 30) scale(.89 .5)">
+            <GrannyHead hit />
+          </g>
+          <g className="granny-splat">
+            <path d="M37 62L24 50M153 49L169 33M145 33L151 16M48 39L42 24" strokeWidth="3.5"/>
+            <text x="97" y="60" textAnchor="middle" transform="rotate(-9 97 60)" stroke="none" fill="currentColor"
+              fontFamily="var(--marker)" fontWeight="700" fontSize="40">SPLAT!</text>
+          </g>
+          <g className="granny-specs"><Specs /></g>
+        </Pancake>
+      )}
     </svg>
   );
 }

@@ -2,14 +2,36 @@
   transform-origin: 95px 190px;
   animation: squash-bounce .32s var(--flinch) both;
 }
-.squash-specs, .squash-cane, .squash-curl, .squash-tail {
+.squash-cane, .squash-curl, .squash-tail {
   transform-box: fill-box;
   transform-origin: center bottom;
   animation: squash-hop .44s var(--flinch) both;
 }
 .squash-cane { --hop: -47px; --tilt: 52deg; }
 .squash-tail { --hop: -3px; --tilt: -27deg; }
-.squash-curl { --hop: -5px; --tilt: 45deg; }
+.squash-curl { transform-origin: 83px 144px; transform-box: view-box; animation: sprung-curl .78s var(--flinch) both; }
+.granny-specs { transform-origin: 75px 65px; animation: lost-glasses .65s var(--flinch) both; }
+.granny-splat { transform-origin: 95px 47px; animation: splat-caption .35s var(--flinch) both; }
+@keyframes lost-glasses {
+  from { transform: translate(-10px,86px) scale(.7,.55); }
+  36% { transform: translate(49px,29px) rotate(204deg) scale(.8); }
+  67% { transform: translate(65px,117px) rotate(375deg) scale(.81); }
+  82% { transform: translate(71px,101px) rotate(352deg) scale(.79); }
+  to { transform: translate(74px,118px) rotate(368deg) scale(.78); }
+}
+@keyframes splat-caption {
+  from { transform: scale(0); }
+  58% { transform: scale(1.12) rotate(5deg); }
+  to { transform: scale(1); }
+}
+@keyframes sprung-curl {
+  from { transform: scaleY(.15); }
+  23% { transform: rotate(-25deg) scaleY(1.7); }
+  43% { transform: rotate(26deg) scaleY(.63); }
+  65% { transform: rotate(-14deg) scaleY(1.2); }
+  84% { transform: rotate(7deg) scaleY(.9); }
+  to { transform: none; }
+}
 .squash-dot-left, .squash-dot-right {
   animation: squash-dot .38s var(--flinch) both;
 }

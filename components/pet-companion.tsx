@@ -13,33 +13,30 @@ const pets = [
 ] as const;
 
 const dialogue = {
-  top: ["Press the button. His will leaves me the fucking house.", "Night shift gets coffee. Day shift gets a screaming clock. Both shifts can fuck off.", "Click the laptop. He signs his emails with his middle finger."],
-  about: ["That’s his tech stack. I dragged a dead rat onto it. He listed it under Docker.", "Full stack means he gets fucked from both ends. It’s a technical term.", "He can model a database. I watched him spend six minutes pushing a pull door."],
-  experience: ["Employment history. He put me down as a reference. I lick my own arse.", "He asked for a raise. They gave him root access and a fucking ulcer.", "They said ‘we’re a family.’ He asked who died and how much he gets."],
-  contact: ["Put the budget in the email. Last bloke offered exposure. I’ve buried him in the garden.", "Send the brief. If it starts with ‘Tinder for landlords,’ I’m calling the fucking police.", "This goes straight to his inbox. I’ve marked his therapist as spam."],
-  work: ["He built a whole news portal. I shit on the first edition. We both have jobs.", "ModaStitch sells clothes. The bastard who built it is naked from the waist down.", "ReplyCraft turns ‘go fuck yourself’ into ‘circling back.’ That’s the entire economy."],
-};
-
-const outtakes = {
   top: [
-    ["He told me I get nine lives. Then I caught him counting the fucking clicks.", "He said ‘fetch.’ I brought him a fucking subpoena.", "Press that button. If he dies again, I’m doing the eulogy in PowerPoint."],
-    ["He bought a standing desk. I’m the only bastard who stands.", "One more visit and the coroner gets a loyalty stamp.", "I tried to uninstall him. Apparently I need a fucking priest."],
+    "I’ve got nine lives. He’s got a fucking spreadsheet with eight ticks.",
+    "I played dead once. He checked the warranty.",
+    "I nicked his banana. He took a bite out of the fucking tree.",
   ],
   about: [
-    ["Java, React and a chair that smells like a fucking war crime.", "He said he was into bondage. Turns out he meant a two-year employment contract.", "He’s self-taught. Which explains why he wants to punch his teacher."],
-    ["He builds databases. I bury shit. Guess who actually remembers where.", "Look at that stack. One missed semicolon and we’re selling feet pics.", "He put ‘problem solver’ on his CV. Motherfucker creates his own inventory."],
+    "I walked across his keyboard. He read it back to me. In cat.",
+    "He knows Java. I know where the emergency exit is. We both studied hard.",
+    "He gave me root access. I dug down six feet and hit another monkey.",
   ],
   experience: [
-    ["His first exit interview was a fucking exorcism.", "They offered a competitive salary. It lost to the rent.", "He got promoted. Same pay, but now he gets the shit in writing."],
-    ["They wanted a team player. I mailed them a dead pigeon. We all contribute.", "On his first day they showed him the fire exit. He’s been hard ever since.", "They called him a rock star, then paid him in fucking exposure."],
+    "HR asked if I felt safe here. He answered for me.",
+    "I asked for a reference. He handed me a drawing of a shallow grave.",
+    "I’m the third Pip. The first two are listed under ‘previous experience’.",
   ],
   contact: [
-    ["His inbox is open. His trousers better fucking be closed.", "Tell him the deadline. I’ll tell the next of kin.", "Email him a budget. ‘Equity’ is how the last bastard got a banana up his arse."],
-    ["Want a free sample? Check the fucking litter tray.", "He’ll get back to you. The restraining order only covers in-person meetings.", "Send the brief. I’ll turn off reply-all before this prick ruins Christmas."],
+    "Send him a brief. I’ve been on his lap for three days. I need a piss.",
+    "Mention a budget. Last time someone said ‘exposure’ he opened the airlock.",
+    "Please email. The last phone call ended with me in witness protection.",
   ],
   work: [
-    ["Local man finishes website. Funeral at six. Read more on The Morning Express.", "ChatSaver remembers everything. My lawyer says that’s fucking unfortunate.", "ReplyCraft does polite emails. I do the ones that end up in court."],
-    ["He made a clothes shop. I got a fucking collar.", "The Morning Express covers local disasters. His last deploy made the front page.", "Four projects and only one nervous breakdown. Cheap bastard bundled them."],
+    "ChatSaver kept my deleted messages. I’m typing this with my fucking lawyer.",
+    "The Morning Express printed tomorrow’s obituaries. I’m on page three.",
+    "I reviewed his code. Now there’s a banana on my pillow with its head cut off.",
   ],
 };
 
@@ -49,39 +46,49 @@ type Section = keyof typeof dialogue;
 
 const shared: Record<Section, string[]> = {
   top: [
-    "He told me to play dead. I pointed at his fucking social life.",
-    "Click the laptop three times. That’s how he lost two jobs and a character reference.",
-    "The button says don’t. So did his doctor. Look how well that went.",
-    "His emergency contact is me. I can’t even open the fucking door.",
-    "I asked for a scratching post. He bought a headstone with his name on it. That’ll do.",
+    "My sleep paralysis demon saw Vivek. Now it sleeps in my bed.",
+    "He said ‘play dead’. I asked how long. He started digging.",
+    "I heard A minor in the basement. It’s a piano. It’s playing itself. Fuck this.",
+    "He clicked ‘accept all’. Something in the walls said ‘thank you’.",
+    "Press that button. I’ll tell the police you were lovely.",
+    "I’ve seen what he does to bugs. I’m never calling in sick.",
+    "He whistled for me at three in the morning. From inside my fucking dream.",
   ],
   about: [
-    "He donated his body to science. They sent it back with a fucking receipt.",
-    "He keeps a photo of the sun by his desk. It’s how they stay in fucking touch.",
-    "He built his own website because his mum refused to clap a fourth time.",
-    "He talks to the rubber duck. Yesterday it asked me to fucking drown it.",
-    "He’s got a six-pack. It’s in the fridge next to the salad that died in March.",
+    "He told Git to forget me. Mum walked past me in the street.",
+    "He said he was into bondage. Turns out he meant a two-year employment contract.",
+    "He asked AWS for a refund. They sent him the fucking rainforest.",
+    "He did a hard refresh. My baby teeth grew back.",
+    "He taught the doorbell to recognise faces. It screams before he gets home.",
+    "He can centre a div. I’m more worried about the chalk outline around it.",
+    "His password has eight characters. I’ve met seven. They all want out.",
   ],
   experience: [
-    "He took a sick day. They asked the corpse if it could still join the call.",
-    "The boss said he’d be missed. Then the bastard posted the vacancy during the funeral.",
-    "First job perk? Free coffee. Second perk? The fucking toilet was on the same floor.",
-    "He trained his replacement. It was a spreadsheet called ‘cheaper bastard final.xlsx’.",
-    "They gave him a standing ovation. They’d sold all the fucking chairs.",
+    "They said ‘we’re a family’. He asked to see the fucking will.",
+    "The office got a panic room. The lock’s on the outside. Think about that.",
+    "They asked where he saw himself in five years. He pointed at the boss’s chair. The boss stood up.",
+    "He clocked out at six. The CCTV still shows him sitting there.",
+    "He put ‘team building’ in the calendar. I saw a spare rib and a jar of eyes.",
+    "He told the intern to shadow him. Look at the floor. There’s two now.",
+    "He gave a week’s notice. The whole building evacuated in four minutes.",
   ],
   contact: [
-    "He’ll work for exposure. The last client is still exposed in a field somewhere.",
-    "Please include a deadline. I like to book the fucking hearse early.",
-    "Ask for his hourly rate. He’ll say a number, then mute himself and scream.",
-    "Send a brief. Last guy sent a dick pic. Still the smallest project we’ve seen.",
-    "His out-of-office says ‘back Monday.’ The priest was less optimistic.",
+    "He can do Monday. I checked with the priest.",
+    "Please put the deadline in writing. He takes the first half very fucking seriously.",
+    "He only needs a name and an email. He already knows which window is yours.",
+    "He said ‘let’s jump on a call’. We’re on the roof. Please pick up.",
+    "Don’t say ‘pick your brain’. He’s already laid out the little forks.",
+    "His out-of-office replied to my thoughts. I hadn’t even opened Gmail.",
+    "He likes a short brief. Last client sent a PDF. We’re still feeding it.",
   ],
   work: [
-    "The Morning Express has local news. Mum checks it before she calls to ask what I’ve done.",
-    "ChatSaver keeps your old messages. Congratulations, you’ve built a case against yourself.",
-    "ModaStitch sells shirts. He wore one to a funeral and got mistaken for the fucking body.",
-    "ReplyCraft wrote his breakup email. She still gets ‘just following up’ every Friday.",
-    "Four projects survived. The others are under the patio. Don’t fucking dig.",
+    "ChatSaver remembers everything. Including the bit the hypnotist took out.",
+    "He built a news portal. I’ve been refreshing the missing pets page all fucking day.",
+    "ModaStitch knows my measurements. I sleep with the door locked now.",
+    "ReplyCraft turned ‘run for your fucking life’ into ‘please find the exit at your earliest convenience’.",
+    "He said the site was live. I put my ear to the laptop. There’s a heartbeat.",
+    "He brought a dead project back to life. It keeps asking for its mum.",
+    "That shop offers same-day delivery. My parcel arrived yesterday. I ordered it just now.",
   ],
 };
 
@@ -95,7 +102,7 @@ function drawMessage(decks: Map<string, Deck>, pet: PetId, section: Section): Me
   const deck: Deck = decks.get(key) ?? { lines: [] };
   if (!deck.lines.length) {
     const index = pets.findIndex((entry) => entry.id === pet);
-    deck.lines = [dialogue[section][index], ...outtakes[section].map((set) => set[index]), ...shared[section]];
+    deck.lines = [dialogue[section][index], ...shared[section]];
     decks.set(key, deck);
   }
   let position = Math.floor(Math.random() * deck.lines.length);
@@ -131,8 +138,8 @@ export function useActiveSection() {
 }
 
 export function useDeskPet() {
-  const { selected, exit } = useCompanion();
-  return { selected, leaving: Boolean(exit?.playing) };
+  const { selected, exit, speak } = useCompanion();
+  return { selected, leaving: Boolean(exit?.playing), speak };
 }
 
 export function PetProvider({ children }: { children: ReactNode }) {
@@ -229,6 +236,7 @@ export function PetProvider({ children }: { children: ReactNode }) {
 
   function mute() {
     setQuiet(!quiet);
+    if (quiet) speak();
     try { localStorage.setItem("portfolio-quiet", String(!quiet)); } catch {}
   }
 
@@ -279,19 +287,27 @@ export function PetProvider({ children }: { children: ReactNode }) {
   );
 }
 
-export function PetButton() {
+export function PetButton({ performing = false }: { performing?: boolean }) {
   const { selected, exit, speak, sleeping, eating } = useCompanion();
-  const [jump, setJump] = useState(false);
+  const [tapped, setTapped] = useState<PetId | null>(null);
+  if (tapped && (selected !== tapped || sleeping || eating || performing)) setTapped(null);
+  useEffect(() => {
+    if (!tapped) return;
+    const timer = window.setTimeout(() => setTapped(null), 3600);
+    return () => window.clearTimeout(timer);
+  }, [tapped]);
   if (exit) return <PetExit id={exit.id} playing={exit.playing} />;
   if (!selected) return null;
+  const active = !sleeping && !eating && (performing || tapped === selected);
   return (
     <button type="button" className={"pet-button" + (sleeping ? " sleeping" : "") + (eating ? " eating" : "")}
+      data-routine={active ? selected : undefined}
       aria-label={(sleeping ? "Wake " : "Play with ") + pets.find((p) => p.id === selected)?.name}
-      onClick={() => { setJump(true); speak(); }}>
+      onClick={() => { if (!performing) setTapped(selected); speak(); }}>
       {sleeping && <i aria-hidden="true">z Z Z</i>}
       {eating && <><Cookie className="biscuit" aria-hidden="true" /><i aria-hidden="true">♥</i></>}
-      <span className={jump ? "jump" : ""} onAnimationEnd={(e) => { if (e.animationName === "jump") setJump(false); }}>
-        <PetArt id={selected} />
+      <span key={performing ? "desk" : selected}>
+        <PetArt id={selected} performing={active} />
       </span>
     </button>
   );

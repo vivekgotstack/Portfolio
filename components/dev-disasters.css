@@ -1,0 +1,68 @@
+.scene[data-gag="disaster"] {
+  --pause: 1.86s;
+  .sky, .margins { visibility: hidden; }
+  .head { animation: bad-idea 5.4s both; }
+  .head .suspicious { display: inline; animation: idea-start 5.4s steps(1) both; }
+  .head .smug { display: inline; animation: idea-smirk 5.4s steps(1) both; }
+  .head .wired { display: inline; transform: translateX(23px); animation: idea-shock 5.4s steps(1) both; }
+  .head .wince { display: inline; animation: idea-end 5.4s steps(1) both; }
+  .typing { animation: type .89s 2; }
+  .typing.ticks { animation: before-enter var(--pause) steps(1) both; }
+}
+@keyframes idea-start { 0% { opacity: 1; } 21%,100% { opacity: 0; } }
+@keyframes idea-smirk { 0%,36%,100% { opacity: 0; } 21% { opacity: 1; } }
+@keyframes idea-shock { 0%,75%,100% { opacity: 0; } 36% { opacity: 1; } }
+@keyframes idea-end { 0% { opacity: 0; } 75%,100% { opacity: 1; } }
+@keyframes bad-idea {
+  0%,100% { transform: none; }
+  20% { transform: rotate(-6deg); }
+  30% { transform: rotate(3deg); }
+  34% { transform: translateY(4px) rotate(-7deg); }
+  39% { transform: translate(-9px,-6px) rotate(4deg); }
+  43%,71% { transform: translate(-6px,-2px) rotate(6deg); }
+  79%,95% { transform: translateY(10px) rotate(-11deg); }
+}
+.disaster { transform-origin: 86px 128px; animation: sketch-in .31s both, sketch-out .24s 5.16s forwards; }
+.disaster text { text-anchor: middle; fill: currentColor; stroke: none; font: 700 30px var(--marker); }
+@keyframes sketch-in { from { transform: scale(.1) rotate(-12deg); } 64% { transform: scale(1.07) rotate(4deg); } to { transform: none; } }
+@keyframes sketch-out { to { transform: translateY(-8px) scale(.85); opacity: 0; } }
+.before-enter { animation: before-enter var(--pause) steps(1) both; }
+.after-enter { animation: after-enter var(--pause) steps(1) both; }
+@keyframes before-enter { from { opacity: 1; } to { opacity: 0; } }
+@keyframes after-enter { from { opacity: 0; } to { opacity: 1; } }
+
+.strike-env { stroke-dasharray: 1; animation: strike-env .58s .93s both; }
+@keyframes strike-env { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.leak-banner { transform-origin: 88px 45px; animation: sketch-in .25s var(--pause) both; }
+.world { transform-origin: 88px 160px; animation: world .62s var(--pause) 5 alternate; }
+@keyframes world { from { transform: rotate(-12deg); } to { transform: rotate(14deg) translateY(6px); } }
+.falling-db { transform-origin: 88px 218px; animation: drop-prod .6s 1.68s both; }
+@keyframes drop-prod {
+  0% { transform: none; }
+  20% { transform: translateY(-16px) rotate(-8deg); }
+  74% { transform: translateY(52px) rotate(3deg); }
+  100% { transform: scale(1.18,0); }
+}
+.tombstone { transform-origin: 90px 213px; animation: sketch-in .36s 2.24s both; }
+.db-ghost { transform-origin: 90px 122px; animation: haunt 2.7s 2.5s both; }
+@keyframes haunt {
+  0% { transform: translateY(72px) scale(.1); opacity: 0; }
+  25%,73% { transform: translate(-5px,5px) rotate(-5deg); opacity: 1; }
+  48%,100% { transform: translate(4px,-5px) rotate(4deg); opacity: 1; }
+}
+.cloud-bill { transform-origin: 87px 60px; animation: meter 1.4s var(--pause) steps(10) both; }
+@keyframes meter { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.cloud { transform-origin: 83px 92px; animation: cloud-print .14s var(--pause) 10; }
+@keyframes cloud-print { 50% { transform: translateY(-3px) rotate(3deg); } }
+.branch-lines { transform-origin: 88px 197px; animation: compress .34s 2s both; }
+@keyframes compress { to { transform: scale(1.13,.045); } }
+.press { animation: squash-main .68s 1.75s both; }
+@keyframes squash-main {
+  0%,24% { transform: translateY(-13px); }
+  82% { transform: translateY(126px); }
+  90% { transform: translateY(118px); }
+  100% { transform: translateY(124px); }
+}
+.crunch { animation: crunch .32s 2.29s both; }
+@keyframes crunch { 0%,100% { opacity: 0; } 22%,65% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .disaster { animation: none !important; } }

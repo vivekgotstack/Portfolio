@@ -3,7 +3,7 @@ import "./bug-sketches.css";
 
 type Pose = { hit?: boolean };
 
-function Pancake({ children }: { children: ReactNode }) {
+export function Pancake({ children }: { children: ReactNode }) {
   return (
     <g className="bug-down" strokeWidth="5.4">
       <g fill="#bd1c21" stroke="none">
@@ -14,26 +14,6 @@ function Pancake({ children }: { children: ReactNode }) {
       </g>
       <g className="squash-bounce">{children}</g>
     </g>
-  );
-}
-
-export function GrannyPancake() {
-  return (
-    <Pancake>
-      <path d="M130 179L168 166L170 158M135 185L175 184L181 177M52 183L9 186" />
-      <path fill="var(--paper)" d="M78 174Q130 152 148 170L153 187Q131 194 90 190Z"/>
-      <path fill="var(--paper)" d="M32 163L36 179Q44 195 92 188Q127 189 123 164L112 145L55 142Z"/>
-      <path fill="var(--paper)" d="M32 174Q13 162 23 151Q30 137 63 139Q93 123 118 138Q124 144 130 144L129 151L111 154L80 149L67 146Q56 159 32 158Z"/>
-      <path d="M67 146Q99 146 108 140M94 167Q108 175 93 174" strokeWidth="3.6"/>
-      <path d="M77 179Q84 171 90 178Q88 187 77 181Z" fill="currentColor"/>
-      <path d="M116 186Q128 196 149 196" />
-      <path className="squash-cane" d="M113 194Q113 184 103 188Q97 190 102 199L179 195M178 191L179 200"/>
-      <g className="squash-specs">
-        <path d="M34 157L54 160M84 159L95 157"/>
-        <path fill="var(--paper)" d="M54 159C57 146 86 147 84 160C81 174 54 177 54 159ZM94 157C95 141 120 141 122 154Q124 166 111 168Q94 171 94 157Z"/>
-        <path d="M69 160v1m38-5v1" strokeWidth="6.6" />
-      </g>
-    </Pancake>
   );
 }
 
@@ -100,8 +80,10 @@ export function Baby({ hit }: Pose) {
           <path fill="var(--paper)" d="M38 176Q104 140 147 173Q162 190 114 191Q46 198 38 176Z"/>
           <path fill="var(--paper)" d="M86 142Q32 140 24 167Q20 188 83 187Q136 188 139 167Q133 141 86 142Z"/>
           <path className="squash-curl" d="M83 145Q65 134 72 121Q81 112 88 120Q88 130 76 121Q67 108 85 100" />
-          <path d="M67 161v1m17-2v1" strokeWidth="7"/>
-          <path d="M58 153l10-3m15 0 9 2M65 177Q71 166 85 174Q88 182 72 181Z" strokeWidth="4" />
+          <g className="dizzy-eyes" strokeWidth="3.8">
+            <path d="M70 165q-12 5-14-4t12-9q12 3 7 10t-11-2l5-1M99 157q-4-12-15-6t-3 15q10 6 13-3t-7-5l2 3"/>
+          </g>
+          <path d="M57 176q6-7 12 0t13 0t14-2" strokeWidth="4" />
         </Pancake>
       )}
     </svg>

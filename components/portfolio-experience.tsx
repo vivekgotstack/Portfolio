@@ -93,7 +93,7 @@ export function PortfolioExperience() {
           <h3 className="skills-title">Skills</h3>
           <dl className="stack">
             <dt>Core</dt><dd>Java 21, TypeScript, JavaScript, SQL</dd>
-            <dt>Web</dt><dd>HTML, CSS, React, Next.js, Tailwind CSS</dd>
+            <dt>Web</dt><dd>React, Next.js, Tailwind, progressive web apps</dd>
             <dt>APIs</dt><dd>Spring Boot, REST, Spring Security, JWT, OAuth</dd>
             <dt>Data</dt><dd>PostgreSQL, MySQL, Firebase, JPA, Prisma</dd>
             <dt>Cloud &amp; tools</dt><dd>AWS, Docker, Linux, NGINX, Vercel, Git</dd>
