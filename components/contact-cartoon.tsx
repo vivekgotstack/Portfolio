@@ -123,13 +123,6 @@ function Splash({ t }: { t: number }) {
         <path d="M-16 0Q-32-59-80-90C-116-122-61-150-7-64Q-61-179-24-201Q6-217 12-93Q50-226 91-196C115-177 56-113 34-61Q123-151 142-120Q164-96 86-80Q49-70 21 0Z"/>
         <path strokeWidth="3" fill="none" d="M-6-14l-3-23m7-49-18-77m42 94q8-41 36-71m-8 76q20-22 60-36"/>
       </g>
-      {[-123,-85,-42,-12,44,85,127,151].map((dx,i) => {
-        const p = (t - 4.23 - (i % 3) * .1) / 1.36;
-        if (p <= 0 || p >= 1) return null;
-        const y = -(143 + (i * 37 % 74)) * 4 * p * (1 - p) + 95 * p;
-        return <path key={dx} transform={`translate(${dx * Math.sqrt(p)} ${y}) rotate(${220 * p + 10 * i}) scale(${1 - ease(p, .8, 1)})`}
-          d="M0-10Q12 7 2 10Q-9 12 0-10Z" strokeWidth="3.6"/>;
-      })}
     </g>
   );
 }
