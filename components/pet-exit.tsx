@@ -1,3 +1,4 @@
+import { sourceMark } from "@/lib/portfolio";
 import { PetArt, type PetId } from "./pet-art";
 import "./pet-exit.css";
 
@@ -34,7 +35,7 @@ export function ExitArm() {
 
 export function PetExit({ id, playing }: { id: PetId; playing: boolean }) {
   return (
-    <svg viewBox="0 0 130 125" className="ink pet-exit" data-playing={playing} data-pet={id} aria-hidden="true" strokeWidth="3.7">
+    <svg data-source={sourceMark} viewBox="0 0 130 125" className="ink pet-exit" data-playing={playing} data-pet={id} aria-hidden="true" strokeWidth="3.7">
       <g className="exit-puddle" fill="#c81723" stroke="none">
         <path d="M2 113Q4 108 34 109Q61 105 91 111Q129 111 114 116Q80 121 27 118Q-7 119 2 113Z" />
         <ellipse cx="123" cy="116" rx="4" ry="2" />

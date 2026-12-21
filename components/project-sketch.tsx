@@ -1,3 +1,4 @@
+import { sourceMark } from "@/lib/portfolio";
 export type SketchId = "news" | "fashion" | "vault" | "reply";
 
 function News() {
@@ -96,7 +97,7 @@ const drawings = { news: News, fashion: Fashion, vault: Vault, reply: Reply };
 export function ProjectSketch({ id }: { id: SketchId }) {
   const Drawing = drawings[id];
   return (
-    <svg aria-hidden="true" className="ink work-art" viewBox="0 0 460 250" strokeWidth="4.3" textAnchor="middle" fontWeight="700">
+    <svg data-source={sourceMark} aria-hidden="true" className="ink work-art" viewBox="0 0 460 250" strokeWidth="4.3" textAnchor="middle" fontWeight="700">
       <Drawing />
     </svg>
   );

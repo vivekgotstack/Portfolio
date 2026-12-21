@@ -8,6 +8,8 @@ import StructuredData from "@/components/structured-data";
 import { ErrorBoundary } from "@/components/error-boundary";
 import { SiteHeader } from "@/components/site-header";
 import { PetProvider } from "@/components/pet-companion";
+import { ContentGuard } from "@/components/content-guard";
+import { shortcutName, sourceMark } from "@/lib/portfolio";
 
 const marker = localFont({
   src: "./fonts/kalam.woff2",
@@ -24,7 +26,7 @@ const pencil = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Vivek Nigam | Full Stack Developer",
+  title: shortcutName,
   description:
     "Full-stack engineer from India building secure Java and Spring Boot backends, polished React interfaces, and production infrastructure.",
   keywords: [
@@ -43,7 +45,18 @@ export const metadata: Metadata = {
   authors: [{ name: "Vivek Nigam" }],
   creator: "Vivek Nigam",
   publisher: "Vivek Nigam",
-  applicationName: "Vivek Nigam Portfolio",
+  applicationName: shortcutName,
+  appleWebApp: { capable: true, title: shortcutName },
+  other: { copyright: sourceMark, "tdm-reservation": "1" },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48 256x256", type: "image/x-icon" },
+      { url: "/icons/vivek-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/vivek-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: { url: "/icons/vivek-180.png", sizes: "180x180", type: "image/png" },
+  },
   robots: {
     index: true,
     follow: true,
@@ -78,7 +91,8 @@ export default function RootLayout({
       <head>
         <StructuredData />
       </head>
-      <body>
+      <body data-source={sourceMark}>
+        <ContentGuard />
         <ErrorBoundary>
           <ThemeProvider defaultTheme="light" enableSystem={false} disableTransitionOnChange={false}>
             <PetProvider>

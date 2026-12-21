@@ -32,6 +32,12 @@ button, a { touch-action: manipulation; }
 }
 .wrap { width: min(86%, 1240px); margin-inline: auto; }
 .ink { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+:is(svg, img, video)[data-source] { -webkit-user-drag: none; -webkit-touch-callout: none; }
+.source-notice:not(:empty) {
+  position: fixed; z-index: 50; left: 50%; bottom: 5vh; transform: translateX(-50%) rotate(-2deg);
+  color: var(--paper); background: var(--ink); pointer-events: none;
+  padding: 8px 16px; font: var(--pen); font-size: clamp(16px, 4vw, 22px); white-space: nowrap;
+}
 .night-only, .dark .day-only { display: none; }
 .dark .night-only { display: initial; }
 .site-header { position: sticky; top: 0; z-index: 15; background: var(--paper) url("/paper.svg"); }

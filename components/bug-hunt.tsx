@@ -1,4 +1,5 @@
 "use client";
+import { sourceMark } from "@/lib/portfolio";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -35,7 +36,7 @@ function GrannyHead({ hit = false }: { hit?: boolean }) {
 
 function GrandmaBugs({ hit = false }: { hit?: boolean }) {
   return (
-    <svg className={hit ? "ink granny bonked" : "ink granny"} viewBox="0 0 190 208" aria-hidden="true" strokeWidth="5">
+    <svg data-source={sourceMark} className={hit ? "ink granny bonked" : "ink granny"} viewBox="0 0 190 208" aria-hidden="true" strokeWidth="5">
       <g className="bug-stance">
         <path d="M58 165L54 190L64 193M87 171L86 193L96 192" strokeWidth="6"/>
         <path className="granny-elbow" d="M56 135Q37 137 33 175" />
@@ -100,7 +101,7 @@ function Evidence({ onFade }: { onFade: () => void }) {
     <div className="evidence" aria-live="polite">
       {prints.map(({x, y, turn}, index) => (
         <div className="fingerprint" key={index} style={{ left: x, top: y }}>
-          <svg viewBox="0 0 68 86" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round"
+          <svg data-source={sourceMark} viewBox="0 0 68 86" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round"
             aria-hidden="true" style={{ transform: "rotate(" + turn + "deg)" }}>
             <path d="M9 38C7 5 44-4 56 19M58 23Q65 36 59 63M12 46q0 16-5 19M14 38C11 3 55 2 57 33M56 39q3 18-3 33M11 68q8-14 6-28C14 9 48 6 52 33M52 39Q53 65 46 77M15 72Q22 62 21 44M21 36C18 16 43 12 47 32Q50 55 40 80M19 75Q29 61 25 38C23 23 39 17 43 35Q46 57 35 80M24 77Q33 59 29 38C27 28 37 26 39 36M39 41Q41 61 30 80M34 36Q36 51 33 59" />
             <path d="M14 13l7-5m18-3 5 2M6 45l-2 8m57-4 3-9m0-11-1-3M32 69l-4 8" strokeWidth="1.8"/>
@@ -109,7 +110,7 @@ function Evidence({ onFade }: { onFade: () => void }) {
       ))}
       {prints.length > 0 && (
         <div key={prints.length} className="witness">
-          <svg viewBox="-4 0 138 150" className="ink" aria-hidden="true"><GrannyHead /></svg>
+          <svg data-source={sourceMark} viewBox="-4 0 138 150" className="ink" aria-hidden="true"><GrannyHead /></svg>
           <strong>Murderer!</strong>
         </div>
       )}
@@ -175,7 +176,7 @@ export function BugHunt() {
     <>
       {evidence && <Evidence onFade={clearPrints} />}
       <button type="button" className="bug-invite" onClick={open}>
-        <svg className="ink" aria-hidden="true" viewBox="0 0 48 24" strokeWidth="3">
+        <svg data-source={sourceMark} className="ink" aria-hidden="true" viewBox="0 0 48 24" strokeWidth="3">
           <path d="M21 11Q19 1 9 4C-1 7 2 23 13 21Q24 19 21 11L27 10C26-2 44 0 45 9C47 20 28 24 27 10" />
         </svg> kill the bugs
       </button>

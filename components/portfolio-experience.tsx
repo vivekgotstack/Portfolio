@@ -1,3 +1,4 @@
+import { sourceMark } from "@/lib/portfolio";
 import { OpHead, OpSmile, ShirtMark } from "./op-art";
 import Link from "next/link";
 import { ArrowUp, ArrowUpRight, Mail } from "lucide-react";
@@ -36,7 +37,7 @@ function Socials() {
 
 function AboutDoodle() {
   return (
-    <svg className="ink about-art" viewBox="0 0 320 270" aria-hidden="true" strokeWidth="4">
+    <svg data-source={sourceMark} className="ink about-art" viewBox="0 0 320 270" aria-hidden="true" strokeWidth="4">
       <g className="held">
         <path fill="var(--paper)" d="M32 56L205 11L221 81L49 124Z" />
         <path d="M42 60L206 19M54 124L43 84M122 107L136 170L146 169L132 104" />
@@ -61,12 +62,12 @@ export function PortfolioExperience() {
         <div className="intro">
           <p className="hello">
             Hey, I’m
-            <svg className="ink" viewBox="0 0 40 37" strokeWidth="3.7" aria-hidden="true">
+            <svg data-source={sourceMark} className="ink" viewBox="0 0 40 37" strokeWidth="3.7" aria-hidden="true">
               <path d="M5 20L9 3M16 25L30 9M22 33L37 29" />
             </svg>
           </p>
           <h1>Vivek Nigam
-            <svg className="ink name-underline" viewBox="0 0 480 30" preserveAspectRatio="none" aria-hidden="true">
+            <svg data-source={sourceMark} className="ink name-underline" viewBox="0 0 480 30" preserveAspectRatio="none" aria-hidden="true">
               <path d="M5 20Q174 2 472 8Q338 6 165 24Q253 19 292 22" pathLength="1" strokeWidth="4.6"/>
             </svg>
           </h1>
@@ -80,7 +81,7 @@ export function PortfolioExperience() {
         <DeskScene />
         <a href="#about" className="scroll-link">
           scroll down
-          <svg className="ink" viewBox="0 0 52 62" strokeWidth="2.8" aria-hidden="true">
+          <svg data-source={sourceMark} className="ink" viewBox="0 0 52 62" strokeWidth="2.8" aria-hidden="true">
             <path d="M8 3C38 2 47 34 31 31S26 1 40 24Q48 38 30 57L31 41M30 57L45 52" />
           </svg>
         </a>

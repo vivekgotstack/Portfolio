@@ -1,4 +1,5 @@
 "use client";
+import { sourceMark } from "@/lib/portfolio";
 
 import { useEffect, useRef, useState } from "react";
 import { ExitArm } from "./pet-exit";
@@ -113,7 +114,7 @@ function Laptop() {
 function Cartoon({ gag, stunt }: { gag: Gag | "idle"; stunt: number }) {
   const { leaving } = useDeskPet();
   return (
-    <svg viewBox="0 0 600 480" className="ink cartoon" strokeWidth="5.2" aria-hidden="true">
+    <svg data-source={sourceMark} viewBox="0 0 600 480" className="ink cartoon" strokeWidth="5.2" aria-hidden="true">
       <g className="margins" strokeWidth="3.2">
         <path className="glint" d="M105 167Q106 187 88 190Q107 189 111 209Q110 190 128 186Q108 187 105 167Z"/>
         <path d="M57 230l-2 17M47 239l17-2M433 207l1 20M423 218l21-2M156 60l1 13M150 67l13-2" />
@@ -213,7 +214,7 @@ export function DeskScene() {
       <div className="desk-pet"><PetButton performing={dancing} /></div>
       <button type="button" className="enter-key" aria-label="Do not press. Play the next developer disaster"
         disabled={busy && gag !== "disaster"} onClick={() => play("disaster")}>
-        <svg viewBox="0 0 100 68" className="ink" strokeWidth="4" aria-hidden="true">
+        <svg data-source={sourceMark} viewBox="0 0 100 68" className="ink" strokeWidth="4" aria-hidden="true">
           <path fill="currentColor" d="M7 51L92 49L94 60Q53 65 6 61Z"/>
           <g className="keycap">
             <path fill="var(--paper)" d="M7 56L16 21L82 19L92 55Q43 59 7 56Z"/>
@@ -224,7 +225,7 @@ export function DeskScene() {
           <path className="ticks" d="M8 8l6 4M2 24l6 2M80 9l5-7M89 16l8-4" strokeWidth="3"/>
         </svg>
         <span className="warning">{gag === "disaster" ? "next fuckup ↻" : "do NOT press"}</span>
-        <svg viewBox="0 0 90 44" className="ink warning-arrow" aria-hidden="true" strokeWidth="2.8">
+        <svg data-source={sourceMark} viewBox="0 0 90 44" className="ink warning-arrow" aria-hidden="true" strokeWidth="2.8">
           <path d="M87 30Q32 55 9 5M5 22L9 4L27 13"/>
         </svg>
       </button>

@@ -1,4 +1,5 @@
 "use client";
+import { sourceMark } from "@/lib/portfolio";
 
 import { useDayNight } from "./site-header";
 
@@ -7,7 +8,7 @@ export function Sky({ disabled }: { disabled: boolean }) {
   const switchTime = useDayNight();
   return (
     <button type="button" className="sky" disabled={disabled} onClick={switchTime} aria-label="Switch between day and night" title="Flip the sky">
-      <svg className="ink" viewBox="0 0 150 150" strokeWidth="3.8" aria-hidden="true">
+      <svg data-source={sourceMark} className="ink" viewBox="0 0 150 150" strokeWidth="3.8" aria-hidden="true">
         <defs>
           <filter id="wax" x="-10%" y="-10%" width="120%" height="120%">
             <feTurbulence baseFrequency=".47" numOctaves="3" seed="13" result="texture" />

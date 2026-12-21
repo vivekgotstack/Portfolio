@@ -1,4 +1,5 @@
 "use client";
+import { sourceMark } from "@/lib/portfolio";
 
 import { useEffect, useState } from "react";
 import { Play, RotateCcw } from "lucide-react";
@@ -236,7 +237,7 @@ export function ContactCartoon() {
   return (
     <button type="button" className="contact-comic" onClick={toggle}
       aria-label={playing ? "Skip to the last frame" : time === null ? "Play the coffee sketch" : "Replay the decaf sketch"}>
-      <svg viewBox="0 0 440 390" className="ink" strokeWidth="5" aria-hidden="true">
+      <svg data-source={sourceMark} viewBox="0 0 440 390" className="ink" strokeWidth="5" aria-hidden="true">
         <Sketch t={t}/>
       </svg>
       <span className="coffee-caption">

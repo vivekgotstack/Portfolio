@@ -1,3 +1,4 @@
+import { sourceMark } from "@/lib/portfolio";
 import type { ReactNode } from "react";
 import "./bug-sketches.css";
 
@@ -29,7 +30,7 @@ function DogHead() {
 
 export function Dog({ hit }: Pose) {
   return (
-    <svg className={hit ? "ink dog bonked" : "ink dog"} viewBox="0 0 190 208" aria-hidden="true" strokeWidth="8.6">
+    <svg data-source={sourceMark} className={hit ? "ink dog bonked" : "ink dog"} viewBox="0 0 190 208" aria-hidden="true" strokeWidth="8.6">
       <g className="bug-stance">
         <path className="dog-tail" d="M46 138Q26 143 14 102Q6 109 9 139Q14 148 34 149" />
         <path fill="var(--paper)" d="M71 124Q53 130 41 141Q28 150 31 180Q41 199 65 196L65 166L70 193Q86 198 85 182L85 162L97 162L105 158Q112 156 112 179Q113 195 136 182L135 155L146 185L162 185L162 106" />
@@ -66,7 +67,7 @@ function BabyHead() {
 
 export function Baby({ hit }: Pose) {
   return (
-    <svg className={hit ? "ink baby bonked" : "ink baby"} viewBox="0 0 190 208" aria-hidden="true" strokeWidth="5.4">
+    <svg data-source={sourceMark} className={hit ? "ink baby bonked" : "ink baby"} viewBox="0 0 190 208" aria-hidden="true" strokeWidth="5.4">
       <g className="bug-stance">
         <path d="M78 167L64 187L54 187M104 175Q114 197 121 197L131 197" />
         <path className="baby-arm" d="M61 144Q51 144 40 148"/>

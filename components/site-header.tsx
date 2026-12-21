@@ -1,4 +1,5 @@
 "use client";
+import { sourceMark } from "@/lib/portfolio";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -73,7 +74,7 @@ export function SiteHeader() {
           {links.map(([name, href]) => (
             <Link key={href} href={href} aria-current={(path === "/" ? href === "/#" + active : href === path) ? "location" : undefined} onClick={() => setMenuOpen(false)}>
               {name}
-              <svg viewBox="0 0 100 12" preserveAspectRatio="none" className="ink" aria-hidden="true">
+              <svg data-source={sourceMark} viewBox="0 0 100 12" preserveAspectRatio="none" className="ink" aria-hidden="true">
                 <path pathLength="1" strokeWidth="3.3" d="M3 7Q56 0 98 5L23 10" />
               </svg>
             </Link>

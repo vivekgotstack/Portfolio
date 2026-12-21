@@ -1,3 +1,4 @@
+import { sourceMark } from "@/lib/portfolio";
 import "./inbox-skits.css";
 
 type Skit = { gag: string };
@@ -59,7 +60,7 @@ function Printout() {
       <g className="paper-feed">
         <path d="M156 272L144 155L218 147Q241 145 246 174L262 272Z"/>
         <path d="M38 179Q34 153 58 152L220 147Q192 153 195 185L205 259L48 264Z" />
-        <svg x="53" y="164" width="135" height="86" overflow="hidden">
+        <svg data-source={sourceMark} x="53" y="164" width="135" height="86" overflow="hidden">
           <g className="line-items">
             {[0, 1, 2].map((row) => (
               <path key={row} transform={"translate(0 " + row * 84 + ")"}

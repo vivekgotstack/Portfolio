@@ -1,3 +1,4 @@
+import { sourceMark } from "@/lib/portfolio";
 export type PetId = "mochi" | "byte" | "pip";
 
 function PetTail({ id }: { id: PetId }) {
@@ -40,7 +41,7 @@ function FoxTurn() {
 
 export function PetArt({ id, performing = false }: { id: PetId; performing?: boolean }) {
   return (
-    <svg viewBox="0 0 130 125" overflow="visible" aria-hidden="true" className="ink animal" strokeWidth="3.6">
+    <svg data-source={sourceMark} viewBox="0 0 130 125" overflow="visible" aria-hidden="true" className="ink animal" strokeWidth="3.6">
       {performing && id === "pip" && <>
         <path className="pip-shadow" d="M17 114Q62 110 105 115Q63 121 17 114" fill="currentColor" stroke="none" />
         <path className="pip-dust" d="M14 109l-16 -6m15-1 -6-9m97 13 16-10m-9 16 15-1" strokeWidth="2.8" />

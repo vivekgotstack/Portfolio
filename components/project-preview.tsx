@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { sourceMark } from "@/lib/portfolio";
 import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 
@@ -29,10 +30,10 @@ export function ProjectPreview({ title, media }: { title: string; media: readonl
             <button onClick={() => dialog.current?.close()} aria-label="Close preview"><X /></button>
           </div>
           {index !== null && (film ? (
-            <video src={media[0]} controls autoPlay muted playsInline aria-label={title + " product film"} />
+            <video data-source={sourceMark} controlsList="nodownload" src={media[0]} controls autoPlay muted playsInline aria-label={title + " product film"} />
           ) : (
             <>
-              <div className="shot"><Image src={media[index]} fill sizes="(max-width: 1100px) 92vw, 1040px" alt={title + " interface, screenshot " + (index + 1)} /></div>
+              <div className="shot"><Image data-source={sourceMark} draggable={false} src={media[index]} fill sizes="(max-width: 1100px) 92vw, 1040px" alt={title + " interface, screenshot " + (index + 1)} /></div>
               <div className="preview-bar">
                 <button aria-label="Previous screenshot" onClick={() => move(-1)}><ChevronLeft /></button>
                 <span aria-live="polite">{index + 1} / {media.length}</span>

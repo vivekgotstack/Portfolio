@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="250" height="250">
+  <metadata>Vivek Nigam · https://viveknigam.co.in</metadata>
   <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".83" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
   <path d="M0 0H250V250H0Z" filter="url(#paper)" opacity=".095"/>
 </svg>
