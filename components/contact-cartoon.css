@@ -1,11 +1,14 @@
 .contact-comic {
-  width: min(100%, 366px);
+  width: min(100%, 380px);
   margin-top: 20px;
   display: block;
   font: var(--pen);
   font-size: 22px;
 }
-.contact-comic > svg { display: block; width: 100%; overflow: hidden; }
-.contact-comic text { font: 700 43px var(--marker); }
+.contact-comic > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.contact-comic text { font-family: var(--marker); font-size: 34px; font-weight: 700; }
+.contact-comic text[font-size] { font-size: 25px; }
+.brew-steam { stroke-dasharray: 18 13; animation: brew-rise 1.2s linear infinite; }
+@keyframes brew-rise { to { stroke-dashoffset: -62; } }
 .coffee-caption { display: flex; align-items: center; justify-content: center; min-height: 44px; gap: 8px; }
 .contact-comic:hover .coffee-caption { text-decoration: underline; }
