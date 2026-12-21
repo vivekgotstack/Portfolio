@@ -4,7 +4,10 @@
   letter-spacing: -.04em;
   color: var(--ink);
 }
-.bio .stack { margin-top: 13px; }
+.bio .stack { margin: 12px 0 22px; gap: 0 1.25rem; align-items: baseline; }
+.bio .stack dt { font-size: 1.35rem; }
+.bio .stack dd { padding: 10px 0; line-height: 1.5; }
+.bio .stack dd:not(:last-child) { border-bottom: 1px dashed color-mix(in srgb, currentColor 35%, transparent); }
 .job-details p { margin-top: 14px; }
 .job-details strong { color: var(--ink); }
 .job-details button {
@@ -14,6 +17,6 @@
 }
 .job-details > div:not([hidden]) { animation: flip-in .26s ease-out; }
 @media (max-width: 460px) {
-  .bio .stack { grid-template-columns: 1fr; gap: 4px; }
-  .bio .stack dd { margin-bottom: 10px; }
+  .bio .stack { grid-template-columns: 1fr; gap: 0; }
+  .bio .stack dd { padding: 0 0 8px; margin-bottom: 8px; }
 }

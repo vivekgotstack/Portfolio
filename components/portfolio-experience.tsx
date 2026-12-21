@@ -92,14 +92,11 @@ export function PortfolioExperience() {
           <p>I studied computer science at RR Institute of Modern Technology in Lucknow. I like building products I can follow all the way from a click in the browser to a row in the database.</p>
           <h3 className="skills-title">Skills</h3>
           <dl className="stack">
-            <dt>Languages</dt><dd>Java 21, JavaScript, TypeScript, SQL, HTML, CSS</dd>
-            <dt>Frontend</dt><dd>React, Next.js, Tailwind CSS, shadcn/ui</dd>
-            <dt>Backend</dt><dd>Spring Boot, Spring Core, Spring AOP, Spring REST, REST API design</dd>
-            <dt>Security</dt><dd>Spring Security, JWT, OAuth, Clerk</dd>
-            <dt>Data</dt><dd>PostgreSQL, Neon, MySQL, Firebase, IndexedDB, Spring Data JPA, Hibernate, Spring JDBC, Prisma</dd>
-            <dt>Deployment</dt><dd>Ubuntu Linux, SSH, NGINX, Docker, Vercel</dd>
-            <dt>Tools</dt><dd>Git, GitHub, Maven, Postman</dd>
-            <dt>Integrations</dt><dd>OpenRouter, Chrome extensions, progressive web apps, Tauri</dd>
+            <dt>Core</dt><dd>Java 21, TypeScript, JavaScript, SQL</dd>
+            <dt>Web</dt><dd>HTML, CSS, React, Next.js, Tailwind CSS</dd>
+            <dt>APIs</dt><dd>Spring Boot, REST, Spring Security, JWT, OAuth</dd>
+            <dt>Data</dt><dd>PostgreSQL, MySQL, Firebase, JPA, Prisma</dd>
+            <dt>Cloud &amp; tools</dt><dd>AWS, Docker, Linux, NGINX, Vercel, Git</dd>
           </dl>
           <Link className="text-link" href="/work">See what I’ve built <ArrowUpRight /></Link>
         </div>
