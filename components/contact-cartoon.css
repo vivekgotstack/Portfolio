@@ -1,14 +1,74 @@
-.contact-comic {
-  width: min(100%, 380px);
-  margin-top: 20px;
-  display: block;
-  font: var(--pen);
-  font-size: 22px;
+#contact .column { position: relative; z-index: 1; min-width: 0; }
+@media (min-width: 821px) {
+  #contact .contact-form { align-content: center; row-gap: 44px; }
 }
-.contact-comic > svg { display: block; width: 100%; height: auto; overflow: visible; }
-.contact-comic text { font-family: var(--marker); font-size: 34px; font-weight: 700; }
-.contact-comic text[font-size] { font-size: 25px; }
-.brew-steam { stroke-dasharray: 18 13; animation: brew-rise 1.2s linear infinite; }
-@keyframes brew-rise { to { stroke-dashoffset: -62; } }
-.coffee-caption { display: flex; align-items: center; justify-content: center; min-height: 44px; gap: 8px; }
-.contact-comic:hover .coffee-caption { text-decoration: underline; }
+.contact-comic {
+  width: min(100%, 410px);
+  margin-top: 18px;
+  font: var(--pen);
+  font-size: clamp(19px, 2vw, 24px);
+}
+.reel-stage, .reel-stage svg { display: block; width: 100%; height: auto; }
+.reel-stage svg { pointer-events: none; }
+#contact:has(.contact-form:focus-within) .reel-stage svg { overflow: hidden !important; }
+body:has(#contact .contact-form:focus-within, .contact-comic[data-playing="true"]:focus-within) .pet-float .pet-bubble {
+  visibility: hidden;
+}
+.contact-comic[data-playing="false"] :is(.op-skull, .op-tuft, .blink) { animation-play-state: paused; }
+.reel-tools {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 42px auto 42px;
+  align-items: center;
+}
+.reel-tools button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+.reel-tools .reel-title { gap: 10px; justify-content: start; text-align: left; }
+.reel-toggle {
+  flex: none;
+  width: 33px;
+  height: 33px;
+  display: grid;
+  place-items: center;
+  border-radius: 51% 46% 52% 43%;
+  color: var(--paper);
+  background: var(--ink);
+  transform: rotate(-4deg);
+}
+.reel-count { font-size: 19px; font-variant-numeric: tabular-nums; }
+.reel-tools input {
+  grid-column: 1/-1;
+  width: 100%;
+  height: 24px;
+  appearance: none;
+  cursor: pointer;
+  color: var(--ink);
+  background: linear-gradient(currentColor, currentColor) left center / 0 3px no-repeat;
+  accent-color: var(--ink);
+}
+.reel-tools input::-webkit-slider-runnable-track { height: 2px; background: #16161550; }
+.reel-tools input::-moz-range-track { height: 2px; background: #16161550; }
+.reel-tools input::-webkit-slider-thumb {
+  appearance: none;
+  margin-top: -5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 46% 55% 41% 57%;
+  background: var(--ink);
+}
+.reel-tools input::-moz-range-thumb { border: none; background: var(--ink); width: 12px; height: 12px; }
+@media (hover: hover) {
+  .reel-tools button:hover svg { transform: rotate(-8deg) scale(1.13); }
+  .reel-title:hover { text-decoration: underline; }
+}
+@media (max-width: 820px) {
+  .contact-comic { margin-inline: auto; font-size: 22px; }
+}
+@media (max-width: 400px) {
+  .contact-comic { font-size: 19px; }
+  .reel-tools { grid-template-columns: 1fr 38px auto 38px; }
+}
