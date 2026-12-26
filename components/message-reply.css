@@ -1,0 +1,99 @@
+.message-heading, .message-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.message-actions { justify-content: space-between; }
+.restore-please {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font: var(--pen);
+  font-size: 21px;
+}
+.restore-please:hover { text-decoration: underline; }
+.restore-please s { text-decoration-thickness: 2px; transform: rotate(-6deg); }
+
+/* Anchor every drawing to the same point on the top border of the textarea. */
+.message-reply { flex: 1; min-width: 0; position: relative; z-index: 1; align-self: stretch; pointer-events: none; }
+.reply-slip {
+  position: absolute;
+  inset: auto 0 -14px 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 4px;
+}
+.reply-line {
+  margin-bottom: 15px;
+  font: var(--pen);
+  font-size: 21px;
+  line-height: 1;
+  text-align: right;
+  text-wrap: balance;
+  transform: rotate(-1.5deg);
+}
+.reply-slip svg { flex: none; width: 96px; }
+.reply-head .op-skull { stroke-width: 7.5; }
+.reply-head :is(.op-skull, .op-tuft) { animation: none; }
+@media (max-width: 740px) {
+  .message-heading { gap: 8px; }
+  .message-actions { justify-content: flex-start; }
+  .reply-slip svg { width: 72px; }
+  .reply-line { font-size: 18px; margin-bottom: 12px; }
+}
+@media (max-width: 450px) {
+  .restore-please s { display: none; }
+}
+@media (max-width: 400px) {
+  .reply-line { font-size: 16px; }
+  .reply-slip svg { width: 64px; }
+}
+@media (max-width: 350px) {
+  .reply-slip { gap: 1px; }
+  .reply-slip svg { width: 57px; }
+  .reply-line { font-size: 15px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reply-slip { animation: note-show 4.4s both; }
+  .reply-character { animation: note-pop .33s cubic-bezier(.2,.8,.35,1.3) both; }
+  .reply-head { transform-origin: 196px 195px; }
+  .pose-hi .reply-head, .pose-hello .reply-head { transform: rotate(-7deg); }
+  .pose-namaste .reply-head, .pose-thanks .reply-head { animation: note-nod .75s .28s ease-in-out; }
+  .pose-yo .reply-head { animation: note-nod .45s .22s ease-in-out 4; }
+  .reply-phone, .reply-clock, .reply-flag, .reply-wave, .reply-pencil, .reply-rose, .reply-hat {
+    transform-origin: 68px 158px;
+    animation: note-wiggle .4s .22s ease-in-out 2;
+  }
+  .reply-phone { transform-origin: 95px 120px; animation-duration: .18s; }
+  .reply-clock { animation-duration: .18s; animation-iteration-count: 4; }
+  .reply-rose { transform-origin: 169px 171px; animation-duration: .65s; animation-iteration-count: 1; }
+  .reply-flag { transform-origin: 39px 207px; }
+  .reply-hat { transform-origin: 252px 76px; animation-iteration-count: 1; animation-duration: .7s; }
+  .reply-pencil { transform-origin: 66px 101px; animation-name: note-scratch; }
+  .reply-draw { stroke-dasharray: 315; animation: note-ink .68s .22s both; }
+  .reply-glint, .reply-heart, .reply-signal {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: note-glint .55s .35s both;
+  }
+  .reply-heart { animation-name: note-love; }
+  .reply-late { animation-delay: .68s; }
+  .reply-float, .reply-steam { animation: note-float 1.25s .23s ease-in-out 2; }
+  .reply-rise, .reply-shades { animation: note-pop .42s .24s both; }
+  .reply-shades { animation-name: note-cool; }
+  .reply-brow { animation: note-nod .7s .23s reverse 2; }
+  .reply-bug { animation: note-scamper 1.2s .2s both; }
+}
+@keyframes note-show { 0%,100% { opacity: 0 } 6%,91% { opacity: 1 } }
+@keyframes note-pop { from { transform: translateY(18px); opacity: 0 } }
+@keyframes note-nod { 48% { transform: translateY(10px) } }
+@keyframes note-wiggle { 28% { transform: rotate(-13deg) } 72% { transform: rotate(10deg) } }
+@keyframes note-scratch { 28% { transform: translate(50px, 11px) rotate(-12deg) } 65% { transform: translate(0,15px) } }
+@keyframes note-ink { from { stroke-dashoffset: 315 } to { stroke-dashoffset: 0 } }
+@keyframes note-glint { from { transform: scale(0) rotate(-90deg) } 68% { transform: scale(1.2) } }
+@keyframes note-love { from { transform: translateY(26px) scale(0) } 76% { transform: scale(1.14) } }
+@keyframes note-float { 50% { transform: translateY(-23px) } }
+@keyframes note-cool { from { transform: translateY(-50px); opacity: 0 } 64% { transform: translateY(6px) } }
+@keyframes note-scamper { from { transform: translate(-30px,28px); opacity: 0 } 50% { transform: translate(12px,-32px) rotate(4deg) } }

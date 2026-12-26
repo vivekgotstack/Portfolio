@@ -123,8 +123,8 @@ h2 { font-size: clamp(48px, 5.5vw, 78px); transform: rotate(-2deg); margin-botto
 .jobs .role { font-size: 24px; color: var(--ink); margin-bottom: .7em; }
 .jobs article + article { margin-top: 30px; border-top: 2px dashed #aaa; padding-top: 32px; }
 .contact-form { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 30px; }
-.contact-form label { display: grid; min-width: 0; gap: 10px; }
-.contact-form label:nth-of-type(3), .contact-form p { grid-column: 1 / -1; }
+.contact-form label, .message-field { display: grid; min-width: 0; gap: 10px; }
+.message-field, .message-actions, .contact-form p { grid-column: 1 / -1; }
 .contact-form input, .contact-form textarea {
   width: 100%; min-width: 0; border: 2px solid; border-radius: 6px 4px 8px 3px;
   font: 400 17px/1.5 var(--font-geist-sans); padding: 10px 12px; background: #fff9;
